@@ -17,6 +17,8 @@
 
 - [32集连续性复审矩阵](./CONTINUITY-REVIEW-MATRIX-v1.0.md) | v1.0 | 大纲级第一轮风险盘点
 
+- [故事版本来源与优先级决策](./STORY-SOURCE-DECISION-v1.0.md) | v1.0 | 记录v2.2/v1.2来源优先级及旧版本取舍
+
 ## 目录移交
 
 - [故事目录移交说明](./PORTABILITY-GUIDE-v1.0.md)
