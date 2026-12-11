@@ -261,7 +261,10 @@ function applyFileTransferEvent(state, qq, event) {
       if (!origin.device_id || !origin.event_id || !origin.transfer_id || origin.transfer_id !== transferId) {
         throw new TypeError("QQ file receive requires matching origin device_id, event_id and transfer_id");
       }
-      if (!time.sent_time || !time.received_time || Date.parse(time.received_time) < Date.parse(time.sent_time)) {
+      const sentAt = Date.parse(time.sent_time || "");
+      const receivedAt = Date.parse(time.received_time || "");
+      if (!time.sent_time || !time.received_time || !Number.isFinite(sentAt) ||
+          !Number.isFinite(receivedAt) || receivedAt < sentAt) {
         throw new Error("QQ file receive requires valid sent_time and received_time in order");
       }
       const transfer = {
@@ -279,8 +282,8 @@ function applyFileTransferEvent(state, qq, event) {
       break;
     }
     case "qq.file.accept": {
-      if (!existing || existing.direction !== "incoming" || existing.status !== "offered") {
-        throw new Error("only an offered incoming QQ file can be accepted");
+      if (!existing || existing.status !== "offered") {
+        throw new Error("only an offered QQ file transfer can be accepted");
       }
       qq.fileTransfers[transferId] = setStatus(existing, "accepted");
       break;
