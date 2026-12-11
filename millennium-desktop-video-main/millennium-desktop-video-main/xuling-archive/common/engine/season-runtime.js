@@ -7,7 +7,7 @@
  * fail loudly rather than silently disappearing.
  */
 import { createInitialState, applyEvent } from "./runtime.js";
-import { applyQQEvent } from "./qq-model.js";
+import { applyQQEvent, createQQState } from "./qq-model.js";
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
@@ -34,7 +34,8 @@ function defaultEpisodeForDevice(initialState) {
       taskbar: { ...defaults.taskbar, ...(source.taskbar || {}) },
       files: clone(source.files || []),
       accounts: clone(source.accounts || {}),
-      conversations: clone(source.conversations || {})
+      conversations: clone(source.conversations || {}),
+      qq: createQQState(source.qq || {})
     }
   };
 }
