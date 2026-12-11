@@ -8,12 +8,14 @@
 |---|---:|---|
 | [第一季完整剧本大纲](./SEASON-OUTLINE-v2.3.md) | v2.3 | 当前故事主稿；[v2.2来源稿](./SEASON-OUTLINE-v2.2.md)保留 |
 | [32集资料覆盖矩阵](./SEASON-EPISODE-MATRIX-v1.1.md) | v1.1 | 按v2.3大纲更新 |
-| [第一季连续性总台账](./CONTINUITY-REGISTER-v1.2.md) | v1.2 | 已切换到v2.3/v1.3基线，逐集复审未完成 |
+| [第一季连续性总台账](./CONTINUITY-REGISTER-v1.3.md) | v1.3 | 已加入32集第一轮复审入口，逐集审核未完成 |
 | [EP01剧本](./EP01-SCRIPT-v1.3.md) | v1.3 | 三张截图保存链校准稿；[v1.2来源稿](./EP01-SCRIPT-v1.2.md)保留 |
 | [连续性复审台账](./CONTINUITY-AUDIT-v1.1.md) | v1.1 | 第一轮复审，非全季最终验收 |
 | [全季统一制作包](./production/SEASON-PRODUCTION-PACKAGE-v1.3.md) | v1.3 | 当前故事基线升级稿，待审核 |
 | [EP01制作包](./production/EP01-PRODUCTION-PACKAGE-v1.2.md) | v1.2 | 对应EP01剧本v1.3 |
 | [故事素材总表](./STORY-ASSET-INVENTORY-v1.3.md) | v1.3 | 已核验Library原包中的共享素材，并按v2.3大纲校准32集标题；二进制待迁入GitHub |
+
+- [32集连续性复审矩阵](./CONTINUITY-REVIEW-MATRIX-v1.0.md) | v1.0 | 大纲级第一轮风险盘点
 
 ## 目录移交
 
