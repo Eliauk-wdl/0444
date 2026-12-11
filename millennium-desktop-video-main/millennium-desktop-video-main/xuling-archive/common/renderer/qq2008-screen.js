@@ -31,7 +31,7 @@ export function renderQQScreenAt(episode, deviceId, seconds, options = {}) {
 
   const requestedConversation = options.conversationId || qqState.activeConversationId;
   const selectedWindows = visibleQQWindows.filter((win) =>
-    !requestedConversation || win.data?.conversation_id === requestedConversation
+    WINDOW_KIND[win.app] === "main" || !requestedConversation || win.data?.conversation_id === requestedConversation
   );
   if (!selectedWindows.length) {
     throw new Error("no visible QQ window at requested time");
