@@ -22,11 +22,14 @@ test("QQ composer reconstructs the unsent local draft without assigning a sent t
   assert.match(frame.html, /这句话我没发。/);
   assert.match(frame.html, /草稿未发送/);
   assert.match(frame.html, /data-draft-source-event-id="EV-DRAFT"/);
+  assert.match(frame.html, /data-send-enabled="true"/);
+  assert.match(frame.html, /Ctrl\+Enter 发送/);
   assert.deepEqual(frame.visible_window_ids, ["qq-main", "qq-chat:C-1"]);
 });
 
 test("QQ composer remains empty when no draft update event exists", () => {
   const frame = renderQQScreenAt(episode, "PC-1", 2.5);
   assert.match(frame.html, /消息来源：本机记录/);
+  assert.match(frame.html, /data-send-enabled="false"/);
   assert.doesNotMatch(frame.html, /草稿未发送/);
 });
