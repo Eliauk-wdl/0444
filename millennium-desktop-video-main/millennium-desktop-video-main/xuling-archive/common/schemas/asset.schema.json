@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://0444.local/schemas/asset.schema.json",
+  "title": "04:44 Asset Manifest Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "path",
+    "media_type",
+    "scope",
+    "source",
+    "rights_status",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "media_type": {
+      "enum": [
+        "image",
+        "audio",
+        "video",
+        "document",
+        "spreadsheet",
+        "text",
+        "archive",
+        "font",
+        "icon",
+        "other"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "season",
+        "episode"
+      ]
+    },
+    "episode_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^EP[0-9]{2}$"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Source event, source asset, original creation process, or external source."
+    },
+    "source_asset_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_event_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_device_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rights_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "in-progress",
+        "needs-review",
+        "approved",
+        "rejected",
+        "deprecated"
+      ]
+    },
+    "mime_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "story_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "created_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "modified_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "received_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "copied_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "exported_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "captured_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "episode"
+          }
+        },
+        "required": [
+          "scope"
+        ]
+      },
+      "then": {
+        "required": [
+          "episode_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_asset_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_asset_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source_event_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
