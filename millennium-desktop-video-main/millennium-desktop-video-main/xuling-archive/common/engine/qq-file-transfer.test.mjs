@@ -133,3 +133,49 @@ test("file transfer failure is explicit, terminal and visible with its reason", 
     transfer_id: "T-FAIL"
   })), /terminal or does not exist/);
 });
+
+
+test("offline file delivery waits for recipient presence and is separate across devices", () => {
+  let senderState = sender();
+  senderState = applyQQEvent(senderState, event("PRESENCE-OFFLINE", "qq.presence.update", "ld-pc", {
+    account_id: "qq-wang-lei", status: "offline"
+  }));
+  senderState = applyQQEvent(senderState, event("OFFLINE-OFFER", "qq.file.offline.offer", "ld-pc", {
+    transfer_id: "T-OFFLINE", conversation_id: "C-1",
+    sender_account_id: "qq-li-dong", recipient_account_id: "qq-wang-lei", file
+  }, { sent_time: sentAt }));
+  assert.equal(senderState.qq.fileTransfers["T-OFFLINE"].status, "offline_pending");
+  assert.equal(senderState.qq.fileTransfers["T-OFFLINE"].received_time, null);
+  assert.throws(() => applyQQEvent(sender(), event("BAD-OFFER", "qq.file.offline.offer", "ld-pc", {
+    transfer_id: "T-BAD", conversation_id: "C-1",
+    sender_account_id: "qq-li-dong", recipient_account_id: "qq-wang-lei", file
+  }, { sent_time: sentAt })), /known as offline/);
+
+  let receiverState = sender();
+  receiverState = applyQQEvent(receiverState, event("OFFLINE-NOTIFY", "qq.file.offline.receive", "wl-pc", {
+    transfer_id: "T-OFFLINE", conversation_id: "C-1",
+    sender_account_id: "qq-li-dong", recipient_account_id: "qq-wang-lei", file,
+    origin: { device_id: "ld-pc", event_id: "OFFLINE-OFFER", transfer_id: "T-OFFLINE", sent_time: sentAt }
+  }, { received_time: "2008-11-02T08:10:00+08:00" }));
+  assert.equal(receiverState.qq.fileTransfers["T-OFFLINE"].status, "offline_available");
+  assert.equal(receiverState.qq.fileTransfers["T-OFFLINE"].received_time, "2008-11-02T08:10:00+08:00");
+  assert.equal(senderState.qq.fileTransfers["T-OFFLINE"].status, "offline_pending");
+  receiverState = applyQQEvent(receiverState, event("DEFER", "qq.file.defer", "wl-pc", { transfer_id: "T-OFFLINE" }));
+  assert.equal(receiverState.qq.fileTransfers["T-OFFLINE"].status, "deferred");
+  receiverState = applyQQEvent(receiverState, event("ACCEPT-LATER", "qq.file.accept", "wl-pc", { transfer_id: "T-OFFLINE" }));
+  assert.equal(receiverState.qq.fileTransfers["T-OFFLINE"].status, "accepted");
+});
+
+test("offline file notifications enforce origin device and timestamp chronology", () => {
+  const payload = {
+    transfer_id: "T-OFFLINE", conversation_id: "C-1",
+    sender_account_id: "qq-li-dong", recipient_account_id: "qq-wang-lei", file,
+    origin: { device_id: "ld-pc", event_id: "OFFLINE-OFFER", transfer_id: "T-OFFLINE", sent_time: sentAt }
+  };
+  assert.throws(() => applyQQEvent(sender(), event("SAME-DEVICE", "qq.file.offline.receive", "ld-pc", payload, {
+    received_time: receivedAt
+  })), /different device/);
+  assert.throws(() => applyQQEvent(sender(), event("EARLY", "qq.file.offline.receive", "wl-pc", payload, {
+    received_time: "2008-11-01T19:49:59+08:00"
+  })), /not before sent_time/);
+});
