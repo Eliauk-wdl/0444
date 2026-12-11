@@ -373,7 +373,7 @@ export function applyQQEvent(deviceState, event) {
   const p = event.payload || {};
 
   if (type.startsWith("qq.file.")) {
-    applyFileTransferEvent(next, qq, event);
+    if (!applyFileTransferEvent(next, qq, event)) return null;
     return next;
   }
 
