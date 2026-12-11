@@ -155,7 +155,8 @@ function submitDraft(qq, event, trigger) {
       message: { ...source, conversation_id: conversationId, text: draft.text }
     }
   };
-  const sent = appendMessage(qq, sendEvent, "outgoing", p.kind === "group" ? "group" : "direct");
+  const conversationKind = event.type === "qq.group.message.send" || p.kind === "group" ? "group" : "direct";
+  const sent = appendMessage(qq, sendEvent, "outgoing", conversationKind);
   delete qq.drafts[conversationId];
   return sent;
 }
