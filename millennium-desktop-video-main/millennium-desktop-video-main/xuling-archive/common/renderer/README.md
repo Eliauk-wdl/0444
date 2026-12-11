@@ -36,8 +36,8 @@ The command refuses to capture if there are no source messages or source event I
 ## Current limits
 
 - The styling is a period-inspired baseline, not yet a pixel-accurate reconstruction of a verified November 2008 QQ build.
-- The capture script has been added but has not yet been executed in a Playwright browser in this environment.
-- EP01 screenshots must not be generated until the actual EP01 event stream is connected and the exact message sequence has been validated.
+- CI executes the capture script in Chromium against a synthetic fixture and validates the real 1440x1080 PNG plus its evidence sidecar.
+- This synthetic browser test is not an EP01 capture. EP01 screenshots must not be generated until the actual EP01 event stream is connected and the exact message sequence has been validated.
 
 ## Desktop/window lifecycle
 
@@ -50,3 +50,13 @@ The command refuses to capture if there are no source messages or source event I
 ## Automated browser validation
 
 CI installs Playwright and Chromium and runs `qq2008-browser.test.mjs`. That test launches the actual capture script against a small synthetic fixture (not an episode), then checks the PNG signature, 1440x1080 metadata, SHA-256, and message/event lineage in the evidence sidecar.
+
+
+## Composer send semantics
+
+- The default local send shortcut is **Ctrl+Enter**, consistent with contemporary QQ usage documentation for the 2008 period.
+- Plain Enter inserts a newline by default; Shift+Enter also inserts a newline.
+- The local preference can explicitly switch the send shortcut to Enter through `qq.composer.send_shortcut.set`.
+- The Send button always submits the visible non-empty draft.
+- All outgoing direct and group messages must pass through the draft-gated submit path. A send event without a matching draft, without `sent_time`, or with text that differs from the visible draft is rejected.
+- An unsent draft never receives `sent_time`; the timestamp is created only by the actual send event.
