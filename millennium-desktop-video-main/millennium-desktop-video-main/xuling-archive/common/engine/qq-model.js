@@ -409,6 +409,7 @@ export function applyQQEvent(deviceState, event) {
       }
       break;
     }
+    case "qq.contact.double_click":
     case "qq.contact.open": {
       const conversationId = p.conversation_id;
       ensureConversation(qq, conversationId, p.kind || "direct");
