@@ -236,6 +236,18 @@
       "runtime_status": "planned"
     },
     {
+      "type": "qq.main.open",
+      "domain": "qq",
+      "description": "打开QQ主面板和好友列表",
+      "runtime_status": "state-model-implemented"
+    },
+    {
+      "type": "qq.main.search",
+      "domain": "qq",
+      "description": "在QQ主面板搜索本机联系人列表",
+      "runtime_status": "state-model-implemented"
+    },
+    {
       "type": "qq.presence.update",
       "domain": "qq",
       "description": "QQ在线/离线状态变化",
