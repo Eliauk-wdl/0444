@@ -433,8 +433,9 @@ function applyFileTransferEvent(state, qq, event) {
     }
     case "qq.file.decline":
     case "qq.file.cancel": {
-      if (!existing || ["completed", "declined", "cancelled", "failed", "offline_pending"].includes(existing.status)) {
-        throw new Error("QQ file transfer is already terminal or does not exist; pending offline delivery cannot be cancelled locally");
+      if (!existing || ["completed", "declined", "cancelled", "failed"].includes(existing.status) ||
+          (event.type === "qq.file.decline" && existing.status === "offline_pending")) {
+        throw new Error("QQ file transfer is already terminal or does not exist");
       }
       const status = event.type === "qq.file.decline" ? "declined" : "cancelled";
       qq.fileTransfers[transferId] = setStatus(existing, status);
