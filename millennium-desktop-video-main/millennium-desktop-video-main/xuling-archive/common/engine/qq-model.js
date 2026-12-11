@@ -10,6 +10,8 @@ export function createQQState(initial = {}) {
   return {
     accounts: clone(initial.accounts || {}),
     presence: clone(initial.presence || {}),
+    contacts: clone(initial.contacts || []),
+    contactGroups: clone(initial.contactGroups || []),
     conversations: clone(initial.conversations || {}),
     drafts: clone(initial.drafts || {}),
     activeConversationId: initial.activeConversationId || null,
@@ -146,6 +148,21 @@ export function applyQQEvent(deviceState, event) {
   const p = event.payload || {};
 
   switch (type) {
+    case "qq.main.open": {
+      if (Array.isArray(p.contacts)) qq.contacts = clone(p.contacts);
+      if (Array.isArray(p.groups)) qq.contactGroups = clone(p.groups);
+      ensureQQWindow(next, "qq-main", "qq2008-main", p.title || "QQ", { account_id: p.account_id || null }, { x: 690, y: 70, width: 300, height: 620 });
+      break;
+    }
+    case "qq.contact.open": {
+      const conversationId = p.conversation_id;
+      ensureConversation(qq, conversationId, p.kind || "direct");
+      if (Array.isArray(p.participants)) qq.conversations[conversationId].participants = clone(p.participants);
+      qq.activeConversationId = conversationId;
+      qq.historyView.open = false;
+      ensureQQWindow(next, `qq-chat:${conversationId}`, "qq2008-chat", p.title || "QQ聊天", { conversation_id: conversationId });
+      break;
+    }
     case "qq.conversation.open": {
       const conversationId = p.conversation_id;
       ensureConversation(qq, conversationId, p.kind || "direct");
