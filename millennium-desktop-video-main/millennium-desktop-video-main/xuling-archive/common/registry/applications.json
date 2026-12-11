@@ -8,15 +8,15 @@
       "name": "Windows XP桌面",
       "category": "operating-system-ui",
       "era": "2008",
-      "implementation_status": "prototype-or-partial",
-      "notes": "简体中文、Luna主题、4:3桌面。"
+      "implementation_status": "待工程核验",
+      "notes": "简体中文、Luna主题、4:3桌面。 当前代码存在屏幕状态运行时原型，但实际渲染状态尚未核验。"
     },
     {
       "id": "qq2008-client",
       "name": "QQ2008简体中文版",
       "category": "instant-messaging",
       "era": "2008",
-      "implementation_status": "unverified-feature-set",
+      "implementation_status": "具体版本与功能待核验",
       "version": "exact-build-unconfirmed",
       "notes": "聊天、历史记录、群聊、文件传输、QQ空间等能力需按具体版本逐项核验。"
     },
@@ -25,7 +25,7 @@
       "name": "Internet Explorer",
       "category": "browser",
       "era": "2008",
-      "implementation_status": "planned",
+      "implementation_status": "待工程核验",
       "notes": "旧式工具栏、地址栏和网页布局；具体版本待确认。"
     },
     {
@@ -33,7 +33,7 @@
       "name": "旧式论坛网页",
       "category": "web-application",
       "era": "2008",
-      "implementation_status": "planned",
+      "implementation_status": "待工程核验",
       "notes": "不得制作成现代社区或云端后台。"
     },
     {
@@ -41,7 +41,7 @@
       "name": "记事本",
       "category": "text-editor",
       "era": "2008",
-      "implementation_status": "partial",
+      "implementation_status": "待工程核验",
       "notes": "需支持文本编辑、保存、重新打开和搜索相关剧情操作。"
     },
     {
@@ -49,7 +49,7 @@
       "name": "Microsoft Office Word 2003时期界面",
       "category": "word-processor",
       "era": "2008",
-      "implementation_status": "planned",
+      "implementation_status": "待工程核验",
       "notes": "使用时代相符的文档、打印预览和窗口行为。"
     },
     {
@@ -57,7 +57,7 @@
       "name": "Microsoft Office Excel 2003时期界面",
       "category": "spreadsheet",
       "era": "2008",
-      "implementation_status": "partial",
+      "implementation_status": "待工程核验",
       "notes": "支持表格单元格、行列、筛选/排序等剧情需要的行为。"
     },
     {
@@ -65,7 +65,7 @@
       "name": "Windows资源管理器",
       "category": "file-manager",
       "era": "2008",
-      "implementation_status": "partial",
+      "implementation_status": "待工程核验",
       "notes": "文件夹、复制、移动、删除、属性及文件列表。"
     },
     {
@@ -73,7 +73,7 @@
       "name": "Windows图片和传真查看器风格窗口",
       "category": "image-viewer",
       "era": "2008",
-      "implementation_status": "planned",
+      "implementation_status": "待工程核验",
       "notes": "图片查看、缩放、并排比较和截图保存。"
     },
     {
@@ -81,7 +81,7 @@
       "name": "压缩包管理器",
       "category": "archive",
       "era": "2008",
-      "implementation_status": "planned",
+      "implementation_status": "待工程核验",
       "notes": "创建、添加文件、打开和解压；文件扩展名与图标需符合故事设定。"
     },
     {
@@ -89,7 +89,7 @@
       "name": "音频播放器",
       "category": "audio",
       "era": "2008",
-      "implementation_status": "planned",
+      "implementation_status": "待工程核验",
       "notes": "附件打开、播放/暂停/停止及未播放状态。"
     },
     {
@@ -97,7 +97,7 @@
       "name": "打印预览",
       "category": "printing",
       "era": "2008",
-      "implementation_status": "planned",
+      "implementation_status": "待工程核验",
       "notes": "页面布局、页码和打印状态。"
     },
     {
@@ -105,7 +105,7 @@
       "name": "星海网吧计费后台",
       "category": "cybercafe-management",
       "era": "2008",
-      "implementation_status": "planned-fictional-ui",
+      "implementation_status": "待工程核验",
       "notes": "虚构软件界面，支持上机时长、会员卡和计费记录。"
     },
     {
@@ -113,7 +113,7 @@
       "name": "网吧机器日志查看器",
       "category": "system-logs",
       "era": "2008",
-      "implementation_status": "planned-fictional-ui",
+      "implementation_status": "待工程核验",
       "notes": "机器开关机、状态和本地日志。"
     },
     {
@@ -121,7 +121,7 @@
       "name": "网吧监控管理端",
       "category": "surveillance-index",
       "era": "2008",
-      "implementation_status": "planned-fictional-ui",
+      "implementation_status": "待工程核验",
       "notes": "静态抓拍和索引；静帧不得暗示存在连续视频。"
     },
     {
@@ -129,7 +129,7 @@
       "name": "医院工作记录系统",
       "category": "work-records",
       "era": "2008",
-      "implementation_status": "planned-fictional-ui",
+      "implementation_status": "待工程核验",
       "notes": "只用完全虚构、去标识化测试数据。"
     }
   ]
