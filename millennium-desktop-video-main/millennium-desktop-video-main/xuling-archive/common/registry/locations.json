@@ -86,12 +86,6 @@
       "name": "李冬家",
       "type": "home",
       "story_function": "李冬家中电脑所在地点；EP01主要屏幕视角之一。"
-    },
-    {
-      "id": "wang-lei-home",
-      "name": "王磊家",
-      "type": "home",
-      "story_function": "王磊家中旧电脑所在地点，与小卖部后屋电脑严格区分。"
     }
   ]
 }
