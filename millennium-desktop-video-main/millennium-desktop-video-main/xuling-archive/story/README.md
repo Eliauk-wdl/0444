@@ -9,7 +9,7 @@
 | [第一季完整剧本大纲](./SEASON-OUTLINE-v1.0.md) | v1.0 | 当前故事主稿 |
 | [EP01剧本](./EP01-SCRIPT-v1.1.md) | v1.1 | 连续性修订稿 |
 | [连续性复审台账](./CONTINUITY-AUDIT-v1.1.md) | v1.1 | 第一轮复审，非全季最终验收 |
-| [全季统一制作包](./production/SEASON-PRODUCTION-PACKAGE-v1.1.md) | v1.1 | 工作稿 |
+| [全季统一制作包](./production/SEASON-PRODUCTION-PACKAGE-v1.2.md) | v1.2 | 目录路径修订稿，待审核 |
 | [EP01制作包](./production/EP01-PRODUCTION-PACKAGE-v1.1.md) | v1.1 | 工作稿 |
 | [故事素材盘点与缺口](./STORY-ASSET-INVENTORY-v1.0.md) | v1.0 | 仓库资料盘点，非完整素材总表 |
 
