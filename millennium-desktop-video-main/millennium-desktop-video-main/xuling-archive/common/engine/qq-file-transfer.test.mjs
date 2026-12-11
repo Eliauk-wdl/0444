@@ -179,3 +179,26 @@ test("offline file notifications enforce origin device and timestamp chronology"
     received_time: "2008-11-01T19:49:59+08:00"
   })), /not before sent_time/);
 });
+
+
+test("offline sender and receiver windows show distinct queue and availability states", () => {
+  let out = sender();
+  out = applyQQEvent(out, event("PRESENCE", "qq.presence.update", "ld-pc", {
+    account_id: "qq-wang-lei", status: "offline"
+  }));
+  out = applyQQEvent(out, event("OFFLINE-OFFER", "qq.file.offline.offer", "ld-pc", {
+    transfer_id: "T-OFFLINE", conversation_id: "C-1",
+    sender_account_id: "qq-li-dong", recipient_account_id: "qq-wang-lei", file
+  }, { sent_time: sentAt }));
+  const senderHtml = renderQQFileTransferWindow({ qqState: out.qq, transferId: "T-OFFLINE" });
+  assert.match(senderHtml, /等待好友上线/);
+
+  let incoming = sender();
+  incoming = applyQQEvent(incoming, event("OFFLINE-NOTIFY", "qq.file.offline.receive", "wl-pc", {
+    transfer_id: "T-OFFLINE", conversation_id: "C-1",
+    sender_account_id: "qq-li-dong", recipient_account_id: "qq-wang-lei", file,
+    origin: { device_id: "ld-pc", event_id: "OFFLINE-OFFER", transfer_id: "T-OFFLINE", sent_time: sentAt }
+  }, { received_time: receivedAt }));
+  const receiverHtml = renderQQFileTransferWindow({ qqState: incoming.qq, transferId: "T-OFFLINE" });
+  assert.match(receiverHtml, /离线文件待接收/);
+});
