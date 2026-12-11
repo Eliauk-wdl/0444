@@ -66,7 +66,8 @@
 .qq-history-toolbar { justify-content: space-between; min-height: 34px; }
 .qq-history-toolbar input { width: 180px; border: 1px solid #aebfcd; background: #fff; }
 .qq-history-transcript { background: #fff; }
-.qq-history-footer { padding: 5px 9px; color: #748694; border-top: 1px solid #d3dfe8; background: #f2f6fa; font-size: 10px; }
+.qq-history-footer { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:5px 9px; color:#748694; border-top:1px solid #d3dfe8; background:#f2f6fa; font-size:10px; }
+.qq-history-page-controls { color:#386f9b; white-space:nowrap; }
 .qq-empty { padding: 22px; color: #999; text-align: center; }
 
 /* Desktop shell: all coordinates use the 1024x768 logical canvas. */
