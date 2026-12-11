@@ -19,6 +19,9 @@
 
 - [故事版本来源与优先级决策](./STORY-SOURCE-DECISION-v1.0.md) | v1.0 | 记录v2.2/v1.2来源优先级及旧版本取舍
 
+- [素材来源、授权与使用边界](./assets/SOURCE-AND-LICENSE-BOUNDARIES-v1.0.md)
+- [当前素材交付状态](./assets/ASSET-DELIVERY-STATUS-v1.0.md)
+
 ## 目录移交
 
 - [故事目录移交说明](./PORTABILITY-GUIDE-v1.0.md)
