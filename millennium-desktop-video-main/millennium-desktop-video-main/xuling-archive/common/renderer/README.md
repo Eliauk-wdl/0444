@@ -75,3 +75,11 @@ CI installs Playwright and Chromium and runs `qq2008-browser.test.mjs`. That tes
 - Incoming transfer offer, accept, progress, complete, decline, cancel and failure are device-local events.
 - `qq.file.save_as` is allowed only after a completed incoming transfer. It creates a local file record with transfer ID, originating event ID, local path and creation time; duplicate local IDs/paths and repeated saves are rejected.
 - The current renderer displays the saved path. The model does not write real file bytes to the host filesystem; file content/materialization remains a separate renderer/export implementation task.
+
+
+## QQ2008 offline file path
+
+- The sender may create `qq.file.offline.offer` only when that device's last recorded contact presence is explicitly `offline`. The sender's record remains `offline_pending`; it does not fabricate a receiver-side arrival.
+- A later `qq.file.offline.receive` event on a different registered device records the notification time separately from the original send time and creates an `offline_available` receiver record.
+- The receiver may accept immediately, defer with `qq.file.defer`, accept later, or decline. The sender and receiver remain independent until an explicit event updates each side.
+- This is an authored historical-behavior simulation. It does not contact QQ servers, infer a real network connection, or implement a seven-day expiry unless a future episode explicitly models a verified expiry rule.
