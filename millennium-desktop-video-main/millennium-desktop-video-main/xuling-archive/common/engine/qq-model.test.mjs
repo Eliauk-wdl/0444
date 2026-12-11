@@ -7,13 +7,18 @@ function device() {
 }
 
 test("outgoing and incoming messages are stored as separate device-local records", () => {
-  const sent = applyQQEvent(device(), {
+  let sender = applyQQEvent(device(), {
+    id: "DRAFT-1", type: "qq.draft.update", at: 0, order: 0,
+    payload: { conversation_id: "C-1", text: "在吗？" }
+  });
+  const sent = applyQQEvent(sender, {
     id: "SEND-1", type: "qq.message.send", at: 1, order: 0,
     world_time: { sent_time: "2008-11-01T19:46:38+08:00" },
-    payload: { message: { id: "M-1", conversation_id: "C-1", sender_account_id: "qq-li-dong", recipient_account_id: "qq-wang-lei", text: "在吗？" } }
+    payload: { conversation_id: "C-1", message: { id: "M-1", conversation_id: "C-1", sender_account_id: "qq-li-dong", recipient_account_id: "qq-wang-lei", text: "在吗？" } }
   });
   assert.equal(sent.qq.conversations["C-1"].messages[0].direction, "outgoing");
   assert.equal(sent.qq.conversations["C-1"].messages[0].sent_time, "2008-11-01T19:46:38+08:00");
+  assert.equal(sent.qq.drafts["C-1"], undefined);
 
   const received = applyQQEvent(device(), {
     id: "RECEIVE-1", type: "qq.message.receive", at: 2, order: 0,
@@ -120,4 +125,77 @@ test("draft append and backspace reconstruct character-by-character keyboard inp
     id: "D4", type: "qq.draft.backspace", at: 4, order: 0,
     payload: { conversation_id: "C1", count: 0 }
   }), /positive integer/);
+});
+
+test("default QQ2008 Ctrl+Enter sends a non-empty draft while Enter inserts a newline", () => {
+  let state = applyQQEvent(device(), {
+    id: "D1", type: "qq.draft.update", at: 1, order: 0,
+    payload: { conversation_id: "C1", text: "第一行" }
+  });
+  state = applyQQEvent(state, {
+    id: "ENTER-1", type: "qq.composer.enter", at: 2, order: 0,
+    world_time: { operator_action_time: "2008-11-01T19:47:01+08:00" },
+    payload: { conversation_id: "C1", key: "Enter" }
+  });
+  assert.equal(state.qq.drafts.C1.text, "第一行\\n");
+  assert.equal(state.qq.conversations.C1, undefined);
+  state = applyQQEvent(state, {
+    id: "CTRL-ENTER-1", type: "qq.composer.ctrl_enter", at: 3, order: 0,
+    world_time: { sent_time: "2008-11-01T19:47:02+08:00" },
+    payload: { conversation_id: "C1", key: "Enter", message: {
+      id: "M1", conversation_id: "C1", sender_account_id: "me", text: "第一行\\n"
+    } }
+  });
+  assert.equal(state.qq.conversations.C1.messages[0].text, "第一行\\n");
+  assert.equal(state.qq.conversations.C1.messages[0].sent_time, "2008-11-01T19:47:02+08:00");
+  assert.equal(state.qq.drafts.C1, undefined);
+});
+
+test("QQ send button sends the exact visible draft and rejects mismatched text", () => {
+  let state = applyQQEvent(device(), {
+    id: "D1", type: "qq.draft.update", at: 1, order: 0,
+    payload: { conversation_id: "C1", text: "可发送内容" }
+  });
+  assert.throws(() => applyQQEvent(state, {
+    id: "BAD-SEND", type: "qq.composer.send_button", at: 2, order: 0,
+    world_time: { sent_time: "2008-11-01T19:48:00+08:00" },
+    payload: { conversation_id: "C1", message: {
+      id: "M1", sender_account_id: "me", text: "另一段内容"
+    } }
+  }), /exactly match the visible draft/);
+  state = applyQQEvent(state, {
+    id: "SEND", type: "qq.composer.send_button", at: 3, order: 0,
+    world_time: { sent_time: "2008-11-01T19:48:01+08:00" },
+    payload: { conversation_id: "C1", message: {
+      id: "M1", sender_account_id: "me", text: "可发送内容"
+    } }
+  });
+  assert.equal(state.qq.conversations.C1.messages[0].text, "可发送内容");
+});
+
+test("direct outgoing message event cannot bypass the unsent draft", () => {
+  assert.throws(() => applyQQEvent(device(), {
+    id: "SEND-WITHOUT-DRAFT", type: "qq.message.send", at: 1, order: 0,
+    world_time: { sent_time: "2008-11-01T19:49:00+08:00" },
+    payload: { conversation_id: "C1", message: {
+      id: "M1", sender_account_id: "me", text: "不能绕过草稿"
+    } }
+  }), /cannot send an empty or missing QQ draft/);
+});
+
+test("QQ send shortcut can be changed locally to Enter", () => {
+  let state = applyQQEvent(device(), {
+    id: "SET", type: "qq.composer.send_shortcut.set", at: 1, order: 0,
+    payload: { shortcut: "enter" }
+  });
+  state = applyQQEvent(state, {
+    id: "DRAFT", type: "qq.draft.update", at: 2, order: 0,
+    payload: { conversation_id: "C1", text: "按Enter发送" }
+  });
+  state = applyQQEvent(state, {
+    id: "ENTER-SEND", type: "qq.composer.enter", at: 3, order: 0,
+    world_time: { sent_time: "2008-11-01T19:50:00+08:00" },
+    payload: { conversation_id: "C1", message: { id: "M1", sender_account_id: "me" } }
+  });
+  assert.equal(state.qq.conversations.C1.messages[0].text, "按Enter发送");
 });
