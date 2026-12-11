@@ -6,6 +6,34 @@
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
+// Canonical v2 event names can enter the existing single-device prototype.
+// This adapter is intentionally limited: it does not claim that QQ history,
+// message persistence, or multi-device state is implemented yet.
+export const LEGACY_EVENT_ALIASES = Object.freeze({
+  "desktop.wallpaper.set": "desktop.wallpaper",
+  "desktop.icons.set": "desktop.icons",
+  "window.geometry.set": "window.geometry",
+  "window.data.merge": "window.data",
+  "qq.message.send": "chat.message",
+  "qq.message.receive": "chat.message",
+  "qq.draft.update": "chat.input",
+  "qq.draft.delete": "chat.input",
+  "filesystem.file.create": "file.create",
+  "filesystem.file.open": "file.open",
+  "system.clock.set": "system.clock",
+  "system.display.blackout": "screen.blackout"
+});
+
+export function normalizeEvent(event) {
+  if (!event || typeof event !== "object") {
+    throw new TypeError("event must be an object");
+  }
+  const normalizedType = LEGACY_EVENT_ALIASES[event.type] || event.type;
+  const payload = clone(event.payload || {});
+  if (event.type === "qq.draft.delete") payload.text = "";
+  return { ...event, type: normalizedType, payload };
+}
+
 export function createInitialState(episode) {
   return clone(episode.initial_state || {
     desktop: { wallpaper: "default", icons: [] },
@@ -29,7 +57,9 @@ function ensureWindow(state, id) {
 }
 
 export function applyEvent(state, event) {
+  const normalized = normalizeEvent(event);
   const next = clone(state);
+  event = normalized;
   const p = event.payload || {};
   const id = event.target || p.window_id || p.id;
 
