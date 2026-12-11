@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "source_basis": "第一季大纲v2.2；未在来源中出现的QQ号码、账号ID和群号一律留空",
+  "policy": "Display names are story-visible labels, not proof of real-world identity. Never invent numeric QQ IDs.",
+  "accounts": [
+    {
+      "id": "qq-li-dong",
+      "platform": "qq",
+      "owner_character_id": "li-dong",
+      "display_name": "猫冬",
+      "account_number": null,
+      "identity_status": "character-linked-display-name",
+      "notes": "QQ号码未在当前大纲中提供。"
+    },
+    {
+      "id": "qq-sun-yong",
+      "platform": "qq",
+      "owner_character_id": "sun-yong",
+      "display_name": "二勇",
+      "account_number": null,
+      "identity_status": "character-linked-display-name",
+      "notes": "QQ号码未在当前大纲中提供。"
+    },
+    {
+      "id": "qq-zhou-xue",
+      "platform": "qq",
+      "owner_character_id": "zhou-xue",
+      "display_name": "雪ル",
+      "account_number": null,
+      "identity_status": "character-linked-display-name",
+      "notes": "QQ号码未在当前大纲中提供。"
+    },
+    {
+      "id": "qq-wang-lei",
+      "platform": "qq",
+      "owner_character_id": "wang-lei",
+      "display_name": "磊子",
+      "account_number": null,
+      "identity_status": "character-linked-display-name",
+      "notes": "QQ号码未在当前大纲中提供。"
+    },
+    {
+      "id": "qq-han-ye",
+      "platform": "qq",
+      "owner_character_id": "han-ye",
+      "display_name": "老K",
+      "account_number": null,
+      "identity_status": "character-linked-display-name",
+      "notes": "QQ号码未在当前大纲中提供。"
+    },
+    {
+      "id": "qq-ban-xian-unconfirmed",
+      "platform": "qq",
+      "owner_character_id": "ban-xian",
+      "display_name": null,
+      "account_number": null,
+      "identity_status": "unconfirmed",
+      "notes": "大纲确认经论坛联系方式进入QQ聊天，但未给出其QQ昵称或号码。"
+    },
+    {
+      "id": "qq-er-ge-unknown",
+      "platform": "qq",
+      "owner_character_id": "er-ge-unknown",
+      "display_name": "二哥",
+      "account_number": null,
+      "identity_status": "identity-unresolved",
+      "notes": "旧账号身份未确认；不得自动归属孙勇或其他人物。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "qq-group-weiziwa-old",
+      "platform": "qq-group",
+      "display_name": "苇子洼旧群",
+      "group_number": null,
+      "created_time": "2006-03-19",
+      "member_count": 47,
+      "owner_character_id": null,
+      "identity_status": "group-established-owner-unknown",
+      "notes": "群号及创建者未在当前大纲中给出；2006-04-02记录中有一条无发送者身份的“别回”。"
+    }
+  ]
+}
