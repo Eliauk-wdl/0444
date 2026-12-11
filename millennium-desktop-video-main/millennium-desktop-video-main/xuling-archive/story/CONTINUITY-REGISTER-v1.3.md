@@ -113,7 +113,7 @@ EP31的`1101_对话双日期.png`只能由前两张同文消息截图重新整�
 
 ### 6.3 素材总表状态
 
-旧CSV《全季素材总表.csv》已从用户Library找回，当前版本已重建为`story/STORY-ASSET-INVENTORY-v1.3.md`。CSV原件不在当前GitHub分支；Markdown重建表保留C-001—C-010及EP01—EP32共42个编号条目，并标记旧版本冲突。EP01旧制作资料包中已找到三张历史样图，但昵称/内容与当前剧本不一致，不能作为正式证据；当前GitHub工作分支尚未包含共享素材二进制。共享素材已在Library原包中找到并完成格式初检，路径、哈希和使用限制见`story/assets/ASSET-VERIFICATION-v1.0.md`。
+旧CSV《全季素材总表.csv》已从用户Library找回，当前版本已重建为`story/STORY-ASSET-INVENTORY-v1.4.md`。CSV原件不在当前GitHub分支；Markdown重建表保留C-001—C-010及EP01—EP32共42个编号条目，并标记旧版本冲突。EP01旧制作资料包中已找到三张历史样图，但昵称/内容与当前剧本不一致，不能作为正式证据；当前GitHub工作分支尚未包含共享素材二进制。共享素材已在Library原包中找到并完成格式初检，路径、哈希和使用限制见`story/assets/ASSET-VERIFICATION-v1.1.md`。
 
 ## 7. 证据证明范围台账
 

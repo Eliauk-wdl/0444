@@ -45,7 +45,7 @@ npm test
 
 ## 6. 共享素材状态
 
-Library中已找到原全季资料包的壁纸、桌面布局参考图、6枚符号头像、72个PNG图标、24个SVG图标和5条WAV。当前二进制尚未迁入GitHub；具体文件格式、尺寸、时长、哈希与冲突见`story/assets/ASSET-VERIFICATION-v1.0.md`。
+Library中已找到原全季资料包的壁纸、桌面布局参考图、6枚符号头像、72个PNG图标、24个SVG图标和5条WAV。当前二进制尚未迁入GitHub；具体文件格式、尺寸、时长、哈希与冲突见`story/assets/ASSET-VERIFICATION-v1.1.md`。
 
 ## 7. 验证纪律
 

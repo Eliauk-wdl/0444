@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "source_basis": "story/STORY-ASSET-INVENTORY-v1.2.md; story/assets/ASSET-VERIFICATION-v1.0.md",
-  "policy": "Shared assets were physically checked in the Library source archive. Binary files are not yet present in this GitHub branch; statuses below must not be treated as production-ready or accepted.",
+  "source_basis": "story/STORY-ASSET-INVENTORY-v1.4.md; story/assets/ASSET-VERIFICATION-v1.1.md",
+  "policy": "Shared assets were physically checked in the Library source archive and separate generated reference images. Binary files are not yet present in this GitHub branch; statuses below must not be treated as production-ready or accepted.",
   "assets": [
     {
       "id": "C-001",
@@ -10,7 +10,7 @@
       "type": "desktop-background",
       "status": "Library已找到；待迁入GitHub与许可复核",
       "rights_status": "原创非微软壁纸",
-      "notes": "源文件为1024x768 PNG，SHA-256登记于story/assets/ASSET-VERIFICATION-v1.0.md；非微软官方壁纸。"
+      "notes": "源文件为1024x768 PNG，SHA-256登记于story/assets/ASSET-VERIFICATION-v1.1.md；非微软官方壁纸。"
     },
     {
       "id": "C-002",
@@ -19,16 +19,16 @@
       "type": "desktop-icons",
       "status": "Library已找到；待迁入GitHub与许可复核",
       "rights_status": "原创示意图标",
-      "notes": "原包含72个PNG与24个SVG，共24种图标类型；非Windows官方图标。"
+      "notes": "12种基础桌面图标，72个PNG尺寸文件（16/32/48px）与12个SVG；非Windows官方图标。"
     },
     {
       "id": "C-003",
-      "name": "项目专属资料图标包（24种图标类型）",
+      "name": "项目专属资料图标包（12种专项图标类型）",
       "scope": "season",
       "type": "file-icons",
       "status": "Library已找到；待迁入GitHub与许可复核",
       "rights_status": "项目专属图标包",
-      "notes": "72个PNG尺寸文件（16/32/48px）与24个SVG；补充包与全季包有重复，迁移时只保留一份。"
+      "notes": "12种专项资料/证据图标，36个PNG尺寸文件与12个SVG；与基础图标合计24种类型。补充包与全季包有重复，迁移时只保留一份。"
     },
     {
       "id": "C-004",

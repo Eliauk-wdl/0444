@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "source_basis": "story/STORY-ASSET-INVENTORY-v1.2.md; story/assets/ASSET-VERIFICATION-v1.0.md",
+  "source_basis": "story/STORY-ASSET-INVENTORY-v1.4.md; story/assets/ASSET-VERIFICATION-v1.1.md",
   "policy": "Library source WAV files were inspected. All are mono 44.1kHz 16-bit PCM; final production master requires 48kHz 24-bit. Binary files are not yet present in this GitHub branch.",
   "assets": [
     {
