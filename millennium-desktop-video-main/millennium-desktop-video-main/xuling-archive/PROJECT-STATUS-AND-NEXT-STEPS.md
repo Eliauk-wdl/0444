@@ -1,6 +1,6 @@
 # 《岫岭存档》项目上下文、进度与下一步
 
-**文档版本：** 1.4  
+**文档版本：** 1.5  
 **盘点日期：** 2026-12-11  
 **适用工程：** `xuling-archive/`  
 **开发分支：** `work/engine-rebuild`  
@@ -46,10 +46,10 @@ CI成功只证明对应提交的自动化测试通过，不代表EP01正式事�
 - 仓库有EP01剧本v1.1和EP01制作包v1.1。
 - 仓库有全季统一制作包v1.1和连续性复审台账v1.1。
 - 当前仓库未发现EP02—EP32独立完整剧本或分集制作包。
-- 当前仓库树未发现CSV素材总表；旧表不能视为已迁移。
+- 旧CSV《全季素材总表.csv》已从用户Library找回，并重建为`story/STORY-ASSET-INVENTORY-v1.1.md`；原CSV不在当前GitHub分支，旧表内容仍需按当前大纲逐项校准。
 - 三张EP01证据截图的文件名与用途已在剧本中定义，但正式图像文件尚未在本归档目录中核验到。
 
-详细缺口见 [故事素材盘点与缺口 v1.0](./story/STORY-ASSET-INVENTORY-v1.0.md)、[32集资料覆盖矩阵 v1.0](./story/SEASON-EPISODE-MATRIX-v1.0.md)和[第一季连续性总台账 v1.0](./story/CONTINUITY-REGISTER-v1.0.md)。
+详细资料见[故事素材总表v1.1](./story/STORY-ASSET-INVENTORY-v1.1.md)、[32集资料覆盖矩阵v1.0](./story/SEASON-EPISODE-MATRIX-v1.0.md)和[第一季连续性总台账v1.1](./story/CONTINUITY-REGISTER-v1.1.md)。
 
 ## 5. EP01与EP31关键证据链
 

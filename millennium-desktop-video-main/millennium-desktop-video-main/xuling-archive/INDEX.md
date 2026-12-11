@@ -1,6 +1,6 @@
 # 《岫岭存档》工程资料索引
 
-**版本：** v1.6  
+**版本：** v1.7  
 **更新日期：** 2026-12-11
 
 资料分为两大区，程序代码与故事制作资料不再混放。
@@ -20,7 +20,7 @@
 
 - [第一季完整剧本大纲 v1.0](./story/SEASON-OUTLINE-v1.0.md)
 - [32集资料覆盖矩阵 v1.0](./story/SEASON-EPISODE-MATRIX-v1.0.md)
-- [第一季连续性总台账 v1.0](./story/CONTINUITY-REGISTER-v1.0.md)
+- [第一季连续性总台账 v1.1](./story/CONTINUITY-REGISTER-v1.1.md)
 - [EP01剧本 v1.1](./story/EP01-SCRIPT-v1.1.md)
 - [连续性复审台账 v1.1](./story/CONTINUITY-AUDIT-v1.1.md)
 - [全季统一制作包 v1.2](./story/production/SEASON-PRODUCTION-PACKAGE-v1.2.md)
