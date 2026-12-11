@@ -59,3 +59,61 @@ test("canonical QQ event names adapt to the legacy screen-state primitive", () =
   assert.equal(state.windows.chat.data.messages[0].text, "在吗？");
   assert.equal(state.windows.chat.data.input, "我在。");
 });
+
+
+test("window maximize and restore preserve the original geometry and focus state", () => {
+  const source = {
+    ...episode,
+    events: [
+      { id: "OPEN", at: 1, type: "window.open", target: "qq", payload: {
+        title: "QQ聊天", app: "qq-chat", x: 120, y: 80, width: 620, height: 500
+      } },
+      { id: "MAX", at: 2, type: "window.maximize", target: "qq", payload: {} },
+      { id: "RESTORE", at: 3, type: "window.restore", target: "qq", payload: {} }
+    ]
+  };
+  const maximized = stateAt(source, 2.5).windows.qq;
+  assert.equal(maximized.maximized, true);
+  assert.deepEqual(maximized.restoreGeometry, { x: 120, y: 80, width: 620, height: 500 });
+  const restored = stateAt(source, 4).windows.qq;
+  assert.equal(restored.maximized, false);
+  assert.deepEqual(
+    { x: restored.x, y: restored.y, width: restored.width, height: restored.height },
+    { x: 120, y: 80, width: 620, height: 500 }
+  );
+  assert.equal(restored.restoreGeometry, undefined);
+});
+
+test("window move and resize update geometry without mutating other windows", () => {
+  const source = {
+    ...episode,
+    events: [
+      { id: "OPEN-A", at: 1, type: "window.open", target: "a", payload: { x: 10, y: 20, width: 300, height: 200 } },
+      { id: "OPEN-B", at: 1, order: 1, type: "window.open", target: "b", payload: { x: 400, y: 30, width: 250, height: 180 } },
+      { id: "MOVE-A", at: 2, type: "window.move", target: "a", payload: { x: 50, y: 60 } },
+      { id: "RESIZE-A", at: 3, type: "window.resize", target: "a", payload: { width: 500, height: 400 } }
+    ]
+  };
+  const state = stateAt(source, 4);
+  assert.deepEqual(
+    { x: state.windows.a.x, y: state.windows.a.y, width: state.windows.a.width, height: state.windows.a.height },
+    { x: 50, y: 60, width: 500, height: 400 }
+  );
+  assert.deepEqual(
+    { x: state.windows.b.x, y: state.windows.b.y, width: state.windows.b.width, height: state.windows.b.height },
+    { x: 400, y: 30, width: 250, height: 180 }
+  );
+  assert.equal(state.taskbar.activeWindow, "a");
+});
+
+test("window geometry actions reject unknown windows and invalid dimensions", () => {
+  const invalidMove = { ...episode, events: [
+    { id: "MOVE", at: 1, type: "window.move", target: "missing", payload: { x: 1, y: 2 } }
+  ] };
+  assert.throws(() => stateAt(invalidMove, 2), /unknown window/);
+  const invalidResize = { ...episode, events: [
+    { id: "OPEN", at: 1, type: "window.open", target: "qq", payload: {} },
+    { id: "RESIZE", at: 2, type: "window.resize", target: "qq", payload: { width: 0, height: 100 } }
+  ] };
+  assert.throws(() => stateAt(invalidResize, 3), /positive finite width and height/);
+});
