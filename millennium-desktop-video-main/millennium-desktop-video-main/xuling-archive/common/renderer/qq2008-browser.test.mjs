@@ -49,6 +49,8 @@ test("Playwright captures a real 4:3 desktop PNG with source-linked evidence sid
   assert.equal(run.status, 0, run.stderr || run.stdout);
   const png = await fs.readFile(screenshotPath);
   assert.deepEqual([...png.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+  assert.equal(png.readUInt32BE(16), 1440, "actual PNG width must be 1440 pixels");
+  assert.equal(png.readUInt32BE(20), 1080, "actual PNG height must be 1080 pixels");
   const evidencePath = screenshotPath.replace(/\.png$/i, ".evidence.json");
   const evidence = JSON.parse(await fs.readFile(evidencePath, "utf8"));
   assert.equal(evidence.episode_id, "EP-TEST");
