@@ -278,6 +278,12 @@
       "runtime_status": "state-model-implemented"
     },
     {
+      "type": "qq.message.history.page",
+      "domain": "qq",
+      "description": "切换本机聊天记录分页",
+      "runtime_status": "state-model-implemented"
+    },
+    {
       "type": "qq.message.history.export",
       "domain": "qq",
       "description": "导出聊天记录",
