@@ -248,6 +248,12 @@
       "runtime_status": "state-model-implemented"
     },
     {
+      "type": "qq.contact.double_click",
+      "domain": "qq",
+      "description": "双击QQ好友打开独立聊天窗口",
+      "runtime_status": "state-model-implemented"
+    },
+    {
       "type": "qq.presence.update",
       "domain": "qq",
       "description": "QQ在线/离线状态变化",
