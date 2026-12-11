@@ -450,3 +450,21 @@ QQ输入状态、群消息、文件传输、空间留言、时间显示等必须
 10. EP01验收通过后，按同一规范逐集制作EP02—EP32。
 
 **完成标准：** 新集不需要重写渲染器；只需提交符合schema的单集内容包，并在公共能力缺失时通过受控扩展补齐功能。每集仍需进行内容、事件和连续性审核，不能把“模板统一”理解成“自动保证剧情正确”。
+
+
+# 十四、v1.0工程落地记录
+
+以下是本轮已写入开发分支的文件，不等同于全部功能已完成或测试通过：
+
+- `common/registry/characters.json`：按大纲v2.2建立人物稳定ID；孙勇与“二勇”作为同一人物；“二哥”身份保持未确认；老闷标记为本季暂不列入主线。
+- `common/registry/accounts.json`：登记已知QQ显示名和苇子洼旧群；未提供的QQ号码、群号保持空值。
+- `common/registry/devices.json`：登记现有明确设备；第四台网吧终端暂用未编号占位，不编造机器号。
+- `common/registry/locations.json`：登记大纲中的虚构地点及剧情用途。
+- `common/registry/applications.json`：登记全季软件范围；具体版本和功能状态仍待工程核验。
+- `common/registry/visual-assets.json`、`audio-assets.json`：登记全季共享素材；分集证据文件归各集资产清单管理。
+- `common/schemas/episode.schema.json`、`event.schema.json`、`asset.schema.json`、`continuity-change.schema.json`：建立统一数据合同。
+- `common/engine/event-catalog.json`：建立123种规范事件类型和旧事件名称映射；未实现事件标记为planned。
+- `common/engine/season-runtime.js`：新增按设备隔离的确定性状态重建原型。
+- `common/engine/EP01-CHAT-EVIDENCE-DEPENDENCIES.md`：锁定EP01聊天记录截图必须由消息数据、历史记录和真实窗口渲染生成的依赖链。
+
+**验证状态：** 本轮已回读新增/修改文件，并对JSON文件执行JSON语法解析检查。尚未在Node环境执行`npm test`、Schema验证、浏览器渲染或FFmpeg合成；因此不能标记为测试通过或画面验收通过。
