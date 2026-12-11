@@ -202,3 +202,22 @@ test("offline sender and receiver windows show distinct queue and availability s
   const receiverHtml = renderQQFileTransferWindow({ qqState: incoming.qq, transferId: "T-OFFLINE" });
   assert.match(receiverHtml, /离线文件待接收/);
 });
+
+
+test("sender can cancel a queued offline file but cannot decline on behalf of recipient", () => {
+  let state = sender();
+  state = applyQQEvent(state, event("PRESENCE", "qq.presence.update", "ld-pc", {
+    account_id: "qq-wang-lei", status: "offline"
+  }));
+  state = applyQQEvent(state, event("OFFER", "qq.file.offline.offer", "ld-pc", {
+    transfer_id: "T-CANCEL-OFFLINE", conversation_id: "C-1",
+    sender_account_id: "qq-li-dong", recipient_account_id: "qq-wang-lei", file
+  }, { sent_time: sentAt }));
+  assert.throws(() => applyQQEvent(state, event("DECLINE-SENDER", "qq.file.decline", "ld-pc", {
+    transfer_id: "T-CANCEL-OFFLINE"
+  })), /terminal or does not exist/);
+  state = applyQQEvent(state, event("CANCEL-SENDER", "qq.file.cancel", "ld-pc", {
+    transfer_id: "T-CANCEL-OFFLINE"
+  }));
+  assert.equal(state.qq.fileTransfers["T-CANCEL-OFFLINE"].status, "cancelled");
+});
