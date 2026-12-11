@@ -127,14 +127,14 @@ function appendMessage(qq, event, direction, conversationKind = "direct") {
 
 function submitDraft(qq, event, trigger) {
   const p = event.payload || {};
-  const conversationId = p.conversation_id;
+  const source = p.message;
+  const conversationId = p.conversation_id || source?.conversation_id;
   if (!conversationId) throw new TypeError("QQ composer submit requires conversation_id");
   if (!["enter", "ctrl_enter", "button", "event"].includes(trigger)) {
     throw new Error("QQ composer trigger must be enter, ctrl_enter, button or event");
   }
   const draft = qq.drafts[conversationId];
   if (!draft || !draft.text) throw new Error("cannot send an empty or missing QQ draft");
-  const source = p.message;
   if (!source || typeof source !== "object" || !source.id || !source.sender_account_id) {
     throw new TypeError("QQ composer submit requires message.id and message.sender_account_id");
   }
