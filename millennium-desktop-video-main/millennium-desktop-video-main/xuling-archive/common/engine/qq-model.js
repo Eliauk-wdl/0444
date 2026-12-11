@@ -4,6 +4,7 @@
  * Sender and receiver records are separate events on separate devices.
  * This module never invents delivery, server timestamps, or missing history.
  * File transfers are explicit, device-local state machines with traceable origins.
+ * Main-panel search and contact double-click are replayed from episode events.
  */
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
