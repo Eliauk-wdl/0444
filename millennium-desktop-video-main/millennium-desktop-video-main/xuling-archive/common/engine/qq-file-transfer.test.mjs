@@ -114,3 +114,22 @@ test("incoming file offer requires a distinct origin device and valid chronology
     sent_time: sentAt, received_time: "not-a-date"
   })), /valid sent_time and received_time/);
 });
+
+
+test("file transfer failure is explicit, terminal and visible with its reason", () => {
+  let state = applyQQEvent(sender(), event("OFFER-FAIL", "qq.file.offer", "ld-pc", {
+    transfer_id: "T-FAIL", conversation_id: "C-1",
+    sender_account_id: "qq-li-dong", recipient_account_id: "qq-wang-lei", file
+  }, { sent_time: sentAt }));
+  state = applyQQEvent(state, event("FAIL-1", "qq.file.fail", "ld-pc", {
+    transfer_id: "T-FAIL", reason: "网络连接中断"
+  }, { event_time: "2008-11-01T19:50:08+08:00" }));
+  assert.equal(state.qq.fileTransfers["T-FAIL"].status, "failed");
+  assert.equal(state.qq.fileTransfers["T-FAIL"].failure_reason, "网络连接中断");
+  const html = renderQQFileTransferWindow({ qqState: state.qq, transferId: "T-FAIL" });
+  assert.match(html, /传送失败/);
+  assert.match(html, /网络连接中断/);
+  assert.throws(() => applyQQEvent(state, event("CANCEL-AFTER-FAIL", "qq.file.cancel", "ld-pc", {
+    transfer_id: "T-FAIL"
+  })), /terminal or does not exist/);
+});
