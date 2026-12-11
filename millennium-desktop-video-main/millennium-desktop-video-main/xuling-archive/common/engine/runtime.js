@@ -178,9 +178,49 @@ export function applyEvent(state, event) {
       next.pointer.x = p.x ?? next.pointer.x;
       next.pointer.y = p.y ?? next.pointer.y;
       next.pointer.click = true;
+      next.pointer.clickCount = 1;
+      next.pointer.target = p.target || event.target || null;
       break;
+    case "pointer.double_click":
+      next.pointer.x = p.x ?? next.pointer.x;
+      next.pointer.y = p.y ?? next.pointer.y;
+      next.pointer.click = true;
+      next.pointer.clickCount = 2;
+      next.pointer.target = p.target || event.target || null;
+      break;
+    case "pointer.drag": {
+      const from = p.from || {};
+      const to = p.to || {};
+      if (![from.x, from.y, to.x, to.y].every(Number.isFinite)) {
+        throw new TypeError("pointer.drag requires finite from and to coordinates");
+      }
+      next.pointer = {
+        ...next.pointer,
+        x: to.x,
+        y: to.y,
+        visible: true,
+        click: true,
+        dragging: true,
+        dragStart: { x: from.x, y: from.y },
+        dragTarget: p.target || event.target || null
+      };
+      const windowId = p.window_id || null;
+      if (windowId) {
+        const win = next.windows[windowId];
+        if (!win) throw new Error(`pointer.drag references unknown window: ${windowId}`);
+        if (win.maximized) throw new Error("cannot drag a maximized window");
+        win.x += to.x - from.x;
+        win.y += to.y - from.y;
+        focusWindow(next, windowId);
+      }
+      break;
+    }
     case "pointer.release":
       next.pointer.click = false;
+      next.pointer.clickCount = 0;
+      next.pointer.dragging = false;
+      next.pointer.dragStart = null;
+      next.pointer.dragTarget = null;
       break;
     case "system.clock":
       next.taskbar.clock = p.value;
