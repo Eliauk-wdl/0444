@@ -75,3 +75,16 @@ test("season runtime rejects malformed event scheduling time instead of silently
   };
   assert.throws(() => seasonStateAt(malformed, 1), /non-negative finite number/);
 });
+
+
+test("season runtime supplies a complete default screen state for a registered device", () => {
+  const minimal = {
+    devices: ["li-dong-home-pc"],
+    initial_state: { "li-dong-home-pc": {} },
+    events: []
+  };
+  const state = seasonStateAt(minimal, 0);
+  assert.deepEqual(state.devices["li-dong-home-pc"].windows, {});
+  assert.equal(state.devices["li-dong-home-pc"].pointer.visible, true);
+  assert.equal(state.devices["li-dong-home-pc"].taskbar.clock, "00:00");
+});
