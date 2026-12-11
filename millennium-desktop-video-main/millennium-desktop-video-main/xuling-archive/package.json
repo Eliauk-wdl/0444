@@ -5,6 +5,10 @@
   "scripts": {
     "validate:episode": "node common/engine/validate-episode.mjs",
     "test": "node --test common/engine/*.test.mjs common/renderer/*.test.mjs",
-    "capture:qq-evidence": "node common/renderer/capture-qq-evidence.mjs"
+    "capture:qq-evidence": "node common/renderer/capture-qq-evidence.mjs",
+    "install:browser": "playwright install chromium"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1"
   }
 }
