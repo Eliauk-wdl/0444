@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://0444.local/schemas/continuity-change.schema.json",
+  "title": "04:44 Continuity Change",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "episode_id",
+    "at",
+    "action",
+    "entity_type",
+    "entity_id",
+    "statement",
+    "certainty",
+    "source_event_ids"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "episode_id": {
+      "type": "string",
+      "pattern": "^EP[0-9]{2}$"
+    },
+    "at": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Episode video scheduling time; not story-world time."
+    },
+    "action": {
+      "enum": [
+        "establish",
+        "retract",
+        "grant_knowledge",
+        "withhold_knowledge",
+        "link_evidence",
+        "update_state"
+      ]
+    },
+    "entity_type": {
+      "enum": [
+        "character",
+        "account",
+        "device",
+        "location",
+        "file",
+        "message",
+        "group",
+        "evidence",
+        "promise",
+        "journey",
+        "work_record",
+        "foreshadowing"
+      ]
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "certainty": {
+      "enum": [
+        "confirmed",
+        "shown-on-screen",
+        "character-belief",
+        "unverified",
+        "ambiguous"
+      ]
+    },
+    "known_by": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "valid_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
