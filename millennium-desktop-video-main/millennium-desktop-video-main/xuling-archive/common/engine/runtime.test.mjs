@@ -38,3 +38,24 @@ test("stateAt rejects negative or non-finite time", () => {
   assert.throws(() => stateAt(episode, -1), RangeError);
   assert.throws(() => stateAt(episode, NaN), RangeError);
 });
+
+
+test("canonical QQ event names adapt to the legacy screen-state primitive", () => {
+  const canonicalEpisode = {
+    initial_state: {
+      desktop: { wallpaper: "wallpaper.png", icons: [] },
+      windows: { chat: { id: "chat", title: "QQ", app: "qq-chat", visible: true, data: { messages: [] } } },
+      zOrder: ["chat"],
+      pointer: { x: 0, y: 0, visible: true, click: false },
+      taskbar: { clock: "19:46", activeWindow: "chat" },
+      files: []
+    },
+    events: [
+      { id: "QQ-MSG-001", at: 1, order: 0, device_id: "li-dong-home-pc", type: "qq.message.receive", target: "chat", payload: { message: { sender: "磊子", text: "在吗？" } } },
+      { id: "QQ-DRAFT-001", at: 2, order: 0, device_id: "li-dong-home-pc", type: "qq.draft.update", target: "chat", payload: { text: "我在。" } }
+    ]
+  };
+  const state = stateAt(canonicalEpisode, 2);
+  assert.equal(state.windows.chat.data.messages[0].text, "在吗？");
+  assert.equal(state.windows.chat.data.input, "我在。");
+});
