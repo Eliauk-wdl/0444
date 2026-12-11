@@ -22,6 +22,23 @@ export function createQQState(initial = {}) {
   };
 }
 
+function ensureQQWindow(state, id, app, title, data = {}, geometry = {}) {
+  state.windows ||= {};
+  state.zOrder ||= [];
+  state.taskbar ||= { clock: "00:00", activeWindow: null };
+  state.windows[id] ||= {
+    id, title, app, visible: true, minimized: false, maximized: false,
+    x: 120, y: 70, width: 620, height: 500, data: {}
+  };
+  Object.assign(state.windows[id], {
+    title, app, visible: true, minimized: false,
+    ...geometry,
+    data: { ...(state.windows[id].data || {}), ...data }
+  });
+  state.zOrder = state.zOrder.filter((item) => item !== id).concat(id);
+  state.taskbar.activeWindow = id;
+}
+
 function ensureConversation(qq, conversationId, kind = "direct") {
   if (!conversationId || typeof conversationId !== "string") {
     throw new TypeError("conversation_id is required");
@@ -134,6 +151,7 @@ export function applyQQEvent(deviceState, event) {
       ensureConversation(qq, conversationId, p.kind || "direct");
       qq.activeConversationId = conversationId;
       qq.historyView.open = false;
+      ensureQQWindow(next, `qq-chat:${conversationId}`, "qq2008-chat", "QQ聊天", { conversation_id: conversationId });
       break;
     }
     case "qq.group.open": {
@@ -141,6 +159,7 @@ export function applyQQEvent(deviceState, event) {
       ensureConversation(qq, conversationId, "group");
       qq.activeConversationId = conversationId;
       qq.historyView.open = false;
+      ensureQQWindow(next, `qq-chat:${conversationId}`, "qq2008-chat", "QQ群聊天", { conversation_id: conversationId });
       break;
     }
     case "qq.message.send":
@@ -208,6 +227,7 @@ export function applyQQEvent(deviceState, event) {
         query: "",
         messageIds: conversation.messages.map((message) => message.id)
       };
+      ensureQQWindow(next, `qq-history:${conversationId}`, "qq2008-history", "消息记录", { conversation_id: conversationId }, { x: 180, y: 110, width: 620, height: 500 });
       break;
     }
     case "qq.message.history.search": {
@@ -221,6 +241,7 @@ export function applyQQEvent(deviceState, event) {
         query,
         messageIds: matches.map((message) => message.id)
       };
+      ensureQQWindow(next, `qq-history:${conversationId}`, "qq2008-history", "消息记录", { conversation_id: conversationId }, { x: 180, y: 110, width: 620, height: 500 });
       break;
     }
     case "qq.message.history.export": {
