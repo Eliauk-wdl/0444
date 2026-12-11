@@ -260,6 +260,12 @@
       "runtime_status": "state-model-implemented"
     },
     {
+      "type": "qq.message.deliver",
+      "domain": "qq",
+      "description": "在接收设备显式登记一条可追溯到发送设备、原始消息和发送事件的送达记录",
+      "runtime_status": "state-model-implemented"
+    },
+    {
       "type": "qq.message.history.open",
       "domain": "qq",
       "description": "打开本机聊天记录",
