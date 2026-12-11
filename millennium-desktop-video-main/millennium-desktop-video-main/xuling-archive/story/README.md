@@ -7,7 +7,7 @@
 | 文件 | 版本 | 状态 |
 |---|---:|---|
 | [第一季完整剧本大纲](./SEASON-OUTLINE-v2.3.md) | v2.3 | 当前故事主稿；[v2.2来源稿](./SEASON-OUTLINE-v2.2.md)保留 |
-| [32集资料覆盖矩阵](./SEASON-EPISODE-MATRIX-v1.1.md) | v1.1 | 按v2.3大纲更新 |
+| [32集资料覆盖矩阵](./SEASON-EPISODE-MATRIX-v1.4.md) | v1.4 | 按v2.3大纲更新，完成第一轮连续性风险盘点 |
 | [第一季连续性总台账](./CONTINUITY-REGISTER-v1.3.md) | v1.3 | 已加入32集第一轮复审入口，逐集审核未完成 |
 | [EP01剧本](./EP01-SCRIPT-v1.3.md) | v1.3 | 三张截图保存链校准稿；[v1.2来源稿](./EP01-SCRIPT-v1.2.md)保留 |
 | [连续性复审台账](./CONTINUITY-AUDIT-v1.1.md) | v1.1 | 第一轮复审，非全季最终验收 |

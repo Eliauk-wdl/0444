@@ -27,8 +27,8 @@
 - [连续性复审台账 v1.1](./story/CONTINUITY-AUDIT-v1.1.md)
 - [全季统一制作包 v1.3](./story/production/SEASON-PRODUCTION-PACKAGE-v1.3.md)
 - [EP01制作包 v1.2](./story/production/EP01-PRODUCTION-PACKAGE-v1.2.md)
-- [故事素材总表 v1.3](./story/STORY-ASSET-INVENTORY-v1.4.md)
-- [共享素材实物核验 v1.0](./story/assets/ASSET-VERIFICATION-v1.1.md)
+- [故事素材总表 v1.4](./story/STORY-ASSET-INVENTORY-v1.4.md)
+- [共享素材实物核验 v1.1](./story/assets/ASSET-VERIFICATION-v1.1.md)
 - [程序/故事目录移交说明](./program/PORTABILITY-GUIDE-v1.0.md) / [故事目录移交说明](./story/PORTABILITY-GUIDE-v1.0.md)
 
 ## 硬性约束
