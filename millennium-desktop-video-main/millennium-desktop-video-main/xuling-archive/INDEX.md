@@ -20,6 +20,7 @@
 
 - [第一季完整剧本大纲 v1.0](./story/SEASON-OUTLINE-v1.0.md)
 - [32集资料覆盖矩阵 v1.0](./story/SEASON-EPISODE-MATRIX-v1.0.md)
+- [第一季连续性总台账 v1.0](./story/CONTINUITY-REGISTER-v1.0.md)
 - [EP01剧本 v1.1](./story/EP01-SCRIPT-v1.1.md)
 - [连续性复审台账 v1.1](./story/CONTINUITY-AUDIT-v1.1.md)
 - [全季统一制作包 v1.2](./story/production/SEASON-PRODUCTION-PACKAGE-v1.2.md)
