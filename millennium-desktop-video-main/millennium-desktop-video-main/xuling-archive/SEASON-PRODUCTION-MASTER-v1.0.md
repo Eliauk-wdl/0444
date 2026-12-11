@@ -468,3 +468,37 @@ QQ输入状态、群消息、文件传输、空间留言、时间显示等必须
 - `common/engine/EP01-CHAT-EVIDENCE-DEPENDENCIES.md`：锁定EP01聊天记录截图必须由消息数据、历史记录和真实窗口渲染生成的依赖链。
 
 **验证状态：** GitHub Actions在Node.js 20环境下运行`npm test`，当前最新Run #21为25项测试全部通过、0项失败。测试覆盖注册表ID与引用完整性、事件别名、多设备状态隔离、QQ发送/接收的设备本地记录、草稿无服务器发送时间、历史记录检索与TXT导出来源事件。JSON文件已执行语法解析检查；尚未执行完整JSON Schema语义验证、QQ2008界面版本核验、Playwright画面渲染、程序截图捕获或FFmpeg成片验收。
+
+
+---
+
+## 开发进度追加（2026-12-11）
+
+### QQ可见界面与证据捕获管线
+
+已新增：
+
+- `common/renderer/qq2008-renderer.js`：从设备本地QQ状态渲染私聊窗口与聊天记录窗口。
+- `common/renderer/qq2008.css`：QQ 2008年代感基础样式；当前为时期风格基线，尚非经史料核验的像素级复刻。
+- `common/renderer/qq2008-screen.js`：把分集事件运行时连接到QQ屏幕渲染，按设备和视频时间确定性重建画面。
+- `common/renderer/qq2008-preview.html`：只接受注入状态快照的预览页，不内置虚构聊天内容。
+- `common/renderer/evidence-manifest.js`：截图证据侧车清单，记录PNG SHA-256、设备、会话、视频时间、消息ID、来源事件ID及独立的制作捕获时间。
+- `common/renderer/capture-qq-evidence.mjs`：Playwright浏览器截图命令；拒绝没有来源消息或来源事件ID的截图。
+- `common/renderer/README.md`：安装、预览与截图流程说明。
+
+### 运行时补正
+
+每台注册设备的初始状态现在都会初始化独立QQ状态对象，避免没有聊天事件时设备缺少QQ状态容器。
+
+### 自动化验证
+
+GitHub Actions 最新运行：34项测试通过，0项失败。覆盖QQ消息模型、历史记录过滤、HTML转义、事件到屏幕渲染、证据清单校验。
+
+### 尚未验收
+
+- 尚未在Playwright浏览器中执行真实截图。
+- 尚未验证历史QQ2008客户端的像素级视觉细节。
+- 尚未接入EP01完整事件流，因此没有生成EP01正式证据截图。
+- 截图捕获依赖需在工程环境安装Playwright及Chromium。
+
+以上状态不得标记为成片渲染或EP01证据链验收完成。
