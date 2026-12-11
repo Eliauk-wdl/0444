@@ -13,7 +13,7 @@
 | [连续性复审台账](./CONTINUITY-AUDIT-v1.1.md) | v1.1 | 第一轮复审，非全季最终验收 |
 | [全季统一制作包](./production/SEASON-PRODUCTION-PACKAGE-v1.3.md) | v1.3 | 当前故事基线升级稿，待审核 |
 | [EP01制作包](./production/EP01-PRODUCTION-PACKAGE-v1.2.md) | v1.2 | 对应EP01剧本v1.3 |
-| [故事素材总表](./STORY-ASSET-INVENTORY-v1.3.md) | v1.3 | 已核验Library原包中的共享素材，并按v2.3大纲校准32集标题；二进制待迁入GitHub |
+| [故事素材总表](./STORY-ASSET-INVENTORY-v1.4.md) | v1.4 | 已核验Library原包和独立视觉参考图；二进制待迁入GitHub |
 
 - [32集连续性复审矩阵](./CONTINUITY-REVIEW-MATRIX-v1.0.md) | v1.0 | 大纲级第一轮风险盘点
 
@@ -22,7 +22,7 @@
 ## 目录移交
 
 - [故事目录移交说明](./PORTABILITY-GUIDE-v1.0.md)
-- [共享素材实物核验](./assets/ASSET-VERIFICATION-v1.0.md)
+- [共享素材实物核验](./assets/ASSET-VERIFICATION-v1.1.md)
 
 ## 其他故事资料
 

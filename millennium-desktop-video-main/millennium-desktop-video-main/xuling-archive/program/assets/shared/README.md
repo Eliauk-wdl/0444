@@ -7,6 +7,9 @@
 ```
 program/assets/shared/
   desktop/
+  reference/
+    Windows XP桌面与QQ2008窗口.png（待迁移，仅参考）
+    怀旧Windows XP QQ聊天桌面.png（待迁移，仅参考）
     岫岭_XP风格壁纸_1024x768.png
     桌面布局参考图_1024x768.png
   avatars/
