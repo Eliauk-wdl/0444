@@ -220,3 +220,17 @@
 .qq-file-transfer-footer { display:flex; justify-content:space-between; gap:10px; margin-top:auto; padding:7px 12px; color:#80909c; border-top:1px solid #d5e0e9; background:#f0f5f9; font-size:10px; }
 
 .qq-file-error { color:#a43c36; }
+
+
+.qq-main-profile { display:flex; align-items:center; gap:10px; min-height:72px; padding:9px 11px; color:#fff; background:linear-gradient(110deg,#5eafe4,#2778b9); }
+.qq-main-profile-text { display:flex; flex:1; flex-direction:column; min-width:0; gap:4px; }
+.qq-main-profile-text strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; }
+.qq-main-profile-text small { color:#e8f5ff; font-size:10px; }
+.qq-main-profile-icons { color:#e9f5ff; white-space:nowrap; }
+.qq-main-search { display:flex; align-items:center; gap:5px; padding:7px 8px; color:#657e90; background:#eef5fa; border-bottom:1px solid #cbdbe7; font-size:10px; }
+.qq-main-search input { box-sizing:border-box; flex:1; min-width:0; height:22px; padding:2px 5px; border:1px solid #a9bfd0; border-radius:2px; color:#536b7d; background:#fff; font:11px Tahoma,"宋体",SimSun,sans-serif; }
+.qq-main-tabs { display:flex; align-items:center; justify-content:space-around; min-height:29px; padding:0 4px; border-bottom:1px solid #b8cddd; background:linear-gradient(#fff,#e5f0f8); color:#4e7088; font-size:11px; }
+.qq-main-tabs span { padding:7px 10px 6px; }
+.qq-main-tabs .active { color:#176aa6; border-bottom:2px solid #2788c5; font-weight:bold; }
+.qq-main-footer { display:flex; justify-content:space-between; gap:4px; padding:7px 7px; color:#688297; border-top:1px solid #cbdbe6; background:#edf4f8; font-size:9px; white-space:nowrap; }
+.qq-main-window .qq-contact-list { flex:1; min-height:0; overflow:hidden; background:#fff; }
