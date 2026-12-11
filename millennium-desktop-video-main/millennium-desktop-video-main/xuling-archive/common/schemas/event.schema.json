@@ -145,7 +145,10 @@
       "if": {
         "properties": {
           "type": {
-            "const": "qq.message.send"
+            "enum": [
+              "qq.message.send",
+              "qq.group.message.send"
+            ]
           }
         },
         "required": [
@@ -157,6 +160,49 @@
           "world_time"
         ],
         "properties": {
+          "payload": {
+            "type": "object",
+            "required": [
+              "message"
+            ],
+            "properties": {
+              "message": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "conversation_id",
+                  "sender_account_id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "conversation_id": {
+                    "type": "string"
+                  },
+                  "sender_account_id": {
+                    "type": "string"
+                  },
+                  "recipient_account_id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "text",
+                      "file",
+                      "system"
+                    ]
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "filename": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
           "world_time": {
             "type": "object",
             "required": [
@@ -164,6 +210,83 @@
             ],
             "properties": {
               "sent_time": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "qq.message.receive",
+              "qq.group.message.receive"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "world_time"
+        ],
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": [
+              "message"
+            ],
+            "properties": {
+              "message": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "conversation_id",
+                  "sender_account_id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "conversation_id": {
+                    "type": "string"
+                  },
+                  "sender_account_id": {
+                    "type": "string"
+                  },
+                  "recipient_account_id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "text",
+                      "file",
+                      "system"
+                    ]
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "filename": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "world_time": {
+            "type": "object",
+            "required": [
+              "received_time"
+            ],
+            "properties": {
+              "received_time": {
                 "type": "string",
                 "format": "date-time"
               }
@@ -201,10 +324,169 @@
         },
         "properties": {
           "payload": {
-            "not": {
-              "required": [
-                "sent_time"
-              ]
+            "type": "object",
+            "required": [
+              "conversation_id"
+            ],
+            "properties": {
+              "conversation_id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "sent_time": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "qq.message.history.open"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": [
+              "conversation_id"
+            ],
+            "properties": {
+              "conversation_id": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "qq.message.history.search"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": [
+              "conversation_id",
+              "query"
+            ],
+            "properties": {
+              "conversation_id": {
+                "type": "string"
+              },
+              "query": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "qq.message.history.export"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "world_time"
+        ],
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": [
+              "conversation_id",
+              "file"
+            ],
+            "properties": {
+              "conversation_id": {
+                "type": "string"
+              },
+              "file": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "path",
+                  "filename"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "filename": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "world_time": {
+            "type": "object",
+            "required": [
+              "exported_time"
+            ],
+            "properties": {
+              "exported_time": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "qq.presence.update"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": [
+              "account_id",
+              "status"
+            ],
+            "properties": {
+              "account_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              }
             }
           }
         }
