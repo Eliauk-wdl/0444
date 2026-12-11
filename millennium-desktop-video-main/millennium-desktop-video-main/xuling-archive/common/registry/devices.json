@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "source_basis": "现有 capability-registry.json、EP01制作包v2.0、第一季大纲v2.2",
+  "policy": "A physical computer has one stable device_id across episodes. Unknown terminal numbering stays unresolved until source material confirms it.",
+  "device_defaults": {
+    "operating_system": "Windows XP",
+    "locale": "zh-CN",
+    "theme": "Luna",
+    "aspect_ratio": "4:3",
+    "clock_model": "independent-device-clock"
+  },
+  "devices": [
+    {
+      "id": "li-dong-home-pc",
+      "label": "李冬家中电脑",
+      "location_id": "li-dong-home",
+      "primary_user_id": "li-dong",
+      "status": "established",
+      "notes": "EP01主要叙事设备；EP01工程包内部曾使用LD-HOME-PC-01作为制作代号，后续统一映射时保留别名。"
+    },
+    {
+      "id": "wang-lei-shop-backroom-pc",
+      "label": "王磊小卖部后屋电脑",
+      "location_id": "wang-family-grocery",
+      "primary_user_id": "wang-lei",
+      "status": "established",
+      "notes": "与王磊家中旧电脑严格区分。EP01工程包内部代号WL-SHOP-PC-01。"
+    },
+    {
+      "id": "wang-lei-home-old-pc",
+      "label": "王磊家中旧电脑",
+      "location_id": "wang-lei-home",
+      "primary_user_id": "wang-lei",
+      "status": "established",
+      "notes": "与小卖部后屋电脑是两台不同设备。EP01工程包内部代号WL-HOME-OLD-PC-01。"
+    },
+    {
+      "id": "zhou-xue-pc",
+      "label": "周雪使用的电脑",
+      "location_id": null,
+      "primary_user_id": "zhou-xue",
+      "status": "established-location-unresolved",
+      "notes": "大纲确认设备存在，具体所在地点和硬件身份待剧本/制作包落实。"
+    },
+    {
+      "id": "xinghai-cybercafe-terminal-01",
+      "label": "星海网吧1号机",
+      "location_id": "xinghai-cybercafe",
+      "primary_user_id": null,
+      "status": "established",
+      "notes": "具体使用者按对应集数事件登记。"
+    },
+    {
+      "id": "xinghai-cybercafe-terminal-05",
+      "label": "星海网吧5号机",
+      "location_id": "xinghai-cybercafe",
+      "primary_user_id": null,
+      "status": "established",
+      "notes": "具体使用者按对应集数事件登记。"
+    },
+    {
+      "id": "xinghai-cybercafe-terminal-07",
+      "label": "星海网吧7号机",
+      "location_id": "xinghai-cybercafe",
+      "primary_user_id": null,
+      "status": "established",
+      "notes": "EP17计费异常的重要终端。"
+    },
+    {
+      "id": "xinghai-cybercafe-terminal-unassigned",
+      "label": "星海网吧未编号终端（待确认）",
+      "location_id": "xinghai-cybercafe",
+      "primary_user_id": null,
+      "status": "provisional-unassigned",
+      "notes": "EP23—EP24要求四台电脑/四个座位；当前来源未提供第四台终端编号，不得擅自命名为某号机。"
+    },
+    {
+      "id": "xinghai-cybercafe-admin-pc",
+      "label": "星海网吧管理电脑",
+      "location_id": "xinghai-cybercafe",
+      "primary_user_id": "han-ye",
+      "status": "established",
+      "notes": "运行计费、机器登记、机器日志及监控管理界面；不等同于普通上机终端。"
+    },
+    {
+      "id": "hospital-workstation",
+      "label": "岫岭县医院工作站",
+      "location_id": "xiling-county-hospital",
+      "primary_user_id": "zhou-xue-cousin",
+      "status": "established-fictionalized",
+      "notes": "只呈现完全虚构、去标识化的工作记录；不得导入真实患者数据。"
+    }
+  ]
+}
