@@ -1,0 +1,16 @@
+node_modules/
+release-assets/
+__pycache__/
+*.pyc
+.cache/
+.checks/
+.env
+.env.*
+!.env.example
+output/
+output-*/
+dist/
+artifacts/
+*.log
+.DS_Store
+Thumbs.db
