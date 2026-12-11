@@ -1,9 +1,21 @@
 /**
- * Bridge from the season event runtime to the QQ window renderer.
- * A frame is rendered from episode events at a deterministic video time.
+ * Reconstruct a complete 4:3 desktop frame from one device's event history.
+ * QQ windows are rendered only while their desktop window state is visible.
  */
 import { deviceStateAt } from "../engine/season-runtime.js";
-import { renderQQConversationWindow, renderQQHistoryWindow } from "./qq2008-renderer.js";
+import { escapeHtml, renderQQConversationWindow, renderQQHistoryWindow } from "./qq2008-renderer.js";
+
+const WINDOW_KIND = Object.freeze({
+  "qq2008-chat": "conversation",
+  "qq2008-history": "history"
+});
+
+function renderDesktopIcon(icon, index) {
+  const label = typeof icon === "string" ? icon : (icon.label || icon.name || icon.id || "项目");
+  const x = Number.isFinite(icon?.x) ? icon.x : 24;
+  const y = Number.isFinite(icon?.y) ? icon.y : 24 + index * 82;
+  return `<div class="desktop-icon" style="left:${x}px;top:${y}px"><span class="desktop-icon-glyph">${escapeHtml(icon?.glyph || "▣")}</span><span>${escapeHtml(label)}</span></div>`;
+}
 
 export function renderQQScreenAt(episode, deviceId, seconds, options = {}) {
   const deviceState = deviceStateAt(episode, deviceId, seconds);
@@ -11,26 +23,64 @@ export function renderQQScreenAt(episode, deviceId, seconds, options = {}) {
   if (!qqState || !qqState.conversations) {
     throw new Error(`device ${deviceId} has no QQ state at ${seconds}s`);
   }
-  const conversationId = options.conversationId || qqState.activeConversationId;
-  if (!conversationId) throw new Error("no active QQ conversation at requested time");
-  const common = {
-    qqState,
-    conversationId,
-    accounts: options.accounts || {},
-    currentAccountId: options.currentAccountId || null,
-    title: options.title || null
-  };
-  const windows = [renderQQConversationWindow(common)];
-  if (options.includeHistory !== false && qqState.historyView?.open &&
-      qqState.historyView.conversationId === conversationId) {
-    windows.push(renderQQHistoryWindow(common));
+
+  const visibleQQWindows = (deviceState.zOrder || [])
+    .map((id) => deviceState.windows?.[id])
+    .filter((win) => win && win.visible && !win.minimized && WINDOW_KIND[win.app]);
+
+  const requestedConversation = options.conversationId || qqState.activeConversationId;
+  const selectedWindows = visibleQQWindows.filter((win) =>
+    !requestedConversation || win.data?.conversation_id === requestedConversation
+  );
+  if (!selectedWindows.length) {
+    throw new Error("no visible QQ window at requested time");
   }
+
+  const accounts = options.accounts || {};
+  const currentAccountId = options.currentAccountId || null;
+  const rendered = [];
+  const messageIds = new Set();
+  const eventIds = new Set();
+
+  for (const win of selectedWindows) {
+    const conversationId = win.data.conversation_id;
+    const conversation = qqState.conversations[conversationId];
+    if (!conversation) throw new Error(`QQ window references missing conversation: ${conversationId}`);
+    const common = { qqState, conversationId, accounts, currentAccountId };
+    const inner = WINDOW_KIND[win.app] === "history"
+      ? renderQQHistoryWindow(common)
+      : renderQQConversationWindow(common);
+    const geometry = win.maximized
+      ? { x: 0, y: 0, width: 1024, height: 730 }
+      : { x: win.x ?? 100, y: win.y ?? 60, width: win.width ?? 620, height: win.height ?? 500 };
+    rendered.push(`<div class="desktop-window" data-window-id="${escapeHtml(win.id)}" style="left:${geometry.x}px;top:${geometry.y}px;width:${geometry.width}px;height:${geometry.height}px;z-index:${(deviceState.zOrder || []).indexOf(win.id) + 10}">${inner}</div>`);
+    for (const message of conversation.messages) {
+      messageIds.add(message.id);
+      if (message.source_event_id) eventIds.add(message.source_event_id);
+    }
+  }
+
+  const wallpaper = deviceState.desktop?.wallpaper || "default";
+  const icons = (deviceState.desktop?.icons || []).map(renderDesktopIcon).join("");
+  const pointer = deviceState.pointer || {};
+  const pointerMarkup = pointer.visible === false ? "" :
+    `<div class="desktop-pointer ${pointer.click ? "is-clicking" : ""}" style="left:${Number(pointer.x) || 0}px;top:${Number(pointer.y) || 0}px" aria-hidden="true">➤</div>`;
+  const clock = deviceState.taskbar?.clock || "";
+  const html = `<main class="qq-desktop" data-device-id="${escapeHtml(deviceId)}" data-wallpaper-id="${escapeHtml(wallpaper)}">
+    <div class="desktop-icons">${icons}</div>
+    ${rendered.join("")}
+    ${pointerMarkup}
+    <footer class="xp-taskbar"><span class="xp-start"><b>⊞</b> 开始</span><div class="xp-taskbar-windows">${selectedWindows.map((win) => `<span>${escapeHtml(win.title || "QQ")}</span>`).join("")}</div><time class="xp-clock">${escapeHtml(clock)}</time></footer>
+  </main>`;
+
   return {
     device_id: deviceId,
     at: seconds,
-    conversation_id: conversationId,
-    source_message_ids: qqState.conversations[conversationId].messages.map((message) => message.id),
-    source_event_ids: qqState.conversations[conversationId].messages.map((message) => message.source_event_id),
-    html: windows.join("\n")
+    conversation_id: requestedConversation || selectedWindows[0].data.conversation_id,
+    visible_window_ids: selectedWindows.map((win) => win.id),
+    source_message_ids: [...messageIds],
+    source_event_ids: [...eventIds],
+    system_clock: clock,
+    html
   };
 }
