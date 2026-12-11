@@ -864,6 +864,12 @@
       "domain": "continuity",
       "description": "关联证据与事实",
       "runtime_status": "planned"
+    },
+    {
+      "type": "qq.file.save_as",
+      "domain": "qq",
+      "description": "将已完成接收的文件另存到本机路径并保留来源链",
+      "runtime_status": "state-model-implemented"
     }
   ],
   "legacy_aliases": {
