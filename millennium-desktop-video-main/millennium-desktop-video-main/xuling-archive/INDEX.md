@@ -1,6 +1,6 @@
 # 《岫岭存档》工程资料索引
 
-**版本：** v2.8  
+**版本：** v2.9  
 **更新日期：** 2026-12-11
 
 资料分为两大区，程序代码与故事制作资料不再混放。
@@ -9,7 +9,7 @@
 
 入口：[program/README.md](./program/README.md)
 
-- [程序工程状态与开发边界 v1.5](./program/PROGRAM-STATUS-v1.5.md)
+- [程序工程状态与开发边界 v1.6](./program/PROGRAM-STATUS-v1.6.md)
 - [程序文件迁移与目录清单 v1.2](./program/PROGRAM-INVENTORY-v1.2.md)
 - [工程迁移决策记录](./program/ENGINE-MIGRATION.md)
 - 源代码、配置、Schema、注册表、自动化测试及Node工程配置全部位于 `program/`。
