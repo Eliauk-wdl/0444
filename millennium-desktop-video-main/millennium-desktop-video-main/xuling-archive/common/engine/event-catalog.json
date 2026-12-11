@@ -284,6 +284,18 @@
       "runtime_status": "state-model-implemented"
     },
     {
+      "type": "qq.draft.append",
+      "domain": "qq",
+      "description": "向未发送草稿逐字追加输入内容",
+      "runtime_status": "state-model-implemented"
+    },
+    {
+      "type": "qq.draft.backspace",
+      "domain": "qq",
+      "description": "从未发送草稿末尾删除字符",
+      "runtime_status": "state-model-implemented"
+    },
+    {
       "type": "qq.draft.delete",
       "domain": "qq",
       "description": "删除未发送输入框内容",
