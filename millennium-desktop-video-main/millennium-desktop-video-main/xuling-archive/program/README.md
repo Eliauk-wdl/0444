@@ -31,8 +31,8 @@ GitHub Actions使用Node.js 20，并在Linux上执行Chromium依赖安装和完�
 - `prototypes/`：旧版桌面交互样板；仅作视觉研究，不是正式渲染器。
 - `assets/`：程序运行/原型需要的共享视觉和声音素材；当前二进制源文件仍在Library原包，迁移状态见`assets/shared/README.md`。
 - `package.json`：Node工程依赖和命令入口。
-- [程序工程状态与开发边界 v1.3](./PROGRAM-STATUS-v1.3.md)
-- [程序文件迁移与目录清单 v1.1](./PROGRAM-INVENTORY-v1.1.md)
+- [程序工程状态与开发边界 v1.4](./PROGRAM-STATUS-v1.3.md)
+- [程序文件迁移与目录清单 v1.2](./PROGRAM-INVENTORY-v1.1.md)
 - [程序目录移交说明](./PORTABILITY-GUIDE-v1.0.md)
 
 ## 当前能力边界
