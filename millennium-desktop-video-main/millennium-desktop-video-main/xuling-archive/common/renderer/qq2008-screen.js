@@ -46,9 +46,9 @@ export function renderQQScreenAt(episode, deviceId, seconds, options = {}) {
   for (const win of selectedWindows) {
     const conversationId = win.data.conversation_id;
     const conversation = qqState.conversations[conversationId];
-    if (!conversation) throw new Error(`QQ window references missing conversation: ${conversationId}`);
-    const common = { qqState, conversationId, accounts, currentAccountId };
     const kind = WINDOW_KIND[win.app];
+    if (kind !== "main" && !conversation) throw new Error(`QQ window references missing conversation: ${conversationId}`);
+    const common = { qqState, conversationId, accounts, currentAccountId };
     const inner = kind === "history"
       ? renderQQHistoryWindow(common)
       : kind === "main"
