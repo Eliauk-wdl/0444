@@ -71,3 +71,28 @@ test("QQ main panel search filters only the local contact list without inventing
   assert.doesNotMatch(frame.html, /老同学/);
   assert.match(frame.html, /value="磊子"/);
 });
+
+
+test("double-clicking a local contact opens a separate chat window beside the main panel", () => {
+  const openedEpisode = {
+    ...episode,
+    events: [
+      ...episode.events,
+      {
+        id: "EV-CONTACT-DOUBLE-CLICK", at: 2, order: 0, device_id: "PC-1",
+        type: "qq.contact.double_click",
+        payload: {
+          account_id: "qq-friend-1",
+          conversation_id: "C-FRIEND-1",
+          participants: ["qq-owner", "qq-friend-1"],
+          title: "磊子"
+        }
+      }
+    ]
+  };
+  const state = deviceStateAt(openedEpisode, "PC-1", 3);
+  assert.equal(state.windows["qq-main"].visible, true);
+  assert.equal(state.windows["qq-chat:C-FRIEND-1"].visible, true);
+  assert.deepEqual(state.zOrder.slice(-2), ["qq-main", "qq-chat:C-FRIEND-1"]);
+  assert.equal(state.taskbar.activeWindow, "qq-chat:C-FRIEND-1");
+});
