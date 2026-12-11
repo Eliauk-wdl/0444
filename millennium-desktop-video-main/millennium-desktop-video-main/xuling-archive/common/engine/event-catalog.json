@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "event_shape": {
+    "id": "unique-string",
+    "at": "seconds-from-episode-start",
+    "order": "integer-for-same-time-order",
+    "device_id": "target-device",
+    "type": "domain.action",
+    "target": "optional-entity-id",
+    "payload": "event-specific-object",
+    "evidence_id": "optional-continuity-reference"
+  },
+  "domains": {
+    "system": ["clock.set", "clock.drift", "shutdown.request", "shutdown.complete", "restart"],
+    "desktop": ["wallpaper.set", "icon.add", "icon.move", "icon.remove", "taskbar.update"],
+    "window": ["open", "close", "focus", "minimize", "maximize", "restore", "move", "resize", "scroll"],
+    "pointer": ["move", "click", "double_click", "drag", "release"],
+    "keyboard": ["type", "key_down", "key_up", "select", "backspace", "delete", "paste"],
+    "qq": [
+      "contact.add", "contact.status", "message.receive", "message.send",
+      "message.history_open", "message.history_search", "draft.update",
+      "draft.delete", "group.open", "group.member_status", "group.message",
+      "file.offer", "file.progress", "file.complete", "file.fail",
+      "space.open", "space.profile", "space.guestbook_entry",
+      "space.blog_entry", "signature.update"
+    ],
+    "browser": ["navigate", "page.load", "form.submit", "download"],
+    "document": ["open", "edit", "save", "save_as", "print_preview"],
+    "spreadsheet": ["cell.select", "cell.edit", "cell.save", "sheet.switch"],
+    "filesystem": ["folder.create", "file.create", "file.copy", "file.move", "file.delete", "file.rename", "file.open", "file.select"],
+    "file_metadata": ["property.open", "timestamp.display", "hash.calculate"],
+    "archive": ["create", "add_file", "extract", "open"],
+    "image": ["open", "zoom", "pan", "compare_side_by_side", "capture", "save"],
+    "audio": ["attach", "download", "open", "play", "pause", "stop", "seek", "mark_unplayed"],
+    "cybercafe": [
+      "billing.session_start", "billing.session_end", "machine.power_on",
+      "machine.power_off", "machine.registration", "machine.log_entry",
+      "surveillance.index_open", "surveillance.capture_open", "surveillance.export"
+    ],
+    "hospital": ["work_record.open", "work_record.edit", "work_record.print", "shift_table.open", "shift_signature.display"],
+    "continuity": ["fact.establish", "fact.retract", "knowledge.grant", "knowledge.withhold", "evidence.link"]
+  },
+  "time_semantics": {
+    "at": "renderer scheduling time only; never reuse as an in-world file or message timestamp",
+    "device_clock": "visible clock value on the active device",
+    "operator_action_time": "time at which a visible user action occurs",
+    "displayed_time": "time printed in an application or evidence artifact",
+    "sent_time": "message send time when a sent message exists",
+    "received_time": "local receive time",
+    "created_time": "filesystem creation metadata",
+    "modified_time": "filesystem modified metadata",
+    "copied_time": "copy operation time",
+    "exported_time": "export operation time",
+    "captured_time": "photo or surveillance capture time",
+    "draft_rule": "an unsent draft has no QQ sent_time and must never be assigned one"
+  },
+  "rendering_rules": [
+    "Every event is replayable from a deterministic initial state.",
+    "Every device has independent clock, files, accounts, applications, and window state.",
+    "A screenshot proves only that its displayed content was present in that screenshot; it does not prove server truth.",
+    "A surveillance still does not imply continuous footage exists.",
+    "An audio attachment marked unplayed must not be rendered as played.",
+    "A copied evidence file retains provenance to its source and records copy time separately.",
+    "No modern UI behavior may be assumed to exist in the 2008 application version.",
+    "All visible material remains inside a computer-screen view."
+  ]
+}
