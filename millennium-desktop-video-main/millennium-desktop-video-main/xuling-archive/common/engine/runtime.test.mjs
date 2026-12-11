@@ -117,3 +117,48 @@ test("window geometry actions reject unknown windows and invalid dimensions", ()
   ] };
   assert.throws(() => stateAt(invalidResize, 3), /positive finite width and height/);
 });
+
+
+test("pointer double-click and drag preserve coordinates and interaction state", () => {
+  const source = {
+    ...episode,
+    events: [
+      { id: "OPEN", at: 1, type: "window.open", target: "qq", payload: { x: 100, y: 80, width: 400, height: 300 } },
+      { id: "DOUBLE", at: 2, type: "pointer.double_click", payload: { x: 130, y: 95, target: "qq" } },
+      { id: "DRAG", at: 3, type: "pointer.drag", target: "qq", payload: {
+        from: { x: 130, y: 95 }, to: { x: 180, y: 125 }, window_id: "qq"
+      } },
+      { id: "RELEASE", at: 4, type: "pointer.release", payload: {} }
+    ]
+  };
+  const doubleClicked = stateAt(source, 2.5);
+  assert.equal(doubleClicked.pointer.clickCount, 2);
+  assert.equal(doubleClicked.pointer.target, "qq");
+  const dragged = stateAt(source, 3.5);
+  assert.equal(dragged.pointer.dragging, true);
+  assert.deepEqual(
+    { x: dragged.windows.qq.x, y: dragged.windows.qq.y },
+    { x: 150, y: 110 }
+  );
+  const released = stateAt(source, 5);
+  assert.equal(released.pointer.click, false);
+  assert.equal(released.pointer.dragging, false);
+  assert.equal(released.pointer.clickCount, 0);
+});
+
+test("pointer drag rejects invalid coordinates, unknown windows and maximized windows", () => {
+  const invalid = { ...episode, events: [
+    { id: "DRAG", at: 1, type: "pointer.drag", payload: { from: { x: 0, y: 0 }, to: { x: 1 } } }
+  ] };
+  assert.throws(() => stateAt(invalid, 2), /finite from and to coordinates/);
+  const unknown = { ...episode, events: [
+    { id: "DRAG", at: 1, type: "pointer.drag", payload: { from: { x: 0, y: 0 }, to: { x: 1, y: 1 }, window_id: "missing" } }
+  ] };
+  assert.throws(() => stateAt(unknown, 2), /unknown window/);
+  const maximized = { ...episode, events: [
+    { id: "OPEN", at: 1, type: "window.open", target: "qq", payload: {} },
+    { id: "MAX", at: 2, type: "window.maximize", target: "qq", payload: {} },
+    { id: "DRAG", at: 3, type: "pointer.drag", payload: { from: { x: 0, y: 0 }, to: { x: 1, y: 1 }, window_id: "qq" } }
+  ] };
+  assert.throws(() => stateAt(maximized, 4), /maximized window/);
+});
