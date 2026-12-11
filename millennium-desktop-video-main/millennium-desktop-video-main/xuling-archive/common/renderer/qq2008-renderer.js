@@ -33,6 +33,43 @@ function messageMarkup(message, accounts, currentAccountId) {
   </article>`;
 }
 
+
+const transferStatusLabel = Object.freeze({
+  offered: "等待接收",
+  accepted: "已接受",
+  transferring: "正在传送",
+  completed: "传送完成",
+  declined: "对方拒绝",
+  cancelled: "已取消",
+  failed: "传送失败"
+});
+
+export function renderQQFileTransferWindow({ qqState, transferId, accounts = {} }) {
+  if (!qqState || !qqState.fileTransfers) throw new TypeError("qqState.fileTransfers is required");
+  const transfer = qqState.fileTransfers[transferId];
+  if (!transfer) throw new Error(`QQ file transfer not found: ${transferId}`);
+  const file = transfer.file || {};
+  const size = file.size_bytes || 0;
+  const bytes = transfer.transferred_bytes || 0;
+  const percent = size > 0 ? Math.min(100, Math.floor(bytes / size * 100)) : (transfer.status === "completed" ? 100 : 0);
+  const direction = transfer.direction === "outgoing" ? "发送给" : "来自";
+  const peerId = transfer.direction === "outgoing" ? transfer.recipient_account_id : transfer.sender_account_id;
+  const peer = accountLabel(accounts, peerId);
+  const status = transferStatusLabel[transfer.status] || "状态未知";
+  const formatBytes = (value) => value < 1024 ? `${value} B` : value < 1048576 ? `${(value / 1024).toFixed(1)} KB` : `${(value / 1048576).toFixed(2)} MB`;
+  return `<section class="qq-window qq-file-transfer-window" data-window="file-transfer" data-transfer-id="${escapeHtml(transfer.id)}" data-transfer-status="${escapeHtml(transfer.status)}">
+    <header class="qq-titlebar"><span class="qq-app-mark">Q</span><strong>${transfer.direction === "outgoing" ? "发送文件" : "接收文件"}</strong><span class="qq-window-controls">— □ ×</span></header>
+    <div class="qq-file-transfer-heading">${direction} <strong>${escapeHtml(peer)}</strong></div>
+    <div class="qq-file-transfer-body">
+      <div class="qq-file-icon" aria-hidden="true">▤</div>
+      <div class="qq-file-details"><strong>${escapeHtml(file.filename || "未命名文件")}</strong><span>${formatBytes(size)}</span><span>文件编号：${escapeHtml(file.id || "")}</span></div>
+    </div>
+    <div class="qq-file-progress"><div class="qq-file-progress-track"><span style="width:${percent}%"></span></div><div class="qq-file-progress-label"><span>${status}</span><span>${formatBytes(bytes)} / ${formatBytes(size)}（${percent}%）</span></div></div>
+    <div class="qq-file-transfer-meta"><span>发送时间：${escapeHtml(transfer.sent_time || "未记录")}</span><span>接收时间：${escapeHtml(transfer.received_time || "未记录")}</span></div>
+    <footer class="qq-file-transfer-footer"><span>本机传输记录</span><span>${escapeHtml(transfer.source_event_id || "")}</span></footer>
+  </section>`;
+}
+
 export function renderQQConversationWindow({
   qqState,
   conversationId,
