@@ -10,13 +10,8 @@
 - `common/schemas/`：episode、event、asset、continuity-change等数据Schema。
 - `common/registry/`：人物、账号、设备、地点、应用和视听素材的结构化工程登记。
 - `package.json`：Node工程依赖和命令入口。
-- `PROGRAM-STATUS-v1.2.md`：程序状态与开发边界。
-- `PROGRAM-INVENTORY-v1.0.md`：迁移文件清单与目录纪律。
-
-## 当前文档
-
-- [程序工程状态与开发边界 v1.2](./PROGRAM-STATUS-v1.2.md)
-- [程序文件迁移与目录清单 v1.0](./PROGRAM-INVENTORY-v1.0.md)
+- [程序工程状态与开发边界 v1.3](./PROGRAM-STATUS-v1.3.md)
+- [程序文件迁移与目录清单 v1.1](./PROGRAM-INVENTORY-v1.1.md)
 - [工程迁移决策记录](./ENGINE-MIGRATION.md)
 
 ## 运行

@@ -9,8 +9,8 @@
 
 入口：[program/README.md](./program/README.md)
 
-- [程序工程状态与开发边界 v1.2](./program/PROGRAM-STATUS-v1.2.md)
-- [程序文件迁移与目录清单 v1.0](./program/PROGRAM-INVENTORY-v1.0.md)
+- [程序工程状态与开发边界 v1.2](./program/PROGRAM-STATUS-v1.3.md)
+- [程序文件迁移与目录清单 v1.0](./program/PROGRAM-INVENTORY-v1.1.md)
 - [工程迁移决策记录](./program/ENGINE-MIGRATION.md)
 - 源代码、配置、Schema、注册表、自动化测试及Node工程配置全部位于 `program/`。
 
