@@ -169,6 +169,55 @@ export function applyEvent(state, event) {
     case "file.open":
       next.openFile = clone(p.file);
       break;
+    case "keyboard.type":
+    case "keyboard.paste": {
+      const text = p.text;
+      if (typeof text !== "string") throw new TypeError(`${event.type} requires text`);
+      const windowId = p.window_id || event.target || next.taskbar.activeWindow || null;
+      next.keyboard ||= { pressedKeys: [], textBuffer: "", lastInput: null };
+      if (windowId && next.windows[windowId] && p.field) {
+        const previous = String(next.windows[windowId].data?.[p.field] ?? "");
+        next.windows[windowId].data ||= {};
+        next.windows[windowId].data[p.field] = previous + text;
+      } else {
+        next.keyboard.textBuffer = (next.keyboard.textBuffer || "") + text;
+      }
+      next.keyboard.lastInput = { text, event_id: event.id, event_type: event.type, window_id: windowId, field: p.field || null };
+      break;
+    }
+    case "keyboard.backspace": {
+      const count = p.count ?? 1;
+      if (!Number.isInteger(count) || count < 1) throw new TypeError("keyboard.backspace count must be a positive integer");
+      const windowId = p.window_id || event.target || next.taskbar.activeWindow || null;
+      const chars = Array.from(windowId && p.field
+        ? String(next.windows[windowId]?.data?.[p.field] ?? "")
+        : String(next.keyboard?.textBuffer || ""));
+      const value = chars.slice(0, -Math.min(count, chars.length)).join("");
+      if (windowId && next.windows[windowId] && p.field) {
+        next.windows[windowId].data ||= {};
+        next.windows[windowId].data[p.field] = value;
+      } else {
+        next.keyboard ||= { pressedKeys: [], textBuffer: "", lastInput: null };
+        next.keyboard.textBuffer = value;
+      }
+      next.keyboard ||= { pressedKeys: [], textBuffer: "", lastInput: null };
+      next.keyboard.lastInput = { event_id: event.id, event_type: event.type, window_id: windowId, field: p.field || null };
+      break;
+    }
+    case "keyboard.key_down": {
+      const key = p.key;
+      if (typeof key !== "string" || !key) throw new TypeError("keyboard.key_down requires key");
+      next.keyboard ||= { pressedKeys: [], textBuffer: "", lastInput: null };
+      if (!next.keyboard.pressedKeys.includes(key)) next.keyboard.pressedKeys.push(key);
+      break;
+    }
+    case "keyboard.key_up": {
+      const key = p.key;
+      if (typeof key !== "string" || !key) throw new TypeError("keyboard.key_up requires key");
+      next.keyboard ||= { pressedKeys: [], textBuffer: "", lastInput: null };
+      next.keyboard.pressedKeys = next.keyboard.pressedKeys.filter((item) => item !== key);
+      break;
+    }
     case "pointer.move":
       next.pointer.x = p.x;
       next.pointer.y = p.y;
