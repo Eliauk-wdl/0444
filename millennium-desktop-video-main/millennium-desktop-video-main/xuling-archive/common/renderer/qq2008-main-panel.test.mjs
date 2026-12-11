@@ -46,3 +46,28 @@ test("QQ main panel does not fabricate contacts when the source list is empty", 
   const frame = renderQQScreenAt(emptyEpisode, "PC-1", 2);
   assert.match(frame.html, /暂无联系人/);
 });
+
+
+test("QQ main panel search filters only the local contact list without inventing results", () => {
+  const searchedEpisode = {
+    ...episode,
+    events: [
+      ...episode.events,
+      {
+        id: "EV-MAIN-SEARCH", at: 2, order: 0, device_id: "PC-1",
+        type: "qq.main.search", payload: { query: "磊子" }
+      }
+    ]
+  };
+  const frame = renderQQScreenAt(searchedEpisode, "PC-1", 3, {
+    currentAccountId: "qq-owner",
+    accounts: {
+      "qq-owner": { nickname: "猫冬" },
+      "qq-friend-1": { nickname: "磊子" },
+      "qq-friend-2": { nickname: "老同学" }
+    }
+  });
+  assert.match(frame.html, /磊子/);
+  assert.doesNotMatch(frame.html, /老同学/);
+  assert.match(frame.html, /value="磊子"/);
+});
