@@ -382,7 +382,19 @@
     {
       "type": "qq.composer.enter",
       "domain": "qq",
-      "description": "处理聊天输入框Enter或Shift+Enter；前者发送，后者换行",
+      "description": "处理聊天输入框Enter；默认设置下插入换行，只有发送快捷键设为Enter时才发送",
+      "runtime_status": "state-model-implemented"
+    },
+    {
+      "type": "qq.composer.ctrl_enter",
+      "domain": "qq",
+      "description": "处理Ctrl+Enter；默认设置下提交当前非空草稿",
+      "runtime_status": "state-model-implemented"
+    },
+    {
+      "type": "qq.composer.send_shortcut.set",
+      "domain": "qq",
+      "description": "设置本机QQ发送快捷键为Enter或Ctrl+Enter",
       "runtime_status": "state-model-implemented"
     },
     {
