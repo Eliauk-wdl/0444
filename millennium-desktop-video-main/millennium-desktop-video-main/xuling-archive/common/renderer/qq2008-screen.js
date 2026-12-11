@@ -58,9 +58,11 @@ export function renderQQScreenAt(episode, deviceId, seconds, options = {}) {
       ? { x: 0, y: 0, width: 1024, height: 730 }
       : { x: win.x ?? 100, y: win.y ?? 60, width: win.width ?? 620, height: win.height ?? 500 };
     rendered.push(`<div class="desktop-window" data-window-id="${escapeHtml(win.id)}" style="left:${geometry.x}px;top:${geometry.y}px;width:${geometry.width}px;height:${geometry.height}px;z-index:${(deviceState.zOrder || []).indexOf(win.id) + 10}">${inner}</div>`);
-    for (const message of conversation.messages) {
-      messageIds.add(message.id);
-      if (message.source_event_id) eventIds.add(message.source_event_id);
+    if (conversation) {
+      for (const message of conversation.messages) {
+        messageIds.add(message.id);
+        if (message.source_event_id) eventIds.add(message.source_event_id);
+      }
     }
   }
 
