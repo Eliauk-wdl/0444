@@ -467,4 +467,4 @@ QQ输入状态、群消息、文件传输、空间留言、时间显示等必须
 - `common/engine/season-runtime.js`：新增按设备隔离的确定性状态重建原型。
 - `common/engine/EP01-CHAT-EVIDENCE-DEPENDENCIES.md`：锁定EP01聊天记录截图必须由消息数据、历史记录和真实窗口渲染生成的依赖链。
 
-**验证状态：** GitHub Actions在Node.js 20环境下运行`npm test`，当前最新Run #16为21项测试全部通过、0项失败。测试覆盖注册表ID与引用完整性、事件别名、多设备状态隔离、QQ发送/接收的设备本地记录、草稿无服务器发送时间、历史记录检索与TXT导出来源事件。JSON文件已执行语法解析检查；尚未执行完整JSON Schema语义验证、QQ2008界面版本核验、Playwright画面渲染、程序截图捕获或FFmpeg成片验收。
+**验证状态：** GitHub Actions在Node.js 20环境下运行`npm test`，当前最新Run #21为25项测试全部通过、0项失败。测试覆盖注册表ID与引用完整性、事件别名、多设备状态隔离、QQ发送/接收的设备本地记录、草稿无服务器发送时间、历史记录检索与TXT导出来源事件。JSON文件已执行语法解析检查；尚未执行完整JSON Schema语义验证、QQ2008界面版本核验、Playwright画面渲染、程序截图捕获或FFmpeg成片验收。
