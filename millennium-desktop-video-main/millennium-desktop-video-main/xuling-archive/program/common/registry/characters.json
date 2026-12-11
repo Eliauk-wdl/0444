@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "source_basis": "0444_第一季完整剧本大纲_v2.2_全季连续性复审版.md",
+  "source_basis": "story/SEASON-OUTLINE-v2.3.md; story/EP01-SCRIPT-v1.3.md",
   "policy": "Only facts stated in the current season outline are locked here. Unnamed roles remain unnamed; do not infer identity or biography.",
   "characters": [
     {

@@ -1,54 +1,77 @@
 {
   "schema_version": "1.0",
-  "source_basis": "全季素材总表.csv",
-  "policy": "Source spreadsheet statuses are not proof of current file presence; verify file path, duration, sample rate, and license before use.",
+  "source_basis": "story/STORY-ASSET-INVENTORY-v1.2.md; story/assets/ASSET-VERIFICATION-v1.0.md",
+  "policy": "Library source WAV files were inspected. All are mono 44.1kHz 16-bit PCM; final production master requires 48kHz 24-bit. Binary files are not yet present in this GitHub branch.",
   "assets": [
     {
       "id": "C-006",
       "name": "电脑风扇环境底噪",
       "scope": "season",
       "type": "ambience",
-      "status": "已制作",
+      "status": "Library已找到；待迁入GitHub、听感/响度核验及母版转换",
       "format": "WAV",
-      "rights_status": "原创合成"
+      "rights_status": "原创合成",
+      "sample_rate_hz": 44100,
+      "bit_depth": 16,
+      "channels": 1,
+      "duration_seconds": 8,
+      "notes": "源文件为单声道44.1kHz/16-bit PCM；按全季48kHz/24-bit母版规格转换。"
     },
     {
       "id": "C-007",
       "name": "鼠标点击音",
       "scope": "season",
       "type": "ui-sfx",
-      "status": "已制作",
+      "status": "Library已找到；待迁入GitHub、听感/响度核验及母版转换",
       "format": "WAV",
-      "rights_status": "原创合成"
+      "rights_status": "原创合成",
+      "sample_rate_hz": 44100,
+      "bit_depth": 16,
+      "channels": 1,
+      "duration_seconds": 0.11,
+      "notes": "源文件为单声道44.1kHz/16-bit PCM；按全季48kHz/24-bit母版规格转换。"
     },
     {
       "id": "C-008",
       "name": "键盘输入音",
       "scope": "season",
       "type": "ui-sfx",
-      "status": "已制作",
+      "status": "Library已找到；待迁入GitHub、听感/响度核验及母版转换",
       "format": "WAV",
       "rights_status": "原创合成",
-      "notes": "需与逐字输入事件同步。"
+      "notes": "需与逐字输入事件同步。 源文件为单声道44.1kHz/16-bit PCM；按全季48kHz/24-bit母版规格转换。",
+      "sample_rate_hz": 44100,
+      "bit_depth": 16,
+      "channels": 1,
+      "duration_seconds": 2.4
     },
     {
       "id": "C-009",
       "name": "通用消息提示音",
       "scope": "season",
       "type": "ui-sfx",
-      "status": "已制作",
+      "status": "Library已找到；待迁入GitHub、听感/响度核验及母版转换",
       "format": "WAV",
       "rights_status": "原创声音",
-      "notes": "不是QQ官方提示音。"
+      "notes": "不是QQ官方提示音。 源文件为单声道44.1kHz/16-bit PCM；按全季48kHz/24-bit母版规格转换。",
+      "sample_rate_hz": 44100,
+      "bit_depth": 16,
+      "channels": 1,
+      "duration_seconds": 0.42
     },
     {
       "id": "C-010",
       "name": "文件传输完成音",
       "scope": "season",
       "type": "ui-sfx",
-      "status": "已制作",
+      "status": "Library已找到；待迁入GitHub、听感/响度核验及母版转换",
       "format": "WAV",
-      "rights_status": "原创合成"
+      "rights_status": "原创合成",
+      "sample_rate_hz": 44100,
+      "bit_depth": 16,
+      "channels": 1,
+      "duration_seconds": 0.25,
+      "notes": "源文件为单声道44.1kHz/16-bit PCM；按全季48kHz/24-bit母版规格转换。"
     }
   ]
 }

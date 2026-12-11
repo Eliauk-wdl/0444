@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "source_basis": "现有 capability-registry.json、EP01制作包v2.0、第一季大纲v2.2",
+  "source_basis": "story/SEASON-OUTLINE-v2.3.md、story/EP01-SCRIPT-v1.3.md、story/production/EP01-PRODUCTION-PACKAGE-v1.2.md",
   "policy": "A physical computer has one stable device_id across episodes. Unknown terminal numbering stays unresolved until source material confirms it.",
   "device_defaults": {
     "operating_system": "Windows XP",

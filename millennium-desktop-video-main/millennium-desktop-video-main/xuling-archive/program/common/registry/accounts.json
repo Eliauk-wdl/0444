@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "source_basis": "第一季大纲v2.2；未在来源中出现的QQ号码、账号ID和群号一律留空",
+  "source_basis": "story/SEASON-OUTLINE-v2.3.md；未在来源中出现的QQ号码、账号ID和群号一律留空",
   "policy": "Display names are story-visible labels, not proof of real-world identity. Never invent numeric QQ IDs.",
   "accounts": [
     {

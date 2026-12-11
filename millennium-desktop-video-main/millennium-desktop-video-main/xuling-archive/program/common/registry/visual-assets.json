@@ -1,52 +1,52 @@
 {
   "schema_version": "1.0",
-  "source_basis": "全季素材总表.csv",
-  "policy": "This registry contains shared season-level visual assets only. Episode-specific evidence files belong in each episode asset manifest. Source spreadsheet status is not proof of current file presence or final acceptance.",
+  "source_basis": "story/STORY-ASSET-INVENTORY-v1.2.md; story/assets/ASSET-VERIFICATION-v1.0.md",
+  "policy": "Shared assets were physically checked in the Library source archive. Binary files are not yet present in this GitHub branch; statuses below must not be treated as production-ready or accepted.",
   "assets": [
     {
       "id": "C-001",
       "name": "XP Luna风格桌面壁纸 1024x768",
       "scope": "season",
       "type": "desktop-background",
-      "status": "已制作",
+      "status": "Library已找到；待迁入GitHub与许可复核",
       "rights_status": "原创非微软壁纸",
-      "notes": "不得冒充官方Bliss。"
+      "notes": "源文件为1024x768 PNG，SHA-256登记于story/assets/ASSET-VERIFICATION-v1.0.md；非微软官方壁纸。"
     },
     {
       "id": "C-002",
       "name": "XP风格基础图标 PNG/SVG",
       "scope": "season",
       "type": "desktop-icons",
-      "status": "已制作",
+      "status": "Library已找到；待迁入GitHub与许可复核",
       "rights_status": "原创示意图标",
-      "notes": "非Windows官方图标。"
+      "notes": "原包含72个PNG与24个SVG，共24种图标类型；非Windows官方图标。"
     },
     {
       "id": "C-003",
-      "name": "项目专属资料图标包 12类",
+      "name": "项目专属资料图标包（24种图标类型）",
       "scope": "season",
       "type": "file-icons",
-      "status": "已制作",
+      "status": "Library已找到；待迁入GitHub与许可复核",
       "rights_status": "项目专属图标包",
-      "notes": "原始项目图标包已合并；需核对实际文件。"
+      "notes": "72个PNG尺寸文件（16/32/48px）与24个SVG；补充包与全季包有重复，迁移时只保留一份。"
     },
     {
       "id": "C-004",
       "name": "人物头像符号版 6枚",
       "scope": "season",
       "type": "qq-avatars",
-      "status": "已制作待确认",
+      "status": "Library已找到；待导演确认与昵称校正",
       "rights_status": "项目制作素材",
-      "notes": "对象符号版，不是角色定妆照；导演确认后锁定。"
+      "notes": "6枚96x96对象符号头像，不是角色定妆照；avatar_二踢脚.png使用旧昵称，当前王磊昵称为磊子，暂不可用。"
     },
     {
       "id": "C-005",
       "name": "XP/QQ2008时代桌面HTML模板",
       "scope": "season",
       "type": "visual-prototype",
-      "status": "已制作待校正",
+      "status": "原型代码已迁入program/prototypes；二进制依赖待迁移",
       "rights_status": "原创风格原型",
-      "notes": "仅为复刻风格原型，不是真实Windows或官方QQ客户端。"
+      "notes": "旧HTML/CSS/JS/BAT样板已迁入program/prototypes/desktop-demo；不是真实Windows XP或QQ客户端，也不是正式渲染器。"
     }
   ]
 }

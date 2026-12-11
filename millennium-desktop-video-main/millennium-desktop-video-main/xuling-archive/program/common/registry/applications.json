@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "source_basis": "第一季大纲v2.2第二章、现有 capability-registry.json",
+  "source_basis": "story/SEASON-OUTLINE-v2.3.md 第二章、现有 capability-registry.json",
   "policy": "Visual period target is 2008. Exact application build and feature support must be verified before a feature is enabled in an episode.",
   "applications": [
     {
