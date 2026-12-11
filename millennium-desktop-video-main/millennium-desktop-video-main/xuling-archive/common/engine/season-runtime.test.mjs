@@ -53,3 +53,25 @@ test("negative and non-finite reconstruction times are rejected", () => {
   assert.throws(() => seasonStateAt(episode, -1), RangeError);
   assert.throws(() => seasonStateAt(episode, Infinity), RangeError);
 });
+
+
+test("season runtime rejects duplicate devices and unknown initial-state devices", () => {
+  const duplicate = { ...episode, devices: ["li-dong-home-pc", "li-dong-home-pc"] };
+  assert.throws(() => seasonStateAt(duplicate, 0), /duplicate device ids/);
+  const unknownInitial = {
+    ...episode,
+    initial_state: {
+      ...episode.initial_state,
+      "unregistered-pc": {}
+    }
+  };
+  assert.throws(() => seasonStateAt(unknownInitial, 0), /unregistered device/);
+});
+
+test("season runtime rejects malformed event scheduling time instead of silently skipping it", () => {
+  const malformed = {
+    ...episode,
+    events: [{ id: "BAD-TIME", at: NaN, order: 0, device_id: "li-dong-home-pc", type: "window.open", target: "x", payload: {} }]
+  };
+  assert.throws(() => seasonStateAt(malformed, 1), /non-negative finite number/);
+});
