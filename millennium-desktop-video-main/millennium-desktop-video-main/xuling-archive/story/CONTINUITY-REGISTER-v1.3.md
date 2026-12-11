@@ -15,7 +15,7 @@
 2. 单集剧本：对应集的对白、动作和屏幕可见内容；目前仓库有EP01 v1.3。
 3. 连续性复审台账v1.1：已识别的跨集约束和待复审项。
 4. 制作包v1.3及EP01制作包v1.2：制作转换规则，不得补写剧情。
-5. `program/common/registry/`：工程映射数据。其部分文件的source_basis须更新到当前大纲v2.3和素材总表v1.2；程序注册表只能做工程映射，不得覆盖故事主稿。
+5. `program/common/registry/`：工程映射数据。其部分文件的source_basis须更新到当前大纲v2.3和素材总表v1.4；程序注册表只能做工程映射，不得覆盖故事主稿。
 
 `story/reviews/STORY-BASELINE-AUDIT-2026-12-11.md` 是早期历史审核记录，不是当前事实源。
 
@@ -72,7 +72,7 @@
 
 ### 3.3 程序注册表冲突提示
 
-当前 `program/common/registry/` 的source_basis已切换到大纲v2.3和素材总表v1.2；其内容仍需逐项复核，不能因source_basis更新就视为全部事实已锁定。
+当前 `program/common/registry/` 的source_basis已切换到大纲v2.3和素材总表v1.4；其内容仍需逐项复核，不能因source_basis更新就视为全部事实已锁定。
 
 ## 5. 全季关键时间台账
 

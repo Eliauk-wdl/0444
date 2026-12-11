@@ -2,7 +2,7 @@
 
 **版本：** v1.0  
 **日期：** 2026-12-11  
-**依据：** `story/SEASON-OUTLINE-v2.3.md`、`story/EP01-SCRIPT-v1.3.md`、`story/CONTINUITY-REGISTER-v1.2.md`  
+**依据：** `story/SEASON-OUTLINE-v2.3.md`、`story/EP01-SCRIPT-v1.3.md`、`story/CONTINUITY-REGISTER-v1.3.md`  
 **状态：** 大纲级逐集风险盘点；除EP01外，尚未替代正式分集剧本审核
 
 ## 1. 审核口径
