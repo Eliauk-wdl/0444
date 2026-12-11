@@ -60,3 +60,18 @@ CI installs Playwright and Chromium and runs `qq2008-browser.test.mjs`. That tes
 - The Send button always submits the visible non-empty draft.
 - All outgoing direct and group messages must pass through the draft-gated submit path. A send event without a matching draft, without `sent_time`, or with text that differs from the visible draft is rejected.
 - An unsent draft never receives `sent_time`; the timestamp is created only by the actual send event.
+
+
+## Unified keyboard and pointer events
+
+- `keyboard.type` and `keyboard.paste` can target a QQ conversation by `conversation_id`; they append to that device's unsent draft and retain the keyboard event ID as the latest draft source.
+- `keyboard.backspace` removes a positive number of Unicode code points from the end of that draft. Cursor-position editing and selection replacement are not modeled yet.
+- `pointer.double_click` records a two-click pointer state and target. Contact activation itself remains an explicit `qq.contact.double_click` event so the UI cannot infer a contact from screen coordinates.
+- `pointer.drag` records start/end coordinates and can move a named, non-maximized desktop window by the pointer delta. `pointer.release` clears the pressed/dragging state.
+- These are deterministic event/state behaviors, not an interactive desktop emulator. All actions are authored in the episode event stream.
+
+## QQ file receive and local save
+
+- Incoming transfer offer, accept, progress, complete, decline, cancel and failure are device-local events.
+- `qq.file.save_as` is allowed only after a completed incoming transfer. It creates a local file record with transfer ID, originating event ID, local path and creation time; duplicate local IDs/paths and repeated saves are rejected.
+- The current renderer displays the saved path. The model does not write real file bytes to the host filesystem; file content/materialization remains a separate renderer/export implementation task.
