@@ -86,11 +86,12 @@ export function renderQQConversationWindow({
   ).join("");
   const draft = qqState.drafts?.[conversationId];
   const draftText = draft?.text || "";
+  const sendShortcutLabel = qqState.composerSettings?.sendShortcut === "enter" ? "Enter" : "Ctrl+Enter";
   return `<section class="qq-window qq-chat-window" data-window="conversation" data-conversation-id="${escapeHtml(conversationId)}">
     <header class="qq-titlebar"><span class="qq-app-mark">Q</span><strong>${escapeHtml(heading)}</strong><span class="qq-window-controls">— □ ×</span></header>
     <nav class="qq-toolbar" aria-label="聊天工具"><span>聊天</span><span>发送文件</span><span>聊天记录</span></nav>
     <div class="qq-chat-transcript" role="log" aria-label="聊天消息">${messages || '<div class="qq-empty">暂无聊天记录</div>'}</div>
-    <div class="qq-composer" aria-label="消息输入区"><div class="qq-composer-tools">表情　截图　字体　抖动</div><textarea class="qq-composer-text" readonly aria-label="本机草稿" data-draft-source-event-id="${escapeHtml(draft?.source_event_id || "")}">${escapeHtml(draftText)}</textarea><div class="qq-send-row"><span>${draftText ? "草稿未发送 · Ctrl+Enter 发送" : "消息来源：本机记录"}</span><button type="button" ${draftText ? "" : "disabled"} data-send-enabled="${draftText ? "true" : "false"}">发送</button></div></div>
+    <div class="qq-composer" aria-label="消息输入区"><div class="qq-composer-tools">表情　截图　字体　抖动</div><textarea class="qq-composer-text" readonly aria-label="本机草稿" data-draft-source-event-id="${escapeHtml(draft?.source_event_id || "")}">${escapeHtml(draftText)}</textarea><div class="qq-send-row"><span>${draftText ? "草稿未发送 · ${sendShortcutLabel} 发送" : "消息来源：本机记录"}</span><button type="button" ${draftText ? "" : "disabled"} data-send-enabled="${draftText ? "true" : "false"}">发送</button></div></div>
   </section>`;
 }
 
