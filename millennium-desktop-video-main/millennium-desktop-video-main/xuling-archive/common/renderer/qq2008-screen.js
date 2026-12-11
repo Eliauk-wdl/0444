@@ -71,7 +71,10 @@ export function renderQQScreenAt(episode, deviceId, seconds, options = {}) {
     }
     if (kind === "file-transfer") {
       const transfer = qqState.fileTransfers?.[transferId];
-      if (transfer) for (const eventId of transfer.event_history || []) eventIds.add(eventId);
+      if (transfer) {
+        if (transfer.origin_event_id) eventIds.add(transfer.origin_event_id);
+        for (const eventId of transfer.event_history || []) eventIds.add(eventId);
+      }
     }
   }
 
