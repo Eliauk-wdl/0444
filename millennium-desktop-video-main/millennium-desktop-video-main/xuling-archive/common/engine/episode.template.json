@@ -1,0 +1,15 @@
+{
+  "_template_note": "复制为 episodes/epNN/episode.json；填写所有必需字段后才能通过校验。不要把示例值当作剧情事实。",
+  "id": "EPXX",
+  "title": "待填写",
+  "story_date": "2008-11-01",
+  "duration_seconds": null,
+  "fps": 30,
+  "canvas": {
+    "width": 1440,
+    "height": 1080
+  },
+  "events": [],
+  "assets": [],
+  "audio_cues": []
+}
