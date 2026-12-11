@@ -73,8 +73,8 @@ EP31的`1101_对话双日期.png`只能由前两张生成，第三张禁止进�
 - `story/SEASON-OUTLINE-v1.0.md`
 - `story/EP01-SCRIPT-v1.1.md`
 - `story/CONTINUITY-AUDIT-v1.1.md`
-- `story/production/SEASON-PRODUCTION-PACKAGE-v1.0.md`
-- `story/production/EP01-PRODUCTION-PACKAGE-v1.0.md`
+- `story/production/SEASON-PRODUCTION-PACKAGE-v1.1.md`
+- `story/production/EP01-PRODUCTION-PACKAGE-v1.1.md`
 
 ## 8. 下一步
 

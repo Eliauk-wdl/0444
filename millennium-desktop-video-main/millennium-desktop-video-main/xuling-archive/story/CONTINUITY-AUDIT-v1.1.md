@@ -9,8 +9,8 @@
 
 - `story/SEASON-OUTLINE-v1.0.md`：全季剧情主稿。
 - `story/EP01-SCRIPT-v1.1.md`：EP01证据链修订稿。
-- `story/production/SEASON-PRODUCTION-PACKAGE-v1.0.md`：全季制作规范。
-- `story/production/EP01-PRODUCTION-PACKAGE-v1.0.md`：EP01制作任务。
+- `story/production/SEASON-PRODUCTION-PACKAGE-v1.1.md`：全季制作规范。
+- `story/production/EP01-PRODUCTION-PACKAGE-v1.1.md`：EP01制作任务。
 - 根目录旧`SEASON-PRODUCTION-MASTER-v1.0.md`保留为早期工程总包，不再作为当前剧情基线。
 
 本轮使用GitHub main上的大纲v1.0和EP01 v1.0源稿；EP01 v1.1仅修复截图保存动作。此前Library中的大纲v2.2、EP01 v1.2和复审记录作为历史参考，不覆盖本轮指定的新主稿。
