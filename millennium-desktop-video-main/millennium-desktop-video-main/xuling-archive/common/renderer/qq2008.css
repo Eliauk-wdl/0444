@@ -1,0 +1,70 @@
+/* 4:3-friendly QQ 2008 period-inspired baseline; verify against dated references before final lock. */
+.qq-window {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 620px;
+  height: 500px;
+  overflow: hidden;
+  color: #222;
+  background: #f5f8fc;
+  border: 1px solid #5b83ad;
+  box-shadow: 1px 2px 7px rgba(0,0,0,.28);
+  font: 12px/1.45 Tahoma, "宋体", SimSun, sans-serif;
+}
+.qq-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 8px;
+  color: #fff;
+  background: linear-gradient(#8fc7f4, #3988cb 55%, #2672b5);
+  text-shadow: 0 1px rgba(0,0,0,.25);
+}
+.qq-app-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  color: #1683c7;
+  background: #fff;
+  font-weight: bold;
+  font-style: italic;
+}
+.qq-titlebar strong { flex: 1; font-weight: 600; }
+.qq-window-controls { letter-spacing: 5px; font: 14px Tahoma, sans-serif; }
+.qq-toolbar, .qq-history-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 29px;
+  padding: 0 10px;
+  border-bottom: 1px solid #c5d6e5;
+  background: linear-gradient(#fff, #e8f1f8);
+}
+.qq-chat-transcript {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px 13px;
+  background: #fff;
+}
+.qq-message { margin: 0 0 13px; max-width: 95%; }
+.qq-message-meta { display: flex; gap: 10px; align-items: baseline; color: #777; font-size: 11px; }
+.qq-message-sender { color: #2875ad; font-weight: bold; }
+.qq-message-body { padding-top: 2px; color: #222; overflow-wrap: anywhere; }
+.qq-message.is-outgoing { margin-left: auto; }
+.qq-message.is-outgoing .qq-message-meta { justify-content: flex-end; }
+.qq-message.is-outgoing .qq-message-sender { color: #568c36; }
+.qq-composer { min-height: 125px; border-top: 1px solid #c8d8e5; background: #f1f6fa; }
+.qq-composer-tools { padding: 5px 9px; border-bottom: 1px solid #d5e0e9; color: #55738a; }
+.qq-composer-placeholder { height: 68px; padding: 7px 9px; color: #aaa; background: #fff; }
+.qq-send-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 9px; color: #8293a0; font-size: 10px; }
+.qq-send-row button { padding: 2px 18px; border: 1px solid #8ab5d7; border-radius: 3px; color: #777; background: #e9f2f9; }
+.qq-history-toolbar { justify-content: space-between; min-height: 34px; }
+.qq-history-toolbar input { width: 180px; border: 1px solid #aebfcd; background: #fff; }
+.qq-history-transcript { background: #fff; }
+.qq-history-footer { padding: 5px 9px; color: #748694; border-top: 1px solid #d3dfe8; background: #f2f6fa; font-size: 10px; }
+.qq-empty { padding: 22px; color: #999; text-align: center; }
