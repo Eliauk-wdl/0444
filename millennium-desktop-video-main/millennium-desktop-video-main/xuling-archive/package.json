@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "validate:episode": "node common/engine/validate-episode.mjs",
-    "test": "node --test common/engine/*.test.mjs common/renderer/*.test.mjs"
+    "test": "node --test common/engine/*.test.mjs common/renderer/*.test.mjs",
+    "capture:qq-evidence": "node common/renderer/capture-qq-evidence.mjs"
   }
 }
