@@ -3,12 +3,13 @@
  * QQ windows are rendered only while their desktop window state is visible.
  */
 import { deviceStateAt } from "../engine/season-runtime.js";
-import { escapeHtml, renderQQConversationWindow, renderQQHistoryWindow, renderQQMainWindow } from "./qq2008-renderer.js";
+import { escapeHtml, renderQQConversationWindow, renderQQHistoryWindow, renderQQMainWindow, renderQQFileTransferWindow } from "./qq2008-renderer.js";
 
 const WINDOW_KIND = Object.freeze({
   "qq2008-chat": "conversation",
   "qq2008-history": "history",
-  "qq2008-main": "main"
+  "qq2008-main": "main",
+  "qq2008-file-transfer": "file-transfer"
 });
 
 function renderDesktopIcon(icon, index) {
@@ -31,7 +32,8 @@ export function renderQQScreenAt(episode, deviceId, seconds, options = {}) {
 
   const requestedConversation = options.conversationId || qqState.activeConversationId;
   const selectedWindows = visibleQQWindows.filter((win) =>
-    WINDOW_KIND[win.app] === "main" || !requestedConversation || win.data?.conversation_id === requestedConversation
+    WINDOW_KIND[win.app] === "main" || WINDOW_KIND[win.app] === "file-transfer" ||
+    !requestedConversation || win.data?.conversation_id === requestedConversation
   );
   if (!selectedWindows.length) {
     throw new Error("no visible QQ window at requested time");
@@ -45,15 +47,18 @@ export function renderQQScreenAt(episode, deviceId, seconds, options = {}) {
 
   for (const win of selectedWindows) {
     const conversationId = win.data.conversation_id;
+    const transferId = win.data.transfer_id;
     const conversation = qqState.conversations[conversationId];
     const kind = WINDOW_KIND[win.app];
-    if (kind !== "main" && !conversation) throw new Error(`QQ window references missing conversation: ${conversationId}`);
+    if (kind !== "main" && kind !== "file-transfer" && !conversation) throw new Error(`QQ window references missing conversation: ${conversationId}`);
     const common = { qqState, conversationId, accounts, currentAccountId };
     const inner = kind === "history"
       ? renderQQHistoryWindow(common)
       : kind === "main"
         ? renderQQMainWindow({ qqState, accounts, currentAccountId, title: win.title })
-        : renderQQConversationWindow(common);
+        : kind === "file-transfer"
+          ? renderQQFileTransferWindow({ qqState, transferId, accounts })
+          : renderQQConversationWindow(common);
     const geometry = win.maximized
       ? { x: 0, y: 0, width: 1024, height: 730 }
       : { x: win.x ?? 100, y: win.y ?? 60, width: win.width ?? 620, height: win.height ?? 500 };
@@ -63,6 +68,10 @@ export function renderQQScreenAt(episode, deviceId, seconds, options = {}) {
         messageIds.add(message.id);
         if (message.source_event_id) eventIds.add(message.source_event_id);
       }
+    }
+    if (kind === "file-transfer") {
+      const transfer = qqState.fileTransfers?.[transferId];
+      if (transfer) for (const eventId of transfer.event_history || []) eventIds.add(eventId);
     }
   }
 
