@@ -189,6 +189,7 @@ function appendDeliveredMessage(qq, event) {
   };
   return appendMessage(qq, {
     ...event,
+    payload: { ...p, message: delivered },
     world_time: { ...event.world_time, sent_time: origin.sent_time }
   }, "incoming", p.kind === "group" ? "group" : "direct");
 }
