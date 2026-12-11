@@ -7,6 +7,7 @@
  * fail loudly rather than silently disappearing.
  */
 import { createInitialState, applyEvent } from "./runtime.js";
+import { applyQQEvent } from "./qq-model.js";
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
@@ -90,7 +91,8 @@ export function applySeasonEvent(seasonState, event) {
   }
 
   const next = clone(seasonState);
-  next.devices[event.device_id] = applyEvent(deviceState, event);
+  const qqNext = applyQQEvent(deviceState, event);
+  next.devices[event.device_id] = qqNext || applyEvent(deviceState, event);
   if (event.payload?.activate_device === true) {
     next.activeDeviceId = event.device_id;
   }
