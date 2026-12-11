@@ -308,6 +308,12 @@
       "runtime_status": "state-model-implemented"
     },
     {
+      "type": "qq.file.fail",
+      "domain": "qq",
+      "description": "记录文件传输失败及原因",
+      "runtime_status": "state-model-implemented"
+    },
+    {
       "type": "qq.message.history.open",
       "domain": "qq",
       "description": "打开本机聊天记录",
