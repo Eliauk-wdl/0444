@@ -16,6 +16,7 @@ export function createQQState(initial = {}) {
     conversations: clone(initial.conversations || {}),
     drafts: clone(initial.drafts || {}),
     fileTransfers: clone(initial.fileTransfers || {}),
+    mainView: clone(initial.mainView || { searchQuery: "" }),
     activeConversationId: initial.activeConversationId || null,
     historyView: clone(initial.historyView || {
       open: false,
@@ -395,7 +396,17 @@ export function applyQQEvent(deviceState, event) {
     case "qq.main.open": {
       if (Array.isArray(p.contacts)) qq.contacts = clone(p.contacts);
       if (Array.isArray(p.groups)) qq.contactGroups = clone(p.groups);
+      qq.mainView ||= { searchQuery: "" };
+      qq.mainView.accountId = p.account_id || null;
       ensureQQWindow(next, "qq-main", "qq2008-main", p.title || "QQ", { account_id: p.account_id || null }, { x: 690, y: 70, width: 300, height: 620 });
+      break;
+    }
+    case "qq.main.search": {
+      qq.mainView ||= { searchQuery: "" };
+      qq.mainView.searchQuery = String(p.query || "");
+      if (!next.windows?.["qq-main"]) {
+        ensureQQWindow(next, "qq-main", "qq2008-main", "QQ", { account_id: p.account_id || qq.mainView.accountId || null }, { x: 690, y: 70, width: 300, height: 620 });
+      }
       break;
     }
     case "qq.contact.open": {
