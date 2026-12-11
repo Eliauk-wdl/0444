@@ -335,7 +335,7 @@ function applyFileTransferEvent(state, qq, event) {
       }
       const createdTime = time.created_time || time.operator_action_time;
       if (!createdTime) throw new Error("QQ file save_as requires created_time or operator_action_time");
-      next.files ||= [];
+      state.files ||= [];
       const saved = {
         id: file.id, path: file.path, filename: file.filename,
         size_bytes: existing.file.size_bytes,
@@ -344,10 +344,10 @@ function applyFileTransferEvent(state, qq, event) {
         origin_event_id: existing.origin_event_id || null,
         created_time: createdTime
       };
-      if (next.files.some((item) => item.id === saved.id || item.path === saved.path)) {
+      if (state.files.some((item) => item.id === saved.id || item.path === saved.path)) {
         throw new Error("QQ file save_as would overwrite an existing local file");
       }
-      next.files.push(saved);
+      state.files.push(saved);
       qq.fileTransfers[transferId] = { ...setStatus(existing, "completed"), saved_file: saved };
       break;
     }
