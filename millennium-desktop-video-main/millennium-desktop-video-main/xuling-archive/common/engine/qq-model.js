@@ -24,7 +24,8 @@ export function createQQState(initial = {}) {
       conversationId: null,
       query: "",
       messageIds: []
-    })
+    }),
+    composerSettings: clone(initial.composerSettings || { sendShortcut: "ctrl_enter" })
   };
 }
 
@@ -128,8 +129,8 @@ function submitDraft(qq, event, trigger) {
   const p = event.payload || {};
   const conversationId = p.conversation_id;
   if (!conversationId) throw new TypeError("QQ composer submit requires conversation_id");
-  if (!["enter", "button"].includes(trigger)) {
-    throw new Error("QQ composer trigger must be enter or button");
+  if (!["enter", "ctrl_enter", "button", "event"].includes(trigger)) {
+    throw new Error("QQ composer trigger must be enter, ctrl_enter, button or event");
   }
   const draft = qq.drafts[conversationId];
   if (!draft || !draft.text) throw new Error("cannot send an empty or missing QQ draft");
@@ -437,18 +438,25 @@ export function applyQQEvent(deviceState, event) {
       break;
     }
     case "qq.message.send":
-      appendMessage(qq, event, "outgoing", p.kind === "group" ? "group" : "direct");
+    case "qq.group.message.send":
+      submitDraft(qq, event, "event");
       break;
     case "qq.composer.send_button":
       submitDraft(qq, event, "button");
       break;
     case "qq.composer.enter":
+    case "qq.composer.ctrl_enter": {
       if (p.key !== undefined && p.key !== "Enter") {
-        throw new Error("qq.composer.enter only accepts the Enter key");
+        throw new Error("QQ composer keyboard event only accepts the Enter key");
       }
-      if (p.shift === true) {
-        const conversationId = p.conversation_id;
-        if (!conversationId) throw new TypeError("QQ composer Enter requires conversation_id");
+      const conversationId = p.conversation_id;
+      if (!conversationId) throw new TypeError("QQ composer keyboard event requires conversation_id");
+      const isCtrlEnter = type === "qq.composer.ctrl_enter";
+      const shortcut = isCtrlEnter ? "ctrl_enter" : "enter";
+      const settings = qq.composerSettings || { sendShortcut: "ctrl_enter" };
+      if (p.shift !== true && settings.sendShortcut === shortcut) {
+        submitDraft(qq, event, shortcut);
+      } else {
         const previous = qq.drafts[conversationId]?.text || "";
         qq.drafts[conversationId] = {
           conversation_id: conversationId,
@@ -457,10 +465,16 @@ export function applyQQEvent(deviceState, event) {
           source_event_id: event.id
         };
         qq.activeConversationId = conversationId;
-      } else {
-        submitDraft(qq, event, "enter");
       }
       break;
+    }
+    case "qq.composer.send_shortcut.set": {
+      if (!["enter", "ctrl_enter"].includes(p.shortcut)) {
+        throw new TypeError("QQ send shortcut must be enter or ctrl_enter");
+      }
+      qq.composerSettings = { ...(qq.composerSettings || {}), sendShortcut: p.shortcut };
+      break;
+    }
     case "qq.message.receive":
       appendMessage(qq, event, "incoming", p.kind === "group" ? "group" : "direct");
       break;
