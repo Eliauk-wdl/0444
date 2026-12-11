@@ -20,12 +20,12 @@
 
 - [第一季完整剧本大纲 v2.3](./story/SEASON-OUTLINE-v2.3.md)
 - [32集资料覆盖矩阵 v1.1](./story/SEASON-EPISODE-MATRIX-v1.1.md)
-- [第一季连续性总台账 v1.1](./story/CONTINUITY-REGISTER-v1.1.md)
+- [第一季连续性总台账 v1.2](./story/CONTINUITY-REGISTER-v1.2.md)
 - [EP01剧本 v1.3](./story/EP01-SCRIPT-v1.3.md)
 - [连续性复审台账 v1.1](./story/CONTINUITY-AUDIT-v1.1.md)
-- [全季统一制作包 v1.2](./story/production/SEASON-PRODUCTION-PACKAGE-v1.2.md)
-- [EP01制作包 v1.1](./story/production/EP01-PRODUCTION-PACKAGE-v1.1.md)
-- [故事素材总表 v1.1](./story/STORY-ASSET-INVENTORY-v1.1.md)
+- [全季统一制作包 v1.3](./story/production/SEASON-PRODUCTION-PACKAGE-v1.3.md)
+- [EP01制作包 v1.2](./story/production/EP01-PRODUCTION-PACKAGE-v1.2.md)
+- [故事素材总表 v1.2](./story/STORY-ASSET-INVENTORY-v1.2.md)
 
 ## 硬性约束
 
