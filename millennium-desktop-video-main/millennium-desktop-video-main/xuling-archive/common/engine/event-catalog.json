@@ -1,67 +1,795 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
+  "contract": "canonical-event-types",
   "event_shape": {
     "id": "unique-string",
-    "at": "seconds-from-episode-start",
-    "order": "integer-for-same-time-order",
-    "device_id": "target-device",
-    "type": "domain.action",
-    "target": "optional-entity-id",
-    "payload": "event-specific-object",
-    "evidence_id": "optional-continuity-reference"
+    "at": "video scheduling seconds from episode start; not story time",
+    "order": "non-negative integer for stable ordering at same at",
+    "device_id": "stable physical device registry id",
+    "type": "canonical domain.action event type listed below",
+    "target": "optional stable target entity/window/file/conversation id",
+    "payload": "event-specific JSON object",
+    "evidence_id": "optional evidence ledger id",
+    "world_time": "optional object containing separate in-world timestamps"
   },
-  "domains": {
-    "system": ["clock.set", "clock.drift", "shutdown.request", "shutdown.complete", "restart"],
-    "desktop": ["wallpaper.set", "icon.add", "icon.move", "icon.remove", "taskbar.update"],
-    "window": ["open", "close", "focus", "minimize", "maximize", "restore", "move", "resize", "scroll"],
-    "pointer": ["move", "click", "double_click", "drag", "release"],
-    "keyboard": ["type", "key_down", "key_up", "select", "backspace", "delete", "paste"],
-    "qq": [
-      "contact.add", "contact.status", "message.receive", "message.send",
-      "message.history_open", "message.history_search", "draft.update",
-      "draft.delete", "group.open", "group.member_status", "group.message",
-      "file.offer", "file.progress", "file.complete", "file.fail",
-      "space.open", "space.profile", "space.guestbook_entry",
-      "space.blog_entry", "signature.update"
-    ],
-    "browser": ["navigate", "page.load", "form.submit", "download"],
-    "document": ["open", "edit", "save", "save_as", "print_preview"],
-    "spreadsheet": ["cell.select", "cell.edit", "cell.save", "sheet.switch"],
-    "filesystem": ["folder.create", "file.create", "file.copy", "file.move", "file.delete", "file.rename", "file.open", "file.select"],
-    "file_metadata": ["property.open", "timestamp.display", "hash.calculate"],
-    "archive": ["create", "add_file", "extract", "open"],
-    "image": ["open", "zoom", "pan", "compare_side_by_side", "capture", "save"],
-    "audio": ["attach", "download", "open", "play", "pause", "stop", "seek", "mark_unplayed"],
-    "cybercafe": [
-      "billing.session_start", "billing.session_end", "machine.power_on",
-      "machine.power_off", "machine.registration", "machine.log_entry",
-      "surveillance.index_open", "surveillance.capture_open", "surveillance.export"
-    ],
-    "hospital": ["work_record.open", "work_record.edit", "work_record.print", "shift_table.open", "shift_signature.display"],
-    "continuity": ["fact.establish", "fact.retract", "knowledge.grant", "knowledge.withhold", "evidence.link"]
+  "canonical_events": [
+    {
+      "type": "system.clock.set",
+      "domain": "system",
+      "description": "设置设备屏幕时钟",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "system.clock.drift",
+      "domain": "system",
+      "description": "设备时钟偏移",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "system.shutdown.request",
+      "domain": "system",
+      "description": "请求关机",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "system.shutdown.complete",
+      "domain": "system",
+      "description": "关机完成",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "system.restart",
+      "domain": "system",
+      "description": "设备重启",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "system.display.blackout",
+      "domain": "system",
+      "description": "屏幕黑屏或显示中断",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "desktop.wallpaper.set",
+      "domain": "desktop",
+      "description": "设置桌面壁纸",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "desktop.icon.add",
+      "domain": "desktop",
+      "description": "添加桌面图标",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "desktop.icon.move",
+      "domain": "desktop",
+      "description": "移动桌面图标",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "desktop.icon.remove",
+      "domain": "desktop",
+      "description": "移除桌面图标",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "desktop.icons.set",
+      "domain": "desktop",
+      "description": "设置桌面图标集合",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "desktop.taskbar.update",
+      "domain": "desktop",
+      "description": "更新任务栏",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "window.open",
+      "domain": "window",
+      "description": "打开窗口",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "window.close",
+      "domain": "window",
+      "description": "关闭窗口",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "window.focus",
+      "domain": "window",
+      "description": "窗口置前",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "window.minimize",
+      "domain": "window",
+      "description": "最小化窗口",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "window.maximize",
+      "domain": "window",
+      "description": "最大化窗口",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "window.restore",
+      "domain": "window",
+      "description": "还原窗口",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "window.move",
+      "domain": "window",
+      "description": "移动窗口",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "window.resize",
+      "domain": "window",
+      "description": "调整窗口尺寸",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "window.scroll",
+      "domain": "window",
+      "description": "窗口滚动",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "window.geometry.set",
+      "domain": "window",
+      "description": "设置窗口位置与尺寸",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "window.data.merge",
+      "domain": "window",
+      "description": "合并窗口数据",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "pointer.move",
+      "domain": "pointer",
+      "description": "鼠标移动",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "pointer.click",
+      "domain": "pointer",
+      "description": "鼠标单击",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "pointer.double_click",
+      "domain": "pointer",
+      "description": "鼠标双击",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "pointer.drag",
+      "domain": "pointer",
+      "description": "鼠标拖拽",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "pointer.release",
+      "domain": "pointer",
+      "description": "释放鼠标按键",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "keyboard.type",
+      "domain": "keyboard",
+      "description": "逐字输入",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "keyboard.key_down",
+      "domain": "keyboard",
+      "description": "按下按键",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "keyboard.key_up",
+      "domain": "keyboard",
+      "description": "释放按键",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "keyboard.select",
+      "domain": "keyboard",
+      "description": "选择文本",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "keyboard.backspace",
+      "domain": "keyboard",
+      "description": "退格",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "keyboard.delete",
+      "domain": "keyboard",
+      "description": "删除",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "keyboard.paste",
+      "domain": "keyboard",
+      "description": "粘贴",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.contact.add",
+      "domain": "qq",
+      "description": "添加QQ联系人",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.contact.status",
+      "domain": "qq",
+      "description": "联系人资料/状态变化",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.presence.update",
+      "domain": "qq",
+      "description": "QQ在线/离线状态变化",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.conversation.open",
+      "domain": "qq",
+      "description": "打开QQ会话窗口",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.message.send",
+      "domain": "qq",
+      "description": "发送QQ消息",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "qq.message.receive",
+      "domain": "qq",
+      "description": "接收QQ消息",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "qq.message.history.open",
+      "domain": "qq",
+      "description": "打开本机聊天记录",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.message.history.search",
+      "domain": "qq",
+      "description": "搜索本机聊天记录",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.message.history.export",
+      "domain": "qq",
+      "description": "导出聊天记录",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.draft.update",
+      "domain": "qq",
+      "description": "更新未发送输入框内容",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "qq.draft.delete",
+      "domain": "qq",
+      "description": "删除未发送输入框内容",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "qq.group.open",
+      "domain": "qq",
+      "description": "打开QQ群",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.group.member.status",
+      "domain": "qq",
+      "description": "QQ群成员状态变化",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.group.message.send",
+      "domain": "qq",
+      "description": "发送群消息",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.group.message.receive",
+      "domain": "qq",
+      "description": "接收群消息",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.file_transfer.offer",
+      "domain": "qq",
+      "description": "发起文件传输",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.file_transfer.progress",
+      "domain": "qq",
+      "description": "文件传输进度",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.file_transfer.complete",
+      "domain": "qq",
+      "description": "文件传输完成",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.file_transfer.fail",
+      "domain": "qq",
+      "description": "文件传输失败",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.space.open",
+      "domain": "qq",
+      "description": "打开QQ空间",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.space.profile",
+      "domain": "qq",
+      "description": "显示QQ空间资料",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.space.guestbook_entry",
+      "domain": "qq",
+      "description": "显示QQ空间留言",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.space.blog_entry",
+      "domain": "qq",
+      "description": "显示QQ空间日志",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "qq.signature.update",
+      "domain": "qq",
+      "description": "更新QQ个性签名",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "browser.navigate",
+      "domain": "browser",
+      "description": "浏览器导航",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "browser.page.load",
+      "domain": "browser",
+      "description": "网页加载",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "browser.form.submit",
+      "domain": "browser",
+      "description": "网页表单提交",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "browser.download",
+      "domain": "browser",
+      "description": "网页下载",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "document.open",
+      "domain": "document",
+      "description": "打开文档",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "document.edit",
+      "domain": "document",
+      "description": "编辑文档",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "document.save",
+      "domain": "document",
+      "description": "保存文档",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "document.save_as",
+      "domain": "document",
+      "description": "文档另存为",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "document.print_preview",
+      "domain": "document",
+      "description": "文档打印预览",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "spreadsheet.cell.select",
+      "domain": "spreadsheet",
+      "description": "选择单元格",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "spreadsheet.cell.edit",
+      "domain": "spreadsheet",
+      "description": "编辑单元格",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "spreadsheet.cell.save",
+      "domain": "spreadsheet",
+      "description": "保存单元格内容",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "spreadsheet.sheet.switch",
+      "domain": "spreadsheet",
+      "description": "切换工作表",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "print.preview.open",
+      "domain": "print",
+      "description": "打开打印预览",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "print.job.submit",
+      "domain": "print",
+      "description": "提交打印任务",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "filesystem.folder.create",
+      "domain": "filesystem",
+      "description": "创建文件夹",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "filesystem.file.create",
+      "domain": "filesystem",
+      "description": "创建文件",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "filesystem.file.copy",
+      "domain": "filesystem",
+      "description": "复制文件",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "filesystem.file.move",
+      "domain": "filesystem",
+      "description": "移动文件",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "filesystem.file.delete",
+      "domain": "filesystem",
+      "description": "删除文件",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "filesystem.file.rename",
+      "domain": "filesystem",
+      "description": "重命名文件",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "filesystem.file.open",
+      "domain": "filesystem",
+      "description": "打开文件",
+      "runtime_status": "legacy-runtime-primitive"
+    },
+    {
+      "type": "filesystem.file.select",
+      "domain": "filesystem",
+      "description": "选择文件",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "file.metadata.open",
+      "domain": "file_metadata",
+      "description": "打开文件属性",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "file.metadata.timestamp.display",
+      "domain": "file_metadata",
+      "description": "显示文件时间属性",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "file.metadata.hash.calculate",
+      "domain": "file_metadata",
+      "description": "计算文件哈希",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "archive.create",
+      "domain": "archive",
+      "description": "创建压缩包",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "archive.add_file",
+      "domain": "archive",
+      "description": "向压缩包添加文件",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "archive.extract",
+      "domain": "archive",
+      "description": "解压文件",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "archive.open",
+      "domain": "archive",
+      "description": "打开压缩包",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "image.open",
+      "domain": "image",
+      "description": "打开图片",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "image.zoom",
+      "domain": "image",
+      "description": "图片缩放",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "image.pan",
+      "domain": "image",
+      "description": "图片平移",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "image.compare_side_by_side",
+      "domain": "image",
+      "description": "并排比较图片",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "image.capture",
+      "domain": "image",
+      "description": "捕获当前应用画面为图像",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "image.save",
+      "domain": "image",
+      "description": "保存图片文件",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "evidence.screenshot.capture",
+      "domain": "evidence",
+      "description": "将当前屏幕窗口保存为可追溯证据截图",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "audio.attach",
+      "domain": "audio",
+      "description": "挂载音频附件",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "audio.download",
+      "domain": "audio",
+      "description": "下载音频附件",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "audio.open",
+      "domain": "audio",
+      "description": "打开音频附件",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "audio.play",
+      "domain": "audio",
+      "description": "播放音频",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "audio.pause",
+      "domain": "audio",
+      "description": "暂停音频",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "audio.stop",
+      "domain": "audio",
+      "description": "停止音频",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "audio.seek",
+      "domain": "audio",
+      "description": "音频定位",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "audio.mark_unplayed",
+      "domain": "audio",
+      "description": "将附件标记为未播放",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "cybercafe.billing.session_start",
+      "domain": "cybercafe",
+      "description": "网吧计费开始",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "cybercafe.billing.session_end",
+      "domain": "cybercafe",
+      "description": "网吧计费结束",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "cybercafe.machine.power_on",
+      "domain": "cybercafe",
+      "description": "网吧机器开机",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "cybercafe.machine.power_off",
+      "domain": "cybercafe",
+      "description": "网吧机器关机",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "cybercafe.machine.registration",
+      "domain": "cybercafe",
+      "description": "机器登记",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "cybercafe.machine.log_entry",
+      "domain": "cybercafe",
+      "description": "机器日志记录",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "cybercafe.surveillance.index_open",
+      "domain": "cybercafe",
+      "description": "打开监控索引",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "cybercafe.surveillance.capture_open",
+      "domain": "cybercafe",
+      "description": "打开静态监控抓拍",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "cybercafe.surveillance.export",
+      "domain": "cybercafe",
+      "description": "导出监控抓拍",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "hospital.work_record.open",
+      "domain": "hospital",
+      "description": "打开医院工作记录",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "hospital.work_record.edit",
+      "domain": "hospital",
+      "description": "编辑医院工作记录",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "hospital.work_record.print",
+      "domain": "hospital",
+      "description": "打印医院工作记录",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "hospital.shift_table.open",
+      "domain": "hospital",
+      "description": "打开值班表",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "hospital.shift_signature.display",
+      "domain": "hospital",
+      "description": "显示值班表签名",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "continuity.fact.establish",
+      "domain": "continuity",
+      "description": "建立剧情事实",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "continuity.fact.retract",
+      "domain": "continuity",
+      "description": "撤销剧情事实",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "continuity.knowledge.grant",
+      "domain": "continuity",
+      "description": "授予人物知情状态",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "continuity.knowledge.withhold",
+      "domain": "continuity",
+      "description": "标记人物尚未知情",
+      "runtime_status": "planned"
+    },
+    {
+      "type": "continuity.evidence.link",
+      "domain": "continuity",
+      "description": "关联证据与事实",
+      "runtime_status": "planned"
+    }
+  ],
+  "legacy_aliases": {
+    "desktop.wallpaper": "desktop.wallpaper.set",
+    "desktop.icons": "desktop.icons.set",
+    "window.geometry": "window.geometry.set",
+    "window.data": "window.data.merge",
+    "chat.message": "qq.message.receive",
+    "chat.input": "qq.draft.update",
+    "file.create": "filesystem.file.create",
+    "file.open": "filesystem.file.open",
+    "system.clock": "system.clock.set",
+    "screen.blackout": "system.display.blackout"
   },
   "time_semantics": {
     "at": "renderer scheduling time only; never reuse as an in-world file or message timestamp",
-    "device_clock": "visible clock value on the active device",
+    "story_time": "story-world reference time",
+    "device_clock": "visible clock value on the relevant device",
     "operator_action_time": "time at which a visible user action occurs",
     "displayed_time": "time printed in an application or evidence artifact",
-    "sent_time": "message send time when a sent message exists",
+    "sent_time": "send time only when a sent message exists",
     "received_time": "local receive time",
     "created_time": "filesystem creation metadata",
     "modified_time": "filesystem modified metadata",
     "copied_time": "copy operation time",
     "exported_time": "export operation time",
-    "captured_time": "photo or surveillance capture time",
+    "captured_time": "photo/screenshot/monitoring capture time",
+    "playback_time": "audio playback time",
     "draft_rule": "an unsent draft has no QQ sent_time and must never be assigned one"
   },
   "rendering_rules": [
-    "Every event is replayable from a deterministic initial state.",
+    "Every event is replayable from deterministic initial state.",
+    "Every event is applied to exactly one registered device unless its type is explicitly season-global.",
     "Every device has independent clock, files, accounts, applications, and window state.",
     "A screenshot proves only that its displayed content was present in that screenshot; it does not prove server truth.",
     "A surveillance still does not imply continuous footage exists.",
     "An audio attachment marked unplayed must not be rendered as played.",
     "A copied evidence file retains provenance to its source and records copy time separately.",
     "No modern UI behavior may be assumed to exist in the 2008 application version.",
-    "All visible material remains inside a computer-screen view."
+    "All visible material remains inside a computer-screen view.",
+    "Events marked planned must fail validation or rendering until the runtime implementation is explicitly upgraded."
   ]
 }
