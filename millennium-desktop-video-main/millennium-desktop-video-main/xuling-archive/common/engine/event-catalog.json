@@ -302,6 +302,18 @@
       "runtime_status": "state-model-implemented"
     },
     {
+      "type": "qq.composer.enter",
+      "domain": "qq",
+      "description": "处理聊天输入框Enter或Shift+Enter；前者发送，后者换行",
+      "runtime_status": "state-model-implemented"
+    },
+    {
+      "type": "qq.composer.send_button",
+      "domain": "qq",
+      "description": "通过发送按钮提交当前非空草稿",
+      "runtime_status": "state-model-implemented"
+    },
+    {
       "type": "qq.group.open",
       "domain": "qq",
       "description": "打开QQ群",
