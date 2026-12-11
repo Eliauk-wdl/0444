@@ -52,7 +52,7 @@ test("history window appears only after its history-open event", () => {
 
 test("unknown device or absent conversation cannot create a fabricated QQ window", () => {
   assert.throws(() => renderQQScreenAt(episode, "UNKNOWN-PC", 2), /unknown device id/);
-  assert.throws(() => renderQQScreenAt({ devices: ["PC"], initial_state: { PC: {} }, events: [] }, "PC", 1), /no active QQ conversation/);
+  assert.throws(() => renderQQScreenAt({ devices: ["PC"], initial_state: { PC: {} }, events: [] }, "PC", 1), /no visible QQ window/);
 });
 
 test("QQ history window participates in desktop z-order and is independently closable", async () => {
