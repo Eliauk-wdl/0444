@@ -31,6 +31,7 @@ try {
   throw new Error("Playwright is not installed. Install it in the xuling-archive project before capture.");
 }
 const css = await fs.readFile(path.join(here, "qq2008.css"), "utf8");
+await fs.mkdir(path.dirname(path.resolve(outputPath)), { recursive: true });
 const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage({
@@ -38,15 +39,12 @@ try {
     deviceScaleFactor: 1
   });
   const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
-    html,body{margin:0;width:1440px;height:1080px;overflow:hidden}
+    html,body{margin:0;width:1440px;height:1080px;overflow:hidden;background:#000}
     body{font-family:Tahoma,"宋体",SimSun,sans-serif}
-    .desktop{position:relative;width:1440px;height:1080px;background:linear-gradient(135deg,#3a82ad,#17618c 55%,#164d77)}
-    .window-position{position:absolute;left:72px;top:54px}
-    .taskbar{position:absolute;left:0;right:0;bottom:0;height:38px;background:linear-gradient(#3d86c4,#174b86);border-top:1px solid #9ac6e5}
-    .start{position:absolute;left:8px;top:5px;padding:5px 20px;border-radius:10px;color:#fff;background:linear-gradient(#7dbb65,#2e7d36);font-weight:bold}
-    .clock{position:absolute;right:16px;top:10px;color:#fff;font-size:12px}
+    .qq-desktop{transform:scale(1.40625);transform-origin:top left}
+    .desktop-window .qq-window{width:100%;height:100%}
     ${css}
-  </style></head><body><main class="desktop"><div class="window-position">${frame.html}</div><div class="taskbar"><span class="start">开始</span><span class="clock">19:46</span></div></main></body></html>`;
+  </style></head><body>${frame.html}</body></html>`;
   await page.setContent(html, { waitUntil: "load" });
   await page.screenshot({ path: path.resolve(outputPath), type: "png" });
   const pngBuffer = await fs.readFile(path.resolve(outputPath));
