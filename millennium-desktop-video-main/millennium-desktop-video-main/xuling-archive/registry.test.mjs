@@ -59,7 +59,7 @@ test("canonical event types are unique and legacy aliases target known types", (
     assert.ok(known.has(canonical), `legacy alias target missing: ${canonical}`);
   }
   for (const event of catalog.canonical_events) {
-    assert.ok(["planned", "legacy-runtime-primitive", "implemented", "tested"].includes(event.runtime_status));
+    assert.ok(["planned", "legacy-runtime-primitive", "state-model-implemented", "implemented", "tested"].includes(event.runtime_status));
   }
 });
 
