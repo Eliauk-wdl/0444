@@ -83,3 +83,12 @@ CI installs Playwright and Chromium and runs `qq2008-browser.test.mjs`. That tes
 - A later `qq.file.offline.receive` event on a different registered device records the notification time separately from the original send time and creates an `offline_available` receiver record.
 - The receiver may accept immediately, defer with `qq.file.defer`, accept later, or decline. The sender and receiver remain independent until an explicit event updates each side.
 - This is an authored historical-behavior simulation. It does not contact QQ servers, infer a real network connection, or implement a seven-day expiry unless a future episode explicitly models a verified expiry rule.
+
+
+## Shared keyboard event routing
+
+- The same canonical keyboard event family now serves QQ and other applications.
+- If a keyboard event supplies `conversation_id`, it is routed to the QQ composer draft model.
+- Otherwise, `keyboard.type` and `keyboard.paste` can append to a named window data field (or the generic keyboard text buffer); `keyboard.backspace` removes Unicode code points from that field/buffer.
+- `keyboard.key_down` and `keyboard.key_up` maintain the pressed-key set for deterministic modifier/key sequences.
+- This is still an event/state model, not a live keyboard hook. Selection ranges, caret positions, IME composition and app-specific shortcuts are not implemented yet.
