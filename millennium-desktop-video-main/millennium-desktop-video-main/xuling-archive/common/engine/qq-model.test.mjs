@@ -235,3 +235,49 @@ test("keyboard QQ composer events reject missing conversation or invalid text", 
     payload: { conversation_id: "C-KEY" }
   }), /draft append requires text/);
 });
+
+
+test("completed incoming QQ file can be saved locally with traceable origin", () => {
+  let state = applyQQEvent(device(), {
+    id: "OFFER", type: "qq.file.receive", at: 1, order: 0, device_id: "receiver",
+    world_time: { sent_time: "2008-11-01T19:40:00+08:00", received_time: "2008-11-01T19:40:01+08:00" },
+    payload: { transfer_id: "T-SAVE", conversation_id: "C-1", sender_account_id: "qq-a", recipient_account_id: "qq-b",
+      file: { id: "F-ORIGIN", filename: "旧账.xls", size_bytes: 1024 },
+      origin: { device_id: "sender", event_id: "OFFER-SEND", transfer_id: "T-SAVE" } }
+  });
+  state = applyQQEvent(state, { id: "ACCEPT", type: "qq.file.accept", at: 2, order: 0, payload: { transfer_id: "T-SAVE" } });
+  state = applyQQEvent(state, { id: "PROGRESS", type: "qq.file.progress", at: 3, order: 0, payload: { transfer_id: "T-SAVE", transferred_bytes: 1024 } });
+  state = applyQQEvent(state, { id: "COMPLETE", type: "qq.file.complete", at: 4, order: 0,
+    world_time: { completed_time: "2008-11-01T19:40:10+08:00" }, payload: { transfer_id: "T-SAVE" } });
+  state = applyQQEvent(state, { id: "SAVE-AS", type: "qq.file.save_as", at: 5, order: 0,
+    world_time: { created_time: "2008-11-01T19:40:11+08:00" },
+    payload: { transfer_id: "T-SAVE", file: { id: "F-LOCAL", path: "D:/接收文件/旧账.xls", filename: "旧账.xls" } } });
+  assert.equal(state.files.length, 1);
+  assert.equal(state.files[0].source_transfer_id, "T-SAVE");
+  assert.equal(state.files[0].origin_event_id, "OFFER-SEND");
+  assert.equal(state.qq.fileTransfers["T-SAVE"].saved_file.path, "D:/接收文件/旧账.xls");
+});
+
+test("QQ file save-as rejects incomplete and overwrite attempts", () => {
+  let state = applyQQEvent(device(), {
+    id: "OFFER", type: "qq.file.receive", at: 1, order: 0, device_id: "receiver",
+    world_time: { sent_time: "2008-11-01T19:40:00+08:00", received_time: "2008-11-01T19:40:01+08:00" },
+    payload: { transfer_id: "T-SAVE", conversation_id: "C-1", sender_account_id: "qq-a", recipient_account_id: "qq-b",
+      file: { id: "F-ORIGIN", filename: "旧账.xls", size_bytes: 0 },
+      origin: { device_id: "sender", event_id: "OFFER-SEND", transfer_id: "T-SAVE" } }
+  });
+  assert.throws(() => applyQQEvent(state, { id: "SAVE-EARLY", type: "qq.file.save_as", at: 2, order: 0,
+    world_time: { created_time: "2008-11-01T19:40:02+08:00" },
+    payload: { transfer_id: "T-SAVE", file: { id: "F-LOCAL", path: "D:/旧账.xls", filename: "旧账.xls" } }
+  }), /only a completed incoming/);
+  state = applyQQEvent(state, { id: "ACCEPT", type: "qq.file.accept", at: 2, order: 0, payload: { transfer_id: "T-SAVE" } });
+  state = applyQQEvent(state, { id: "COMPLETE", type: "qq.file.complete", at: 3, order: 0,
+    world_time: { completed_time: "2008-11-01T19:40:03+08:00" }, payload: { transfer_id: "T-SAVE" } });
+  state = applyQQEvent(state, { id: "SAVE", type: "qq.file.save_as", at: 4, order: 0,
+    world_time: { created_time: "2008-11-01T19:40:04+08:00" },
+    payload: { transfer_id: "T-SAVE", file: { id: "F-LOCAL", path: "D:/旧账.xls", filename: "旧账.xls" } } });
+  assert.throws(() => applyQQEvent(state, { id: "SAVE-OVERWRITE", type: "qq.file.save_as", at: 5, order: 0,
+    world_time: { created_time: "2008-11-01T19:40:05+08:00" },
+    payload: { transfer_id: "T-SAVE", file: { id: "F-OTHER", path: "D:/旧账.xls", filename: "旧账.xls" } }
+  }), /already been saved locally/);
+});
