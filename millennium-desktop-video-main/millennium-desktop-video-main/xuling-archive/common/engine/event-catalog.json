@@ -191,13 +191,13 @@
       "type": "keyboard.key_down",
       "domain": "keyboard",
       "description": "按下按键",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "keyboard.key_up",
       "domain": "keyboard",
       "description": "释放按键",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "keyboard.select",
