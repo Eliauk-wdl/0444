@@ -225,11 +225,11 @@ test("canonical keyboard type, paste and backspace events edit the QQ draft", ()
   assert.equal(state.qq.drafts["C-KEY"].source_event_id, "KEY-BACKSPACE-1");
 });
 
-test("keyboard QQ composer events reject missing conversation or invalid text", () => {
-  assert.throws(() => applyQQEvent(device(), {
+test("keyboard events without a conversation fall through to the generic application runtime", () => {
+  assert.equal(applyQQEvent(device(), {
     id: "KEY-NO-CONV", type: "keyboard.type", at: 1, order: 0,
     payload: { text: "无会话" }
-  }), /requires conversation_id/);
+  }), null);
   assert.throws(() => applyQQEvent(device(), {
     id: "KEY-NO-TEXT", type: "keyboard.type", at: 1, order: 0,
     payload: { conversation_id: "C-KEY" }
