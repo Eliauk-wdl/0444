@@ -266,6 +266,48 @@
       "runtime_status": "state-model-implemented"
     },
     {
+      "type": "qq.file.offer",
+      "domain": "qq",
+      "description": "发送端创建文件传输请求",
+      "runtime_status": "state-model-implemented"
+    },
+    {
+      "type": "qq.file.receive",
+      "domain": "qq",
+      "description": "接收端记录文件传输请求到达",
+      "runtime_status": "state-model-implemented"
+    },
+    {
+      "type": "qq.file.accept",
+      "domain": "qq",
+      "description": "记录接收方接受文件传输",
+      "runtime_status": "state-model-implemented"
+    },
+    {
+      "type": "qq.file.progress",
+      "domain": "qq",
+      "description": "记录本机文件传输进度",
+      "runtime_status": "state-model-implemented"
+    },
+    {
+      "type": "qq.file.complete",
+      "domain": "qq",
+      "description": "记录本机文件传输完成",
+      "runtime_status": "state-model-implemented"
+    },
+    {
+      "type": "qq.file.decline",
+      "domain": "qq",
+      "description": "记录接收方拒绝文件",
+      "runtime_status": "state-model-implemented"
+    },
+    {
+      "type": "qq.file.cancel",
+      "domain": "qq",
+      "description": "记录文件传输取消",
+      "runtime_status": "state-model-implemented"
+    },
+    {
       "type": "qq.message.history.open",
       "domain": "qq",
       "description": "打开本机聊天记录",
