@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "source_basis": "全季素材总表.csv",
+  "policy": "Registry status reflects the source spreadsheet only; actual file presence and visual acceptance must be checked separately.",
+  "assets": [
+    {
+      "id": "C-001",
+      "name": "XP Luna风格桌面壁纸 1024x768",
+      "scope": "season",
+      "type": "desktop-background",
+      "status": "已制作",
+      "rights_status": "原创非微软壁纸",
+      "notes": "不得冒充官方Bliss。"
+    },
+    {
+      "id": "C-002",
+      "name": "XP风格基础图标 PNG/SVG",
+      "scope": "season",
+      "type": "desktop-icons",
+      "status": "已制作",
+      "rights_status": "原创示意图标",
+      "notes": "非Windows官方图标。"
+    },
+    {
+      "id": "C-003",
+      "name": "项目专属资料图标包 12类",
+      "scope": "season",
+      "type": "file-icons",
+      "status": "已制作",
+      "rights_status": "项目专属图标包",
+      "notes": "原始项目图标包已合并；需核对实际文件。"
+    },
+    {
+      "id": "C-004",
+      "name": "人物头像符号版 6枚",
+      "scope": "season",
+      "type": "qq-avatars",
+      "status": "已制作待确认",
+      "rights_status": "项目制作素材",
+      "notes": "对象符号版，不是角色定妆照；导演确认后锁定。"
+    },
+    {
+      "id": "C-005",
+      "name": "XP/QQ2008时代桌面HTML模板",
+      "scope": "season",
+      "type": "visual-prototype",
+      "status": "已制作待校正",
+      "rights_status": "原创风格原型",
+      "notes": "仅为复刻风格原型，不是真实Windows或官方QQ客户端。"
+    },
+    {
+      "id": "EP01-A01",
+      "name": "EP01剧情证据/窗口/道具包",
+      "scope": "episode",
+      "episode_id": "EP01",
+      "type": "episode-evidence-bundle",
+      "status": "待按剧本制作",
+      "rights_status": "待逐项登记",
+      "notes": "素材总表旧描述仍含旧标题，正式标题以大纲v2.2和EP01 v1.2为准；截图必须由可追溯的QQ窗口状态生成。"
+    }
+  ]
+}
