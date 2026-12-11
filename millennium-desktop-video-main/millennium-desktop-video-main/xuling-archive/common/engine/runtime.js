@@ -46,6 +46,7 @@ export function createInitialState(episode) {
 }
 
 function ensureWindow(state, id) {
+  if (!id || typeof id !== "string") throw new TypeError("window event requires a window id");
   if (!state.windows[id]) {
     state.windows[id] = {
       id, title: id, app: "generic", visible: false,
@@ -54,6 +55,23 @@ function ensureWindow(state, id) {
     };
   }
   return state.windows[id];
+}
+
+function focusWindow(state, id) {
+  const win = state.windows[id];
+  if (!win) return;
+  win.visible = true;
+  win.minimized = false;
+  state.zOrder = state.zOrder.filter((item) => item !== id).concat(id);
+  state.taskbar.activeWindow = id;
+}
+
+function activateTopWindow(state) {
+  const nextId = [...(state.zOrder || [])].reverse().find((windowId) => {
+    const win = state.windows[windowId];
+    return win && win.visible && !win.minimized;
+  }) || null;
+  state.taskbar.activeWindow = nextId;
 }
 
 export function applyEvent(state, event) {
@@ -80,24 +98,58 @@ export function applyEvent(state, event) {
     case "window.close":
       if (next.windows[id]) next.windows[id].visible = false;
       next.zOrder = next.zOrder.filter((item) => item !== id);
-      if (next.taskbar.activeWindow === id) {
-        next.taskbar.activeWindow = next.zOrder.at(-1) || null;
-      }
+      if (next.taskbar.activeWindow === id) activateTopWindow(next);
       break;
     case "window.focus":
-      if (next.windows[id]) {
-        next.windows[id].visible = true;
-        next.windows[id].minimized = false;
-        next.zOrder = next.zOrder.filter((item) => item !== id).concat(id);
-        next.taskbar.activeWindow = id;
-      }
+      if (next.windows[id]) focusWindow(next, id);
       break;
     case "window.minimize":
       if (next.windows[id]) next.windows[id].minimized = true;
-      if (next.taskbar.activeWindow === id) {
-        next.taskbar.activeWindow = next.zOrder.filter((item) => item !== id).at(-1) || null;
-      }
+      if (next.taskbar.activeWindow === id) activateTopWindow(next);
       break;
+    case "window.maximize": {
+      const win = next.windows[id];
+      if (!win) throw new Error(`cannot maximize unknown window: ${id}`);
+      if (!win.maximized) {
+        win.restoreGeometry = { x: win.x, y: win.y, width: win.width, height: win.height };
+      }
+      win.maximized = true;
+      focusWindow(next, id);
+      break;
+    }
+    case "window.restore": {
+      const win = next.windows[id];
+      if (!win) throw new Error(`cannot restore unknown window: ${id}`);
+      if (win.restoreGeometry) Object.assign(win, win.restoreGeometry);
+      delete win.restoreGeometry;
+      win.maximized = false;
+      focusWindow(next, id);
+      break;
+    }
+    case "window.move": {
+      const win = next.windows[id];
+      if (!win) throw new Error(`cannot move unknown window: ${id}`);
+      if (win.maximized) throw new Error("cannot move a maximized window");
+      if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) {
+        throw new TypeError("window.move requires finite x and y coordinates");
+      }
+      win.x = p.x;
+      win.y = p.y;
+      focusWindow(next, id);
+      break;
+    }
+    case "window.resize": {
+      const win = next.windows[id];
+      if (!win) throw new Error(`cannot resize unknown window: ${id}`);
+      if (win.maximized) throw new Error("cannot resize a maximized window");
+      if (!Number.isFinite(p.width) || !Number.isFinite(p.height) || p.width <= 0 || p.height <= 0) {
+        throw new TypeError("window.resize requires positive finite width and height");
+      }
+      win.width = p.width;
+      win.height = p.height;
+      focusWindow(next, id);
+      break;
+    }
     case "window.geometry":
       Object.assign(ensureWindow(next, id), p);
       break;
