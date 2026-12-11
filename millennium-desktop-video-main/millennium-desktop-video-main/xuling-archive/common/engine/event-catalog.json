@@ -113,25 +113,25 @@
       "type": "window.maximize",
       "domain": "window",
       "description": "最大化窗口",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "window.restore",
       "domain": "window",
       "description": "还原窗口",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "window.move",
       "domain": "window",
       "description": "移动窗口",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "window.resize",
       "domain": "window",
       "description": "调整窗口尺寸",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "window.scroll",
