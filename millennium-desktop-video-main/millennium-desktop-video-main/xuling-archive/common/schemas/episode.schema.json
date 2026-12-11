@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://0444.local/schemas/episode.schema.json",
+  "title": "04:44 Episode Package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "story_date",
+    "duration_seconds",
+    "fps",
+    "canvas",
+    "synopsis",
+    "devices",
+    "initial_state",
+    "scenes",
+    "events",
+    "assets",
+    "audio_cues",
+    "continuity_changes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EP(0[1-9]|[12][0-9]|3[0-2])$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "story_date": {
+      "type": "string",
+      "pattern": "^2008-11-(0[1-9]|[12][0-9])$"
+    },
+    "duration_seconds": {
+      "type": "integer",
+      "minimum": 420,
+      "maximum": 840
+    },
+    "fps": {
+      "const": 30
+    },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "aspect_ratio"
+      ],
+      "properties": {
+        "width": {
+          "const": 1440
+        },
+        "height": {
+          "const": 1080
+        },
+        "aspect_ratio": {
+          "const": "4:3"
+        }
+      }
+    },
+    "synopsis": {
+      "type": "string"
+    },
+    "devices": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "initial_state": {
+      "type": "object",
+      "description": "Initial state keyed by device_id; every device state is independent.",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "start_at",
+          "end_at",
+          "purpose"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "start_at": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end_at": {
+            "type": "number",
+            "minimum": 0
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "event.schema.json"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "asset.schema.json"
+      }
+    },
+    "audio_cues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "at",
+          "asset_id",
+          "action"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "at": {
+            "type": "number",
+            "minimum": 0
+          },
+          "asset_id": {
+            "type": "string"
+          },
+          "action": {
+            "enum": [
+              "play",
+              "loop",
+              "stop",
+              "duck",
+              "fade-in",
+              "fade-out"
+            ]
+          },
+          "duration_seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "gain_db": {
+            "type": "number"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "continuity_changes": {
+      "type": "array",
+      "items": {
+        "$ref": "continuity-change.schema.json"
+      }
+    },
+    "dialogue_file": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "screen_plan_file": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "acceptance": {
+      "type": "object",
+      "properties": {
+        "automated_checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "manual_checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
