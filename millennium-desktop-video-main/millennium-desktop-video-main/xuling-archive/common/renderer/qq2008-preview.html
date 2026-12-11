@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>04:44 · QQ窗口预览</title>
+  <link rel="stylesheet" href="./qq2008.css">
+  <style>
+    html,body{margin:0;min-height:100%;background:#dce6ef;font-family:Tahoma,"宋体",SimSun,sans-serif}
+    #preview{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;padding:18px}
+    #notice{padding:18px;color:#526879;font-size:13px}
+  </style>
+</head>
+<body>
+  <main id="preview"><div id="notice">等待注入本机 QQ 状态快照。此页面不包含预置聊天内容。</div></main>
+  <script type="module">
+    import { renderQQConversationWindow, renderQQHistoryWindow } from "./qq2008-renderer.js";
+    const data = window.__QQ_PREVIEW_DATA__;
+    if (data) {
+      const root = document.querySelector("#preview");
+      root.replaceChildren();
+      const conversation = document.createElement("div");
+      conversation.innerHTML = renderQQConversationWindow(data);
+      root.append(conversation.firstElementChild);
+      if (data.qqState?.historyView?.open) {
+        const history = document.createElement("div");
+        history.innerHTML = renderQQHistoryWindow(data);
+        root.append(history.firstElementChild);
+      }
+    }
+    window.__QQ_PREVIEW_READY__ = true;
+  </script>
+</body>
+</html>
