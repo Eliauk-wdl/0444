@@ -167,13 +167,13 @@
       "type": "pointer.double_click",
       "domain": "pointer",
       "description": "鼠标双击",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "pointer.drag",
       "domain": "pointer",
       "description": "鼠标拖拽",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "pointer.release",
@@ -185,7 +185,7 @@
       "type": "keyboard.type",
       "domain": "keyboard",
       "description": "逐字输入",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "keyboard.key_down",
@@ -209,7 +209,7 @@
       "type": "keyboard.backspace",
       "domain": "keyboard",
       "description": "退格",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "keyboard.delete",
@@ -221,7 +221,7 @@
       "type": "keyboard.paste",
       "domain": "keyboard",
       "description": "粘贴",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "qq.contact.add",
