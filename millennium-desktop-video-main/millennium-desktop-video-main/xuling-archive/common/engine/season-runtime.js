@@ -11,7 +11,8 @@ import { createInitialState, applyEvent } from "./runtime.js";
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
 function defaultEpisodeForDevice(initialState) {
-  return { initial_state: initialState || {
+  const source = initialState || {};
+  const defaults = {
     desktop: { wallpaper: "default", icons: [] },
     windows: {},
     zOrder: [],
@@ -20,7 +21,21 @@ function defaultEpisodeForDevice(initialState) {
     files: [],
     accounts: {},
     conversations: {}
-  }};
+  };
+  return {
+    initial_state: {
+      ...defaults,
+      ...clone(source),
+      desktop: { ...defaults.desktop, ...(source.desktop || {}) },
+      windows: clone(source.windows || {}),
+      zOrder: clone(source.zOrder || []),
+      pointer: { ...defaults.pointer, ...(source.pointer || {}) },
+      taskbar: { ...defaults.taskbar, ...(source.taskbar || {}) },
+      files: clone(source.files || []),
+      accounts: clone(source.accounts || {}),
+      conversations: clone(source.conversations || {})
+    }
+  };
 }
 
 export function createSeasonInitialState(episode) {
