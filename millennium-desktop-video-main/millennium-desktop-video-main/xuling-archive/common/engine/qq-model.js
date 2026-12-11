@@ -229,6 +229,73 @@ function applyFileTransferEvent(state, qq, event) {
   });
 
   switch (event.type) {
+    case "qq.file.offline.offer": {
+      if (existing) throw new Error(`duplicate QQ file transfer id: ${transferId}`);
+      const file = p.file || {};
+      if (!file.id || !file.filename || !Number.isInteger(file.size_bytes) || file.size_bytes < 0) {
+        throw new TypeError("QQ offline file offer requires file.id, filename and non-negative integer size_bytes");
+      }
+      if (!p.conversation_id || !p.sender_account_id || !p.recipient_account_id) {
+        throw new TypeError("QQ offline file offer requires conversation_id, sender_account_id and recipient_account_id");
+      }
+      if (qq.presence[p.recipient_account_id]?.status !== "offline") {
+        throw new Error("QQ offline file offer requires the recipient to be locally known as offline");
+      }
+      if (!time.sent_time) throw new Error("QQ offline file offer requires world_time.sent_time");
+      const transfer = {
+        id: transferId, direction: "outgoing", delivery_mode: "offline",
+        status: "offline_pending", conversation_id: p.conversation_id,
+        sender_account_id: p.sender_account_id, recipient_account_id: p.recipient_account_id,
+        file: clone(file), transferred_bytes: 0,
+        sent_time: time.sent_time, received_time: null, completed_time: null,
+        source_event_id: event.id, origin_device_id: event.device_id || null,
+        event_history: [event.id]
+      };
+      qq.fileTransfers[transferId] = transfer;
+      ensureFileTransferWindow(state, transfer, "outgoing");
+      break;
+    }
+    case "qq.file.offline.receive": {
+      if (existing) throw new Error(`duplicate local QQ file transfer id: ${transferId}`);
+      const file = p.file || {};
+      const origin = p.origin || {};
+      if (!file.id || !file.filename || !Number.isInteger(file.size_bytes) || file.size_bytes < 0) {
+        throw new TypeError("QQ offline file receive requires file.id, filename and non-negative integer size_bytes");
+      }
+      if (!p.conversation_id || !p.sender_account_id || !p.recipient_account_id) {
+        throw new TypeError("QQ offline file receive requires conversation_id, sender_account_id and recipient_account_id");
+      }
+      if (!origin.device_id || !origin.event_id || origin.transfer_id !== transferId || !origin.sent_time) {
+        throw new TypeError("QQ offline file receive requires matching origin device, event, transfer and sent_time");
+      }
+      if (!event.device_id || event.device_id === origin.device_id) {
+        throw new Error("QQ offline file receive must be recorded on a different device");
+      }
+      const sentAt = Date.parse(origin.sent_time);
+      const receivedAt = Date.parse(time.received_time || "");
+      if (!Number.isFinite(sentAt) || !Number.isFinite(receivedAt) || receivedAt < sentAt) {
+        throw new Error("QQ offline notification requires valid received_time not before sent_time");
+      }
+      const transfer = {
+        id: transferId, direction: "incoming", delivery_mode: "offline",
+        status: "offline_available", conversation_id: p.conversation_id,
+        sender_account_id: p.sender_account_id, recipient_account_id: p.recipient_account_id,
+        file: clone(file), transferred_bytes: 0,
+        sent_time: origin.sent_time, received_time: time.received_time, completed_time: null,
+        origin_device_id: origin.device_id, origin_event_id: origin.event_id,
+        source_event_id: event.id, event_history: [event.id]
+      };
+      qq.fileTransfers[transferId] = transfer;
+      ensureFileTransferWindow(state, transfer, "incoming");
+      break;
+    }
+    case "qq.file.defer": {
+      if (!existing || existing.direction !== "incoming" || existing.status !== "offline_available") {
+        throw new Error("only an available offline QQ file can be deferred");
+      }
+      qq.fileTransfers[transferId] = setStatus(existing, "deferred");
+      break;
+    }
     case "qq.file.offer": {
       if (existing) throw new Error(`duplicate QQ file transfer id: ${transferId}`);
       const file = p.file || {};
@@ -290,8 +357,8 @@ function applyFileTransferEvent(state, qq, event) {
       break;
     }
     case "qq.file.accept": {
-      if (!existing || existing.status !== "offered") {
-        throw new Error("only an offered QQ file transfer can be accepted");
+      if (!existing || !["offered", "offline_available", "deferred"].includes(existing.status)) {
+        throw new Error("only an offered or available QQ file transfer can be accepted");
       }
       qq.fileTransfers[transferId] = setStatus(existing, "accepted");
       break;
@@ -366,8 +433,8 @@ function applyFileTransferEvent(state, qq, event) {
     }
     case "qq.file.decline":
     case "qq.file.cancel": {
-      if (!existing || ["completed", "declined", "cancelled", "failed"].includes(existing.status)) {
-        throw new Error("QQ file transfer is already terminal or does not exist");
+      if (!existing || ["completed", "declined", "cancelled", "failed", "offline_pending"].includes(existing.status)) {
+        throw new Error("QQ file transfer is already terminal, pending delivery, or does not exist");
       }
       const status = event.type === "qq.file.decline" ? "declined" : "cancelled";
       qq.fileTransfers[transferId] = setStatus(existing, status);
@@ -377,7 +444,7 @@ function applyFileTransferEvent(state, qq, event) {
       return false;
   }
   const transfer = qq.fileTransfers[transferId];
-  if (event.type === "qq.file.progress" || event.type === "qq.file.accept" ||
+  if (event.type === "qq.file.progress" || event.type === "qq.file.accept" || event.type === "qq.file.defer" ||
       event.type === "qq.file.complete" || event.type === "qq.file.save_as" || event.type === "qq.file.decline" ||
       event.type === "qq.file.cancel" || event.type === "qq.file.fail") {
     ensureFileTransferWindow(state, transfer, transfer.direction);
