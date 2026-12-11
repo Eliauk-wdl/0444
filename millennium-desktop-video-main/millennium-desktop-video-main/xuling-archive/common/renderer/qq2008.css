@@ -204,3 +204,17 @@
   font:12px/1.5 Tahoma,"宋体",SimSun,sans-serif;
   white-space:pre-wrap;
 }
+
+
+.qq-file-transfer-heading { padding:12px 15px 7px; color:#526b7e; border-bottom:1px solid #d8e3ec; background:#f5f9fc; }
+.qq-file-transfer-body { display:flex; align-items:center; gap:14px; min-height:92px; padding:14px 18px; color:#263746; background:#fff; }
+.qq-file-icon { display:grid; place-items:center; width:54px; height:62px; border:1px solid #a9c1d4; border-radius:3px; color:#3479a8; background:linear-gradient(#fff,#e8f2fa); font-size:32px; }
+.qq-file-details { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.qq-file-details strong { overflow-wrap:anywhere; font-size:13px; }
+.qq-file-details span { color:#7a8b98; font-size:10px; }
+.qq-file-progress { padding:13px 18px; background:#f5f8fb; border-top:1px solid #dce5ed; }
+.qq-file-progress-track { height:13px; overflow:hidden; border:1px solid #aabfce; border-radius:2px; background:#fff; }
+.qq-file-progress-track span { display:block; height:100%; background:linear-gradient(#a9d9f5,#5b9ecb); }
+.qq-file-progress-label { display:flex; justify-content:space-between; gap:12px; margin-top:7px; color:#536c7d; font-size:11px; }
+.qq-file-transfer-meta { display:flex; flex-direction:column; gap:5px; padding:12px 18px; color:#8997a2; font-size:10px; background:#fff; }
+.qq-file-transfer-footer { display:flex; justify-content:space-between; gap:10px; margin-top:auto; padding:7px 12px; color:#80909c; border-top:1px solid #d5e0e9; background:#f0f5f9; font-size:10px; }
