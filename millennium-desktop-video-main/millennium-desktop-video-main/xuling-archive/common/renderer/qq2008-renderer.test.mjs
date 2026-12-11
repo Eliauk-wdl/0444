@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { renderQQConversationWindow, renderQQHistoryWindow } from "./qq2008-renderer.js";
+import { renderQQConversationWindow, renderQQHistoryWindow, renderQQFileTransferWindow } from "./qq2008-renderer.js";
 
 const qqState = {
   conversations: {
@@ -64,4 +64,27 @@ test("message text is escaped before insertion into HTML", () => {
 
 test("unknown conversations fail instead of rendering invented content", () => {
   assert.throws(() => renderQQConversationWindow({ qqState, conversationId: "missing" }), /not found/);
+});
+
+
+test("file transfer window displays the saved local path and preserves transfer identity", () => {
+  const html = renderQQFileTransferWindow({
+    qqState: {
+      fileTransfers: {
+        "T-1": {
+          id: "T-1", direction: "incoming", status: "completed",
+          sender_account_id: "qq-wang-lei", recipient_account_id: "qq-li-dong",
+          file: { id: "F-1", filename: "旧账.xls", size_bytes: 1024 },
+          transferred_bytes: 1024, sent_time: "2008-11-01T19:40:00+08:00",
+          received_time: "2008-11-01T19:40:01+08:00", source_event_id: "EV-RECEIVE",
+          saved_file: { id: "LOCAL-1", path: "D:/接收文件/旧账.xls" }
+        }
+      }
+    },
+    transferId: "T-1",
+    accounts
+  });
+  assert.match(html, /data-transfer-id="T-1"/);
+  assert.match(html, /已保存到：D:\/接收文件\/旧账\.xls/);
+  assert.match(html, /旧账\.xls/);
 });
