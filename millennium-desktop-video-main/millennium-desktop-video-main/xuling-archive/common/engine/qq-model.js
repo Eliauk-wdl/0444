@@ -1,0 +1,253 @@
+/**
+ * Deterministic, device-local QQ conversation and history model.
+ *
+ * Sender and receiver records are separate events on separate devices.
+ * This module never invents delivery, server timestamps, or missing history.
+ */
+const clone = (value) => JSON.parse(JSON.stringify(value));
+
+export function createQQState(initial = {}) {
+  return {
+    accounts: clone(initial.accounts || {}),
+    presence: clone(initial.presence || {}),
+    conversations: clone(initial.conversations || {}),
+    drafts: clone(initial.drafts || {}),
+    activeConversationId: initial.activeConversationId || null,
+    historyView: clone(initial.historyView || {
+      open: false,
+      conversationId: null,
+      query: "",
+      messageIds: []
+    })
+  };
+}
+
+function ensureConversation(qq, conversationId, kind = "direct") {
+  if (!conversationId || typeof conversationId !== "string") {
+    throw new TypeError("conversation_id is required");
+  }
+  qq.conversations[conversationId] ||= {
+    id: conversationId,
+    kind,
+    participants: [],
+    messages: [],
+    memberPresence: {}
+  };
+  if (kind === "group") qq.conversations[conversationId].kind = "group";
+  return qq.conversations[conversationId];
+}
+
+function assertUniqueMessage(conversation, messageId) {
+  if (!messageId || typeof messageId !== "string") {
+    throw new TypeError("message.id is required");
+  }
+  if (conversation.messages.some((message) => message.id === messageId)) {
+    throw new Error(`duplicate local QQ message id: ${messageId}`);
+  }
+}
+
+function messageText(message) {
+  if (typeof message.text === "string") return message.text;
+  if (message.kind === "file" && typeof message.filename === "string") {
+    return `[文件] ${message.filename}`;
+  }
+  return "";
+}
+
+function appendMessage(qq, event, direction, conversationKind = "direct") {
+  const p = event.payload || {};
+  const source = p.message;
+  if (!source || typeof source !== "object") {
+    throw new TypeError("QQ message event requires payload.message");
+  }
+  if (!source.sender_account_id || typeof source.sender_account_id !== "string") {
+    throw new TypeError("QQ message requires sender_account_id");
+  }
+  const conversationId = source.conversation_id || p.conversation_id;
+  const conversation = ensureConversation(qq, conversationId, conversationKind);
+  assertUniqueMessage(conversation, source.id);
+
+  const worldTime = event.world_time || {};
+  if (direction === "outgoing" && !worldTime.sent_time) {
+    throw new Error("sent QQ message requires world_time.sent_time");
+  }
+  if (direction === "incoming" && !worldTime.received_time) {
+    throw new Error("received QQ message requires world_time.received_time");
+  }
+
+  const normalized = {
+    id: source.id,
+    conversation_id: conversationId,
+    direction,
+    sender_account_id: source.sender_account_id,
+    recipient_account_id: source.recipient_account_id || null,
+    group_id: source.group_id || (conversationKind === "group" ? conversationId : null),
+    kind: source.kind || "text",
+    text: messageText(source),
+    filename: source.filename || null,
+    sent_time: worldTime.sent_time || null,
+    received_time: worldTime.received_time || null,
+    displayed_time: worldTime.displayed_time || null,
+    source_event_id: event.id,
+    local_record: true
+  };
+  conversation.messages.push(normalized);
+  qq.activeConversationId = conversationId;
+  return normalized;
+}
+
+function getConversation(qq, conversationId) {
+  const conversation = qq.conversations[conversationId];
+  if (!conversation) throw new Error(`local QQ conversation not found: ${conversationId}`);
+  return conversation;
+}
+
+export function queryQQHistory(qqState, conversationId, query = "") {
+  const conversation = getConversation(qqState, conversationId);
+  const needle = String(query).trim().toLocaleLowerCase();
+  return conversation.messages.filter((message) =>
+    !needle || message.text.toLocaleLowerCase().includes(needle)
+  ).map((message) => clone(message));
+}
+
+export function exportQQHistory(qqState, conversationId) {
+  const conversation = getConversation(qqState, conversationId);
+  return conversation.messages.map((message) => {
+    const directionLabel = message.direction === "outgoing" ? "我" : message.sender_account_id;
+    const time = message.displayed_time || message.sent_time || message.received_time || "时间未记录";
+    return `[${time}] ${directionLabel}: ${message.text}`;
+  }).join("\n");
+}
+
+export function applyQQEvent(deviceState, event) {
+  const type = event.type;
+  if (!type.startsWith("qq.")) return null;
+
+  const next = clone(deviceState);
+  next.qq = createQQState(next.qq);
+  const qq = next.qq;
+  const p = event.payload || {};
+
+  switch (type) {
+    case "qq.conversation.open": {
+      const conversationId = p.conversation_id;
+      ensureConversation(qq, conversationId, p.kind || "direct");
+      qq.activeConversationId = conversationId;
+      qq.historyView.open = false;
+      break;
+    }
+    case "qq.group.open": {
+      const conversationId = p.group_id || p.conversation_id;
+      ensureConversation(qq, conversationId, "group");
+      qq.activeConversationId = conversationId;
+      qq.historyView.open = false;
+      break;
+    }
+    case "qq.message.send":
+      appendMessage(qq, event, "outgoing", p.kind === "group" ? "group" : "direct");
+      break;
+    case "qq.message.receive":
+      appendMessage(qq, event, "incoming", p.kind === "group" ? "group" : "direct");
+      break;
+    case "qq.group.message.send":
+      appendMessage(qq, event, "outgoing", "group");
+      break;
+    case "qq.group.message.receive":
+      appendMessage(qq, event, "incoming", "group");
+      break;
+    case "qq.draft.update": {
+      const conversationId = p.conversation_id;
+      if (!conversationId) throw new TypeError("draft update requires conversation_id");
+      if (event.world_time?.sent_time || p.sent_time) {
+        throw new Error("unsent QQ draft must not have sent_time");
+      }
+      qq.drafts[conversationId] = {
+        conversation_id: conversationId,
+        text: String(p.text ?? ""),
+        operator_action_time: event.world_time?.operator_action_time || null,
+        source_event_id: event.id
+      };
+      qq.activeConversationId = conversationId;
+      break;
+    }
+    case "qq.draft.delete": {
+      const conversationId = p.conversation_id;
+      if (!conversationId) throw new TypeError("draft delete requires conversation_id");
+      delete qq.drafts[conversationId];
+      break;
+    }
+    case "qq.presence.update": {
+      if (!p.account_id || !p.status) {
+        throw new TypeError("presence update requires account_id and status");
+      }
+      qq.presence[p.account_id] = {
+        status: p.status,
+        displayed_time: event.world_time?.displayed_time || null,
+        source_event_id: event.id
+      };
+      break;
+    }
+    case "qq.group.member.status": {
+      const conversationId = p.group_id || p.conversation_id;
+      const conversation = ensureConversation(qq, conversationId, "group");
+      if (!p.account_id || !p.status) {
+        throw new TypeError("group member status requires account_id and status");
+      }
+      conversation.memberPresence[p.account_id] = {
+        status: p.status,
+        source_event_id: event.id
+      };
+      break;
+    }
+    case "qq.message.history.open": {
+      const conversationId = p.conversation_id;
+      const conversation = getConversation(qq, conversationId);
+      qq.historyView = {
+        open: true,
+        conversationId,
+        query: "",
+        messageIds: conversation.messages.map((message) => message.id)
+      };
+      break;
+    }
+    case "qq.message.history.search": {
+      const conversationId = p.conversation_id || qq.historyView.conversationId;
+      if (!conversationId) throw new TypeError("history search requires conversation_id");
+      const query = String(p.query || "");
+      const matches = queryQQHistory(qq, conversationId, query);
+      qq.historyView = {
+        open: true,
+        conversationId,
+        query,
+        messageIds: matches.map((message) => message.id)
+      };
+      break;
+    }
+    case "qq.message.history.export": {
+      const conversationId = p.conversation_id;
+      const content = exportQQHistory(qq, conversationId);
+      const file = p.file || {};
+      if (!file.id || !file.path || !file.filename) {
+        throw new TypeError("history export requires file.id, file.path and file.filename");
+      }
+      const exportedTime = event.world_time?.exported_time;
+      if (!exportedTime) throw new Error("history export requires world_time.exported_time");
+      next.files ||= [];
+      next.files.push({
+        id: file.id,
+        path: file.path,
+        filename: file.filename,
+        mime_type: "text/plain",
+        content,
+        source_event_id: event.id,
+        source_conversation_id: conversationId,
+        exported_time: exportedTime,
+        created_time: event.world_time?.created_time || exportedTime
+      });
+      break;
+    }
+    default:
+      return null;
+  }
+  return next;
+}
