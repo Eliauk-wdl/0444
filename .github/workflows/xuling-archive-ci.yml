@@ -24,5 +24,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Run engine tests
+      - name: Install engine dependencies
+        run: npm install
+      - name: Install Chromium for screenshot tests
+        run: npx playwright install --with-deps chromium
+      - name: Run engine and browser tests
         run: npm test
