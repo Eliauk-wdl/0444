@@ -221,7 +221,7 @@ test("canonical keyboard type, paste and backspace events edit the QQ draft", ()
     id: "KEY-BACKSPACE-1", type: "keyboard.backspace", at: 3, order: 0,
     payload: { conversation_id: "C-KEY", count: 3 }
   });
-  assert.equal(state.qq.drafts["C-KEY"].text, "店门别关，我马上回");
+  assert.equal(state.qq.drafts["C-KEY"].text, "店门别关，我马上");
   assert.equal(state.qq.drafts["C-KEY"].source_event_id, "KEY-BACKSPACE-1");
 });
 
