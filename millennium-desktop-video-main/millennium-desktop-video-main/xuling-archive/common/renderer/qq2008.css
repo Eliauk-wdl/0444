@@ -164,3 +164,26 @@
   transform:rotate(-25deg);
 }
 .desktop-pointer.is-clicking { filter:drop-shadow(0 0 3px #ffe36a); }
+
+
+.qq-main-window { background:#f3f7fb; }
+.qq-main-profile { display:flex; align-items:center; gap:12px; padding:15px 13px; color:#263b4c; background:linear-gradient(#fff,#e6f0f8); border-bottom:1px solid #c7d9e8; }
+.qq-avatar { display:grid; place-items:center; width:46px; height:46px; border:1px solid #a9c6dc; border-radius:5px; color:#fff; background:linear-gradient(#9bd5f4,#368ac2); font:bold italic 25px Tahoma,sans-serif; }
+.qq-main-profile div { display:flex; flex-direction:column; gap:5px; }
+.qq-main-profile small { color:#7890a2; }
+.qq-main-tabs { display:flex; gap:0; padding:0 10px; border-bottom:1px solid #c5d6e5; background:linear-gradient(#fff,#e8f1f8); }
+.qq-main-tabs span { padding:8px 14px; color:#526b7f; }
+.qq-main-tabs .active { color:#176da9; border-bottom:2px solid #2d91d0; font-weight:bold; }
+.qq-contact-list { flex:1; min-height:0; overflow:hidden; padding:8px 10px; color:#263b4c; background:#fff; }
+.qq-contact-group { margin-bottom:8px; }
+.qq-contact-group h3 { display:flex; justify-content:space-between; margin:0; padding:5px 3px; color:#55758d; border-bottom:1px solid #e2eaf0; font-size:12px; font-weight:normal; }
+.qq-contact-group h3 span { color:#9aabb8; }
+.qq-contact-group ul { margin:0; padding:0; list-style:none; }
+.qq-contact { display:flex; align-items:center; gap:7px; min-height:30px; padding:2px 5px; }
+.qq-contact-name { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.qq-contact-status { color:#91a0ab; font-size:10px; }
+.qq-presence-dot { width:8px; height:8px; border-radius:50%; background:#9ca8b1; }
+.qq-contact[data-presence="online"] .qq-presence-dot { background:#69b84a; }
+.qq-contact[data-presence="away"] .qq-presence-dot { background:#e6b64d; }
+.qq-contact[data-presence="busy"] .qq-presence-dot { background:#d66b62; }
+.qq-main-footer { padding:6px 9px; color:#8293a0; border-top:1px solid #d3dfe8; background:#f2f6fa; font-size:10px; }
