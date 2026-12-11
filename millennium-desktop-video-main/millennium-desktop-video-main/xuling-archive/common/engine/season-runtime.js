@@ -33,6 +33,18 @@ export function createSeasonInitialState(episode) {
   if (!deviceIds.length) {
     throw new Error("episode.devices must contain at least one device id");
   }
+  if (new Set(deviceIds).size !== deviceIds.length) {
+    throw new Error("episode.devices contains duplicate device ids");
+  }
+  const initialStateIds = Object.keys(episode.initial_state || {});
+  for (const initialStateId of initialStateIds) {
+    if (!deviceIds.includes(initialStateId)) {
+      throw new Error(`initial_state references unregistered device ${initialStateId}`);
+    }
+  }
+  if (episode.primary_device_id && !deviceIds.includes(episode.primary_device_id)) {
+    throw new Error(`primary_device_id is not listed in episode.devices: ${episode.primary_device_id}`);
+  }
 
   const devices = {};
   for (const deviceId of deviceIds) {
@@ -75,9 +87,18 @@ export function seasonStateAt(episode, seconds) {
     throw new RangeError("seconds must be a non-negative finite number");
   }
   const initial = createSeasonInitialState(episode);
-  const events = (episode.events || [])
+  const sourceEvents = episode.events || [];
+  for (const [index, event] of sourceEvents.entries()) {
+    if (!event || typeof event !== "object") {
+      throw new TypeError(`episode.events[${index}] must be an object`);
+    }
+    if (!Number.isFinite(event.at) || event.at < 0) {
+      throw new RangeError(`episode.events[${index}].at must be a non-negative finite number`);
+    }
+  }
+  const events = sourceEvents
     .map((event, index) => ({ event, index }))
-    .filter(({ event }) => Number.isFinite(event.at) && event.at <= seconds)
+    .filter(({ event }) => event.at <= seconds)
     .sort((a, b) =>
       a.event.at - b.event.at ||
       (a.event.order || 0) - (b.event.order || 0) ||
