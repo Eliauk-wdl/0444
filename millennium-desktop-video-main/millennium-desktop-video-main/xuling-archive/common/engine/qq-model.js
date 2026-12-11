@@ -115,6 +115,42 @@ function appendMessage(qq, event, direction, conversationKind = "direct") {
   return normalized;
 }
 
+
+function submitDraft(qq, event, trigger) {
+  const p = event.payload || {};
+  const conversationId = p.conversation_id;
+  if (!conversationId) throw new TypeError("QQ composer submit requires conversation_id");
+  if (!["enter", "button"].includes(trigger)) {
+    throw new Error("QQ composer trigger must be enter or button");
+  }
+  const draft = qq.drafts[conversationId];
+  if (!draft || !draft.text) throw new Error("cannot send an empty or missing QQ draft");
+  const source = p.message;
+  if (!source || typeof source !== "object" || !source.id || !source.sender_account_id) {
+    throw new TypeError("QQ composer submit requires message.id and message.sender_account_id");
+  }
+  if (source.conversation_id && source.conversation_id !== conversationId) {
+    throw new Error("QQ message conversation_id does not match the active draft");
+  }
+  if (typeof source.text === "string" && source.text !== draft.text) {
+    throw new Error("QQ sent message text must exactly match the visible draft");
+  }
+  if (!event.world_time?.sent_time) {
+    throw new Error("sent QQ message requires world_time.sent_time");
+  }
+  const sendEvent = {
+    ...event,
+    type: "qq.message.send",
+    payload: {
+      ...p,
+      message: { ...source, conversation_id: conversationId, text: draft.text }
+    }
+  };
+  const sent = appendMessage(qq, sendEvent, "outgoing", p.kind === "group" ? "group" : "direct");
+  delete qq.drafts[conversationId];
+  return sent;
+}
+
 function getConversation(qq, conversationId) {
   const conversation = qq.conversations[conversationId];
   if (!conversation) throw new Error(`local QQ conversation not found: ${conversationId}`);
@@ -181,6 +217,28 @@ export function applyQQEvent(deviceState, event) {
     }
     case "qq.message.send":
       appendMessage(qq, event, "outgoing", p.kind === "group" ? "group" : "direct");
+      break;
+    case "qq.composer.send_button":
+      submitDraft(qq, event, "button");
+      break;
+    case "qq.composer.enter":
+      if (p.key !== undefined && p.key !== "Enter") {
+        throw new Error("qq.composer.enter only accepts the Enter key");
+      }
+      if (p.shift === true) {
+        const conversationId = p.conversation_id;
+        if (!conversationId) throw new TypeError("QQ composer Enter requires conversation_id");
+        const previous = qq.drafts[conversationId]?.text || "";
+        qq.drafts[conversationId] = {
+          conversation_id: conversationId,
+          text: previous + "\n",
+          operator_action_time: event.world_time?.operator_action_time || null,
+          source_event_id: event.id
+        };
+        qq.activeConversationId = conversationId;
+      } else {
+        submitDraft(qq, event, "enter");
+      }
       break;
     case "qq.message.receive":
       appendMessage(qq, event, "incoming", p.kind === "group" ? "group" : "direct");
