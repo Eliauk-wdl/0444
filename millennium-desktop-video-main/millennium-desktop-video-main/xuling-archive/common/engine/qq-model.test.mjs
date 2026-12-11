@@ -84,6 +84,10 @@ test("chat history export creates a traceable local text file", () => {
 
 test("sent messages require sent_time and duplicate local message ids are rejected", () => {
   let state = device();
+  state = applyQQEvent(state, {
+    id: "DRAFT-MISSING-TIME", type: "qq.draft.update", at: 0, order: 0,
+    payload: { conversation_id: "C1", text: "无时间" }
+  });
   assert.throws(() => applyQQEvent(state, {
     id: "SEND-MISSING-TIME", type: "qq.message.send", at: 1, order: 0,
     payload: { message: { id: "M1", conversation_id: "C1", sender_account_id: "qq-li-dong", text: "无时间" } }
