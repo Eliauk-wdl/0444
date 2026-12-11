@@ -153,18 +153,21 @@
         ]
       },
       "then": {
+        "required": [
+          "world_time"
+        ],
         "properties": {
           "world_time": {
             "type": "object",
+            "required": [
+              "sent_time"
+            ],
             "properties": {
               "sent_time": {
                 "type": "string",
                 "format": "date-time"
               }
-            },
-            "required": [
-              "sent_time"
-            ]
+            }
           }
         }
       }
@@ -181,8 +184,20 @@
         ]
       },
       "then": {
+        "not": {
+          "required": [
+            "world_time"
+          ],
+          "properties": {
+            "world_time": {
+              "required": [
+                "sent_time"
+              ]
+            }
+          }
+        },
         "properties": {
-          "world_time": {
+          "payload": {
             "not": {
               "required": [
                 "sent_time"
