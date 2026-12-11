@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://0444.local/schemas/event.schema.json",
+  "title": "04:44 Episode Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "at",
+    "order",
+    "device_id",
+    "type",
+    "payload"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]+$"
+    },
+    "at": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Video scheduling time in seconds from episode start; never an in-world timestamp."
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Stable order for events sharing the same at value."
+    },
+    "device_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+      "description": "Canonical domain.action event name. Runtime must explicitly implement supported types."
+    },
+    "target": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    },
+    "evidence_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "world_time": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "story_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "device_clock": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operator_action_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "displayed_time": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sent_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "received_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "created_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "modified_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "copied_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "exported_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "captured_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "playback_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "qq.message.send"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "world_time": {
+            "type": "object",
+            "properties": {
+              "sent_time": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "sent_time"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "qq.draft.update"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "world_time": {
+            "not": {
+              "required": [
+                "sent_time"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}
