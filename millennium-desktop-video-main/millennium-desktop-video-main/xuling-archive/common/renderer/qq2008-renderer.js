@@ -123,8 +123,15 @@ export function renderQQHistoryWindow({
 export function renderQQMainWindow({ qqState, accounts = {}, currentAccountId = null, title = null }) {
   if (!qqState || !Array.isArray(qqState.contacts)) throw new TypeError("qqState.contacts is required");
   const groups = qqState.contactGroups || [];
+  const query = String(qqState.mainView?.searchQuery || "").trim().toLocaleLowerCase();
+  const filteredContacts = qqState.contacts.filter((contact) => {
+    if (!query) return true;
+    const account = accounts[contact.account_id] || {};
+    const nickname = contact.nickname || account.nickname || account.display_name || "";
+    return `${nickname} ${contact.account_id}`.toLocaleLowerCase().includes(query);
+  });
   const grouped = new Map(groups.map((group) => [group.id, { group, contacts: [] }]));
-  for (const contact of qqState.contacts) {
+  for (const contact of filteredContacts) {
     const key = contact.group_id || "ungrouped";
     if (!grouped.has(key)) grouped.set(key, { group: { id: key, name: key === "ungrouped" ? "未分组" : key }, contacts: [] });
     grouped.get(key).contacts.push(contact);
@@ -141,12 +148,16 @@ export function renderQQMainWindow({ qqState, accounts = {}, currentAccountId = 
     return `<section class="qq-contact-group"><h3>${escapeHtml(group.name || group.title || group.id)}<span>${contacts.length}</span></h3><ul>${rows}</ul></section>`;
   }).join("");
   const me = accounts[currentAccountId] || {};
+  const ownPresence = qqState.presence[currentAccountId]?.status || "unknown";
+  const ownStatusLabel = ({ online: "我在线上", offline: "离线", away: "离开", busy: "忙碌", invisible: "隐身", unknown: "状态未知" })[ownPresence] || "状态未知";
+  const contactEmpty = query ? "没有找到匹配的联系人" : "暂无联系人";
   return `<section class="qq-window qq-main-window" data-window="main">
     <header class="qq-titlebar"><span class="qq-app-mark">Q</span><strong>${escapeHtml(title || me.nickname || "QQ")}</strong><span class="qq-window-controls">— □ ×</span></header>
-    <div class="qq-main-profile"><span class="qq-avatar">Q</span><div><strong>${escapeHtml(me.nickname || currentAccountId || "未登录")}</strong><small>个人资料</small></div></div>
-    <nav class="qq-main-tabs"><span class="active">联系人</span><span>群</span><span>最近</span></nav>
-    <div class="qq-contact-list">${sections || '<div class="qq-empty">暂无联系人</div>'}</div>
-    <footer class="qq-main-footer">联系人状态为本机记录</footer>
+    <div class="qq-main-profile"><span class="qq-avatar">Q</span><div class="qq-main-profile-text"><strong>${escapeHtml(me.nickname || currentAccountId || "未登录")}</strong><small>${escapeHtml(ownStatusLabel)} · 个人资料</small></div><span class="qq-main-profile-icons">✉　☆</span></div>
+    <div class="qq-main-search"><span>查找联系人：</span><input type="text" readonly value="${escapeHtml(qqState.mainView?.searchQuery || "")}" placeholder="输入昵称或QQ号码" aria-label="联系人搜索"></div>
+    <nav class="qq-main-tabs"><span class="active">好友</span><span>群</span><span>最近联系人</span></nav>
+    <div class="qq-contact-list">${sections || `<div class="qq-empty">${contactEmpty}</div>`}</div>
+    <footer class="qq-main-footer"><span>通讯录</span><span>QQ群</span><span>最近联系人</span><span>联系人状态为本机记录</span></footer>
   </section>`;
 }
 
