@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "source_basis": "0444_第一季完整剧本大纲_v2.2_全季连续性复审版.md",
+  "policy": "Only facts stated in the current season outline are locked here. Unnamed roles remain unnamed; do not infer identity or biography.",
+  "characters": [
+    {
+      "id": "li-dong",
+      "name": "李冬",
+      "aliases": [
+        "猫冬"
+      ],
+      "age": 21,
+      "role": "主视角人物",
+      "school": "岫岭工业学校",
+      "major": "机电专业",
+      "traits": [
+        "慢热",
+        "务实",
+        "遇到具体问题先想办法解决"
+      ],
+      "continuity_notes": [
+        "熟悉电脑和文件操作",
+        "习惯先核对记录，容易用核对拖延表态",
+        "季终在证据不完整时主动向孙勇发出警告"
+      ]
+    },
+    {
+      "id": "sun-yong",
+      "name": "孙勇",
+      "aliases": [
+        "二勇"
+      ],
+      "age": 21,
+      "role": "李冬从小认识的朋友、同班舍友",
+      "school": "岫岭工业学校",
+      "traits": [
+        "嘴快",
+        "热心",
+        "爱开玩笑",
+        "重要的事不愿细说"
+      ],
+      "continuity_notes": [
+        "关于哥哥的记忆长期回避",
+        "家里曾有一个不能提的人；第一季不确认其身份"
+      ]
+    },
+    {
+      "id": "zhou-xue",
+      "name": "周雪",
+      "aliases": [
+        "雪ル"
+      ],
+      "age": 19,
+      "role": "李冬关系线人物",
+      "school": "岫岭县职业学校",
+      "major": "财会班",
+      "traits": [
+        "有主见",
+        "直接",
+        "不喜欢被逐句盘问"
+      ],
+      "continuity_notes": [
+        "走读",
+        "偶尔帮在医院工作的表姐处理杂事",
+        "与李冬通过QQ认识几个月，线下见过几次"
+      ]
+    },
+    {
+      "id": "wang-lei",
+      "name": "王磊",
+      "aliases": [
+        "磊子"
+      ],
+      "age": 21,
+      "role": "李冬和孙勇同班同学",
+      "school": "岫岭工业学校",
+      "traits": [
+        "热心",
+        "直来直去",
+        "行动比思考快"
+      ],
+      "continuity_notes": [
+        "家里经营小卖部",
+        "店内后屋电脑与家中旧电脑是两台不同设备",
+        "想趁小卖部搬迁去县城找工作"
+      ]
+    },
+    {
+      "id": "han-ye",
+      "name": "韩野",
+      "aliases": [
+        "老K"
+      ],
+      "age": 26,
+      "role": "星海网吧网管",
+      "traits": [
+        "实际",
+        "紧张时爱用技术术语"
+      ],
+      "continuity_notes": [
+        "会装机、重装系统、处理计费软件和局域网问题",
+        "不是黑客，不能随意读取所有设备数据",
+        "11月22日守夜四人之一"
+      ]
+    },
+    {
+      "id": "zhou-xue-cousin",
+      "name": "表姐",
+      "aliases": [],
+      "age": null,
+      "role": "周雪的表姐、岫岭县医院收费室工作人员",
+      "traits": [
+        "现实",
+        "忙碌",
+        "说话直接"
+      ],
+      "continuity_notes": [
+        "姓名未在当前大纲中给出，不得自行补名",
+        "担心工作差错和交接责任",
+        "提供的医院资料必须去标识化",
+        "不参加11月22日守夜"
+      ]
+    },
+    {
+      "id": "ban-xian",
+      "name": "半仙",
+      "aliases": [],
+      "age": null,
+      "role": "窑岭镇路口摆摊者",
+      "traits": [
+        "市侩",
+        "爱打听",
+        "常把话说一半"
+      ],
+      "continuity_notes": [
+        "靠看相、写字和卖小物件糊口",
+        "只记得自己年轻时有一段说不清的时间",
+        "不能解释异常本源"
+      ]
+    },
+    {
+      "id": "er-ge-unknown",
+      "name": "二哥（身份未确认）",
+      "aliases": [
+        "二哥"
+      ],
+      "age": null,
+      "role": "第一季旧账号与家庭旧事所指向的未确认身份",
+      "traits": [],
+      "continuity_notes": [
+        "不得直接认定为孙勇的亲哥哥",
+        "不得确认旧账号背后的人是否仍然存在"
+      ]
+    },
+    {
+      "id": "lao-men-excluded",
+      "name": "老闷",
+      "aliases": [],
+      "age": null,
+      "role": "本季暂不列入主线",
+      "traits": [],
+      "continuity_notes": [
+        "当前32集大纲没有实际出场、行动或伏笔回收",
+        "除非大纲新增有效出场和回收，否则不得作为主线人物"
+      ]
+    }
+  ]
+}
