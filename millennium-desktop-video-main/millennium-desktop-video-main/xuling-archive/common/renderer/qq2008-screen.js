@@ -3,11 +3,12 @@
  * QQ windows are rendered only while their desktop window state is visible.
  */
 import { deviceStateAt } from "../engine/season-runtime.js";
-import { escapeHtml, renderQQConversationWindow, renderQQHistoryWindow } from "./qq2008-renderer.js";
+import { escapeHtml, renderQQConversationWindow, renderQQHistoryWindow, renderQQMainWindow } from "./qq2008-renderer.js";
 
 const WINDOW_KIND = Object.freeze({
   "qq2008-chat": "conversation",
-  "qq2008-history": "history"
+  "qq2008-history": "history",
+  "qq2008-main": "main"
 });
 
 function renderDesktopIcon(icon, index) {
@@ -47,9 +48,12 @@ export function renderQQScreenAt(episode, deviceId, seconds, options = {}) {
     const conversation = qqState.conversations[conversationId];
     if (!conversation) throw new Error(`QQ window references missing conversation: ${conversationId}`);
     const common = { qqState, conversationId, accounts, currentAccountId };
-    const inner = WINDOW_KIND[win.app] === "history"
+    const kind = WINDOW_KIND[win.app];
+    const inner = kind === "history"
       ? renderQQHistoryWindow(common)
-      : renderQQConversationWindow(common);
+      : kind === "main"
+        ? renderQQMainWindow({ qqState, accounts, currentAccountId, title: win.title })
+        : renderQQConversationWindow(common);
     const geometry = win.maximized
       ? { x: 0, y: 0, width: 1024, height: 730 }
       : { x: win.x ?? 100, y: win.y ?? 60, width: win.width ?? 620, height: win.height ?? 500 };
