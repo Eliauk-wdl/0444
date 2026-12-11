@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "source_basis": "全季素材总表.csv",
+  "policy": "Source spreadsheet statuses are not proof of current file presence; verify file path, duration, sample rate, and license before use.",
+  "assets": [
+    {
+      "id": "C-006",
+      "name": "电脑风扇环境底噪",
+      "scope": "season",
+      "type": "ambience",
+      "status": "已制作",
+      "format": "WAV",
+      "rights_status": "原创合成"
+    },
+    {
+      "id": "C-007",
+      "name": "鼠标点击音",
+      "scope": "season",
+      "type": "ui-sfx",
+      "status": "已制作",
+      "format": "WAV",
+      "rights_status": "原创合成"
+    },
+    {
+      "id": "C-008",
+      "name": "键盘输入音",
+      "scope": "season",
+      "type": "ui-sfx",
+      "status": "已制作",
+      "format": "WAV",
+      "rights_status": "原创合成",
+      "notes": "需与逐字输入事件同步。"
+    },
+    {
+      "id": "C-009",
+      "name": "通用消息提示音",
+      "scope": "season",
+      "type": "ui-sfx",
+      "status": "已制作",
+      "format": "WAV",
+      "rights_status": "原创声音",
+      "notes": "不是QQ官方提示音。"
+    },
+    {
+      "id": "C-010",
+      "name": "文件传输完成音",
+      "scope": "season",
+      "type": "ui-sfx",
+      "status": "已制作",
+      "format": "WAV",
+      "rights_status": "原创合成"
+    }
+  ]
+}
