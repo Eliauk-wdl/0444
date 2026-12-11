@@ -162,3 +162,41 @@ test("pointer drag rejects invalid coordinates, unknown windows and maximized wi
   ] };
   assert.throws(() => stateAt(maximized, 4), /maximized window/);
 });
+
+
+test("generic keyboard events edit a non-QQ application field and track key state", () => {
+  const source = {
+    ...episode,
+    initial_state: {
+      ...episode.initial_state,
+      windows: { sheet: { id: "sheet", title: "Excel", app: "excel", visible: true, data: { cellValue: "旧" } } },
+      zOrder: ["sheet"],
+      taskbar: { ...episode.initial_state.taskbar, activeWindow: "sheet" }
+    },
+    events: [
+      { id: "TYPE", at: 1, type: "keyboard.type", target: "sheet", payload: { field: "cellValue", text: "账目" } },
+      { id: "BACK", at: 2, type: "keyboard.backspace", target: "sheet", payload: { field: "cellValue", count: 1 } },
+      { id: "DOWN", at: 3, type: "keyboard.key_down", payload: { key: "Shift" } },
+      { id: "UP", at: 4, type: "keyboard.key_up", payload: { key: "Shift" } }
+    ]
+  };
+  const typed = stateAt(source, 1.5);
+  assert.equal(typed.windows.sheet.data.cellValue, "旧账目");
+  const backed = stateAt(source, 2.5);
+  assert.equal(backed.windows.sheet.data.cellValue, "旧账");
+  const pressed = stateAt(source, 3.5);
+  assert.deepEqual(pressed.keyboard.pressedKeys, ["Shift"]);
+  const released = stateAt(source, 5);
+  assert.deepEqual(released.keyboard.pressedKeys, []);
+});
+
+test("generic keyboard events reject missing text and invalid backspace count", () => {
+  const missing = { ...episode, events: [
+    { id: "TYPE", at: 1, type: "keyboard.type", payload: {} }
+  ] };
+  assert.throws(() => stateAt(missing, 2), /requires text/);
+  const invalid = { ...episode, events: [
+    { id: "BACK", at: 1, type: "keyboard.backspace", payload: { count: 0 } }
+  ] };
+  assert.throws(() => stateAt(invalid, 2), /positive integer/);
+});
