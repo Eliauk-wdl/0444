@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "source_basis": "第一季大纲v2.2第三章",
+  "policy": "All places are fictional and do not correspond to real-world county/town identities.",
+  "region": {
+    "province": "榆隰省（虚构）",
+    "city": "平襄市（虚构）",
+    "county": "岫岭县（虚构）",
+    "macro_region": "中国华北"
+  },
+  "locations": [
+    {
+      "id": "xiling-industrial-school",
+      "name": "岫岭工业学校",
+      "type": "school",
+      "story_function": "李冬、孙勇和王磊的生活中心；宿舍、机电专业、晚间断网、旧电脑和班级群。"
+    },
+    {
+      "id": "xiling-vocational-school",
+      "name": "岫岭县职业学校",
+      "type": "school",
+      "story_function": "周雪就读的学校。"
+    },
+    {
+      "id": "xiling-county-hospital",
+      "name": "岫岭县医院",
+      "type": "hospital",
+      "story_function": "表姐工作的地方；医院资料只以虚构、去标识化工作记录出现。"
+    },
+    {
+      "id": "xinghai-cybercafe",
+      "name": "星海网吧",
+      "type": "cybercafe",
+      "story_function": "网吧计费、机器日志、监控抓拍和四人守夜事件的主要地点。"
+    },
+    {
+      "id": "wang-family-grocery",
+      "name": "王家小卖部",
+      "type": "shop",
+      "story_function": "王磊家庭经营的小店，面临搬迁；小卖部后屋电脑所在地点。"
+    },
+    {
+      "id": "wang-lei-home",
+      "name": "王磊家",
+      "type": "home",
+      "story_function": "王磊家中旧电脑所在地点；不得与小卖部后屋混同。"
+    },
+    {
+      "id": "wang-family-old-warehouse",
+      "name": "王家旧货仓",
+      "type": "warehouse",
+      "story_function": "位于后沟沿附近；存放过小卖部账本和店货，也曾替二勇家暂存旧箱。"
+    },
+    {
+      "id": "hougouyan",
+      "name": "后沟沿",
+      "type": "geographic-area",
+      "story_function": "窑岭镇附近沟谷地带；通过文件、照片、车票和聊天被提及，不出现独立实景镜头。"
+    },
+    {
+      "id": "weiziwa-village",
+      "name": "苇子洼村",
+      "type": "village",
+      "story_function": "2006年旧群和早年记录指向的地方。"
+    },
+    {
+      "id": "yaoling-town",
+      "name": "窑岭镇",
+      "type": "town",
+      "story_function": "岫岭县下辖乡镇；半仙常在镇口摆摊。"
+    },
+    {
+      "id": "yaoling-crossroads",
+      "name": "窑岭镇十字路口",
+      "type": "street-location",
+      "story_function": "半仙摆摊的生活空间，只通过屏幕资料和人物对话被感知。"
+    },
+    {
+      "id": "xiling-county-bus-station",
+      "name": "岫岭县汽车站",
+      "type": "transport",
+      "story_function": "第6集相关行动节点，涉及车票和候车时间。"
+    }
+  ]
+}
