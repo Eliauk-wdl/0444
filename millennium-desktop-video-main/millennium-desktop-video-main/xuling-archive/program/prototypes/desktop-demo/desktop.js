@@ -1,0 +1,4 @@
+document.querySelectorAll('.deskicon').forEach(b=>b.addEventListener('click',()=>{const name=b.dataset.open;document.querySelectorAll('[data-window]').forEach(w=>w.classList.add('hidden'));const win=document.querySelector(`[data-window="${name}"]`);if(win)win.classList.remove('hidden')}));
+document.querySelectorAll('.window .close').forEach(b=>b.addEventListener('click',()=>b.closest('.window').classList.add('hidden')));
+document.getElementById('start').addEventListener('click',()=>document.getElementById('startmenu').classList.toggle('hidden'));
+document.addEventListener('click',e=>{if(!e.target.closest('#start')&&!e.target.closest('#startmenu'))document.getElementById('startmenu').classList.add('hidden')});
