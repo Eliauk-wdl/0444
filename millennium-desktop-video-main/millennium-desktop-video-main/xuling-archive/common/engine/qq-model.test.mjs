@@ -95,3 +95,29 @@ test("sent messages require sent_time and duplicate local message ids are reject
     payload: { message: { id: "M1", conversation_id: "C1", sender_account_id: "qq-wang-lei", text: "重复" } }
   }), /duplicate local QQ message id/);
 });
+
+test("draft append and backspace reconstruct character-by-character keyboard input", () => {
+  let state = device();
+  state = applyQQEvent(state, {
+    id: "D1", type: "qq.draft.append", at: 1, order: 0,
+    world_time: { operator_action_time: "2008-11-01T19:47:00+08:00" },
+    payload: { conversation_id: "C1", text: "这句话" }
+  });
+  state = applyQQEvent(state, {
+    id: "D2", type: "qq.draft.append", at: 2, order: 0,
+    world_time: { operator_action_time: "2008-11-01T19:47:01+08:00" },
+    payload: { conversation_id: "C1", text: "我没发。" }
+  });
+  assert.equal(state.qq.drafts.C1.text, "这句话我没发。");
+  state = applyQQEvent(state, {
+    id: "D3", type: "qq.draft.backspace", at: 3, order: 0,
+    payload: { conversation_id: "C1", count: 1 }
+  });
+  assert.equal(state.qq.drafts.C1.text, "这句话我没发");
+  assert.equal(state.qq.drafts.C1.source_event_id, "D3");
+  assert.equal("sent_time" in state.qq.drafts.C1, false);
+  assert.throws(() => applyQQEvent(state, {
+    id: "D4", type: "qq.draft.backspace", at: 4, order: 0,
+    payload: { conversation_id: "C1", count: 0 }
+  }), /positive integer/);
+});
