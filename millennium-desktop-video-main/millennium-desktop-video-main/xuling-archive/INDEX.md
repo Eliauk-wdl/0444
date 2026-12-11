@@ -1,6 +1,6 @@
 # 《岫岭存档》工程资料索引
 
-**版本：** v1.3  
+**版本：** v1.4  
 **更新日期：** 2026-12-11
 
 资料分为两大区，程序代码与故事制作资料不再混放。
@@ -9,8 +9,8 @@
 
 入口：[program/README.md](./program/README.md)
 
-- [程序工程状态与开发边界 v1.2](./program/PROGRAM-STATUS-v1.3.md)
-- [程序文件迁移与目录清单 v1.0](./program/PROGRAM-INVENTORY-v1.1.md)
+- [程序工程状态与开发边界 v1.3](./program/PROGRAM-STATUS-v1.3.md)
+- [程序文件迁移与目录清单 v1.1](./program/PROGRAM-INVENTORY-v1.1.md)
 - [工程迁移决策记录](./program/ENGINE-MIGRATION.md)
 - 源代码、配置、Schema、注册表、自动化测试及Node工程配置全部位于 `program/`。
 
@@ -19,12 +19,12 @@
 入口：[story/README.md](./story/README.md)
 
 - [第一季完整剧本大纲 v1.0](./story/SEASON-OUTLINE-v1.0.md)
+- [32集资料覆盖矩阵 v1.0](./story/SEASON-EPISODE-MATRIX-v1.0.md)
 - [EP01剧本 v1.1](./story/EP01-SCRIPT-v1.1.md)
 - [连续性复审台账 v1.1](./story/CONTINUITY-AUDIT-v1.1.md)
 - [全季统一制作包 v1.2](./story/production/SEASON-PRODUCTION-PACKAGE-v1.2.md)
 - [EP01制作包 v1.1](./story/production/EP01-PRODUCTION-PACKAGE-v1.1.md)
 - [故事素材盘点与缺口 v1.0](./story/STORY-ASSET-INVENTORY-v1.0.md)
-- 历史审核与旧版总包位于 `story/reviews/`、`story/production/archive/`。
 
 ## 硬性约束
 

@@ -7,6 +7,7 @@
 | 文件 | 版本 | 状态 |
 |---|---:|---|
 | [第一季完整剧本大纲](./SEASON-OUTLINE-v1.0.md) | v1.0 | 当前故事主稿 |
+| [32集资料覆盖矩阵](./SEASON-EPISODE-MATRIX-v1.0.md) | v1.0 | 仓库覆盖盘点，不是剧本审核通过表 |
 | [EP01剧本](./EP01-SCRIPT-v1.1.md) | v1.1 | 连续性修订稿 |
 | [连续性复审台账](./CONTINUITY-AUDIT-v1.1.md) | v1.1 | 第一轮复审，非全季最终验收 |
 | [全季统一制作包](./production/SEASON-PRODUCTION-PACKAGE-v1.2.md) | v1.2 | 目录路径修订稿，待审核 |
