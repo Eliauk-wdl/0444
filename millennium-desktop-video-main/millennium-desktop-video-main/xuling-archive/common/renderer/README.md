@@ -1,0 +1,40 @@
+# QQ 2008 renderer and evidence capture
+
+This renderer is a deterministic view of the QQ state reconstructed from episode events. It does not author or invent messages.
+
+## Pipeline
+
+1. Episode events are replayed through `season-runtime.js`.
+2. `qq2008-screen.js` selects the target device and story-video time.
+3. `qq2008-renderer.js` renders the device-local conversation and, when opened by an event, its history window.
+4. `capture-qq-evidence.mjs` uses Playwright to capture a 1440x1080 PNG.
+5. `evidence-manifest.js` writes a sidecar JSON with SHA-256, source message IDs, source event IDs, device, conversation, video time, and the separate production capture timestamp.
+
+The sidecar explicitly states that a local screenshot proves only what the application displayed. It is not proof of server-side completeness or authorship.
+
+## Install browser capture dependency
+
+From this project directory:
+
+```sh
+npm install --save-dev playwright
+npx playwright install chromium
+```
+
+## Capture command
+
+```sh
+npm run capture:qq-evidence -- <episode.json> <device-id> <video-seconds> <conversation-id> <output.png>
+```
+
+The command refuses to capture if there are no source messages or source event IDs. It writes a matching `.evidence.json` sidecar next to the PNG.
+
+## Preview page
+
+`qq2008-preview.html` is an injection-only browser preview. Set `window.__QQ_PREVIEW_DATA__` before page scripts run. It contains no fabricated sample conversation.
+
+## Current limits
+
+- The styling is a period-inspired baseline, not yet a pixel-accurate reconstruction of a verified November 2008 QQ build.
+- The capture script has been added but has not yet been executed in a Playwright browser in this environment.
+- EP01 screenshots must not be generated until the actual EP01 event stream is connected and the exact message sequence has been validated.
