@@ -7,6 +7,11 @@ const episode = {
   initial_state: { "sender-pc": {}, "receiver-pc": {} },
   events: [
     {
+      id: "DRAFT-1", at: 0, order: 0, device_id: "sender-pc",
+      type: "qq.draft.update",
+      payload: { conversation_id: "C-1", text: "你好" }
+    },
+    {
       id: "SEND-1", at: 1, order: 0, device_id: "sender-pc",
       type: "qq.message.send",
       world_time: { sent_time: "2008-11-01T19:46:38+08:00" },
