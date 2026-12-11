@@ -383,7 +383,18 @@ export function exportQQHistory(qqState, conversationId) {
 
 export function applyQQEvent(deviceState, event) {
   const type = event.type;
-  if (!type.startsWith("qq.")) return null;
+  const keyboardQQTypes = ["keyboard.type", "keyboard.backspace", "keyboard.paste"];
+  if (!type.startsWith("qq.") && !keyboardQQTypes.includes(type)) return null;
+
+  if (keyboardQQTypes.includes(type)) {
+    const p = event.payload || {};
+    if (!p.conversation_id) throw new TypeError(`${type} requires conversation_id for QQ composer input`);
+    const translatedType = type === "keyboard.backspace" ? "qq.draft.backspace" : "qq.draft.append";
+    const translatedPayload = type === "keyboard.backspace"
+      ? { conversation_id: p.conversation_id, count: p.count ?? 1 }
+      : { conversation_id: p.conversation_id, text: p.text };
+    return applyQQEvent(deviceState, { ...event, type: translatedType, payload: translatedPayload });
+  }
 
   const next = clone(deviceState);
   next.qq = createQQState(next.qq);
