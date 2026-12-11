@@ -38,3 +38,15 @@ The command refuses to capture if there are no source messages or source event I
 - The styling is a period-inspired baseline, not yet a pixel-accurate reconstruction of a verified November 2008 QQ build.
 - The capture script has been added but has not yet been executed in a Playwright browser in this environment.
 - EP01 screenshots must not be generated until the actual EP01 event stream is connected and the exact message sequence has been validated.
+
+## Desktop/window lifecycle
+
+- `qq.conversation.open` creates and focuses a visible `qq2008-chat` desktop window.
+- `qq.message.history.open` and `qq.message.history.search` create/focus a separate `qq2008-history` window.
+- The screen renderer checks the device's window visibility, minimized state, and z-order. It does not display a conversation just because messages exist in the data model.
+- `window.close` can close either generated window by its stable ID (`qq-chat:<conversation-id>` or `qq-history:<conversation-id>`).
+- The desktop shell uses the 1024x768 logical canvas and scales to 1440x1080 output. The taskbar clock is read from the selected device state; it is not hardcoded into the screenshot.
+
+## Automated browser validation
+
+CI installs Playwright and Chromium and runs `qq2008-browser.test.mjs`. That test launches the actual capture script against a small synthetic fixture (not an episode), then checks the PNG signature, 1440x1080 metadata, SHA-256, and message/event lineage in the evidence sidecar.
