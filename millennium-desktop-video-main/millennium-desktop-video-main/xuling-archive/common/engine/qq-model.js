@@ -206,6 +206,31 @@ export function applyQQEvent(deviceState, event) {
       qq.activeConversationId = conversationId;
       break;
     }
+    case "qq.draft.append":
+    case "qq.draft.backspace": {
+      const conversationId = p.conversation_id;
+      if (!conversationId) throw new TypeError("draft edit requires conversation_id");
+      const previous = qq.drafts[conversationId]?.text || "";
+      if (type === "qq.draft.append" && typeof p.text !== "string") {
+        throw new TypeError("draft append requires text");
+      }
+      if (type === "qq.draft.backspace" && p.count !== undefined &&
+          (!Number.isInteger(p.count) || p.count < 1)) {
+        throw new TypeError("draft backspace count must be a positive integer");
+      }
+      const previousChars = Array.from(previous);
+      const nextText = type === "qq.draft.append"
+        ? previous + p.text
+        : previousChars.slice(0, -Math.min(p.count || 1, previousChars.length)).join("");
+      qq.drafts[conversationId] = {
+        conversation_id: conversationId,
+        text: nextText,
+        operator_action_time: event.world_time?.operator_action_time || null,
+        source_event_id: event.id
+      };
+      qq.activeConversationId = conversationId;
+      break;
+    }
     case "qq.draft.delete": {
       const conversationId = p.conversation_id;
       if (!conversationId) throw new TypeError("draft delete requires conversation_id");
