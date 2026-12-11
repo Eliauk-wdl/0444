@@ -1,6 +1,6 @@
 # 《岫岭存档》工程资料索引
 
-**版本：** v1.5  
+**版本：** v1.6  
 **更新日期：** 2026-12-11
 
 资料分为两大区，程序代码与故事制作资料不再混放。
@@ -25,7 +25,7 @@
 - [连续性复审台账 v1.1](./story/CONTINUITY-AUDIT-v1.1.md)
 - [全季统一制作包 v1.2](./story/production/SEASON-PRODUCTION-PACKAGE-v1.2.md)
 - [EP01制作包 v1.1](./story/production/EP01-PRODUCTION-PACKAGE-v1.1.md)
-- [故事素材盘点与缺口 v1.0](./story/STORY-ASSET-INVENTORY-v1.0.md)
+- [故事素材总表 v1.1](./story/STORY-ASSET-INVENTORY-v1.1.md)
 
 ## 硬性约束
 

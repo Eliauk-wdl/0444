@@ -13,7 +13,7 @@
 | [连续性复审台账](./CONTINUITY-AUDIT-v1.1.md) | v1.1 | 第一轮复审，非全季最终验收 |
 | [全季统一制作包](./production/SEASON-PRODUCTION-PACKAGE-v1.2.md) | v1.2 | 目录路径修订稿，待审核 |
 | [EP01制作包](./production/EP01-PRODUCTION-PACKAGE-v1.1.md) | v1.1 | 工作稿 |
-| [故事素材盘点与缺口](./STORY-ASSET-INVENTORY-v1.0.md) | v1.0 | 仓库资料盘点，非完整素材总表 |
+| [故事素材盘点与缺口](./STORY-ASSET-INVENTORY-v1.1.md) | v1.1 | 已找回旧CSV并重建42项编号条目，二进制待核验 |
 
 ## 其他故事资料
 
