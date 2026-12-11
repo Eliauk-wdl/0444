@@ -25,22 +25,38 @@ test("send button submits exactly the visible draft and clears the composer", ()
   assert.equal(state.qq.drafts["C-1"], undefined);
 });
 
-test("Enter submits a draft; Shift+Enter inserts a newline without sending", () => {
+test("default Ctrl+Enter submits a draft; Enter and Shift+Enter insert newlines", () => {
   let state = draft(device(), "第一行");
-  state = applyQQEvent(state, event("SHIFT-ENTER-1", "qq.composer.enter", {
-    conversation_id: "C-1", key: "Enter", shift: true
+  state = applyQQEvent(state, event("ENTER-1", "qq.composer.enter", {
+    conversation_id: "C-1", key: "Enter"
   }, { operator_action_time: "2008-11-01T19:46:00+08:00" }));
   assert.equal(state.qq.drafts["C-1"].text, "第一行\n");
   assert.equal(state.qq.conversations["C-1"], undefined);
 
+  state = applyQQEvent(state, event("SHIFT-ENTER-1", "qq.composer.enter", {
+    conversation_id: "C-1", key: "Enter", shift: true
+  }, { operator_action_time: "2008-11-01T19:46:01+08:00" }));
+  assert.equal(state.qq.drafts["C-1"].text, "第一行\n\n");
+
   state = applyQQEvent(state, event("APPEND-1", "qq.draft.append", {
     conversation_id: "C-1", text: "第二行"
   }));
-  state = applyQQEvent(state, event("ENTER-1", "qq.composer.enter", {
-    conversation_id: "C-1", key: "Enter", shift: false, message
+  state = applyQQEvent(state, event("CTRL-ENTER-1", "qq.composer.ctrl_enter", {
+    conversation_id: "C-1", key: "Enter", message
   }, { sent_time: "2008-11-01T19:46:38+08:00" }));
-  assert.equal(state.qq.conversations["C-1"].messages[0].text, "第一行\n第二行");
+  assert.equal(state.qq.conversations["C-1"].messages[0].text, "第一行\n\n第二行");
   assert.equal(state.qq.drafts["C-1"], undefined);
+});
+
+test("local QQ preference can switch sending back to Enter", () => {
+  let state = applyQQEvent(device(), event("SET-ENTER", "qq.composer.send_shortcut.set", {
+    shortcut: "enter"
+  }));
+  state = draft(state);
+  state = applyQQEvent(state, event("ENTER-SEND", "qq.composer.enter", {
+    conversation_id: "C-1", key: "Enter", message
+  }, { sent_time: "2008-11-01T19:46:38+08:00" }));
+  assert.equal(state.qq.conversations["C-1"].messages[0].text, "你在吗？");
 });
 
 test("composer cannot send without a non-empty draft or with mismatched text", () => {
@@ -58,7 +74,7 @@ test("composer cannot send without a non-empty draft or with mismatched text", (
 
 test("composer submission requires an explicit sent_time", () => {
   const state = draft(device());
-  assert.throws(() => applyQQEvent(state, event("SEND-3", "qq.composer.enter", {
+  assert.throws(() => applyQQEvent(state, event("SEND-3", "qq.composer.ctrl_enter", {
     conversation_id: "C-1", key: "Enter", message
   })), /sent_time/);
 });
