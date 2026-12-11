@@ -22,7 +22,7 @@ const episode = {
   events: [
     { id: "LD-OPEN", at: 0, order: 0, device_id: "li-dong-home-pc", type: "window.open", target: "qq-chat", payload: { title: "QQ", app: "qq2008" } },
     { id: "WL-CLOCK", at: 1, order: 0, device_id: "wang-lei-shop-backroom-pc", type: "system.clock.set", payload: { value: "19:39:00" } },
-    { id: "LD-MSG", at: 2, order: 0, device_id: "li-dong-home-pc", type: "qq.message.receive", target: "qq-chat", payload: { message: { sender: "磊子", text: "在吗？" } } }
+    { id: "LD-MSG", at: 2, order: 0, device_id: "li-dong-home-pc", type: "qq.message.receive", target: "qq-chat", world_time: { received_time: "2008-11-01T19:46:39+08:00" }, payload: { message: { id: "M-1", conversation_id: "C-1", sender_account_id: "qq-wang-lei", text: "在吗？" } } }
   ]
 };
 
@@ -37,7 +37,7 @@ test("seasonStateAt keeps clocks and window state isolated per device", () => {
 test("QQ message event changes only the addressed device state", () => {
   const ld = deviceStateAt(episode, "li-dong-home-pc", 2);
   const wl = deviceStateAt(episode, "wang-lei-shop-backroom-pc", 2);
-  assert.equal(ld.windows["qq-chat"].data.messages[0].text, "在吗？");
+  assert.equal(ld.qq.conversations["C-1"].messages[0].text, "在吗？");
   assert.equal(wl.windows["qq-chat"], undefined);
 });
 
