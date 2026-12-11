@@ -69,7 +69,7 @@ export function renderQQHistoryWindow({
   if (!conversation) throw new Error(`QQ conversation not found: ${conversationId}`);
   const history = qqState.historyView || {};
   const ids = history.open && history.conversationId === conversationId
-    ? new Set(history.messageIds || [])
+    ? new Set(history.visibleMessageIds || history.messageIds || [])
     : new Set(conversation.messages.map((message) => message.id));
   const messages = conversation.messages.filter((message) => ids.has(message.id));
   const heading = title || accountLabel(accounts, conversationId);
@@ -78,7 +78,7 @@ export function renderQQHistoryWindow({
     <header class="qq-titlebar"><span class="qq-app-mark">Q</span><strong>消息记录 - ${escapeHtml(heading)}</strong><span class="qq-window-controls">— □ ×</span></header>
     <div class="qq-history-toolbar"><label>查找：<input type="text" value="${escapeHtml(history.query || "")}" readonly></label><span>记录数：${messages.length}</span></div>
     <div class="qq-chat-transcript qq-history-transcript" role="log" aria-label="本机聊天历史">${rows || '<div class="qq-empty">没有符合条件的本机记录</div>'}</div>
-    <footer class="qq-history-footer">本机聊天记录 · 不代表服务器端完整记录</footer>
+    <footer class="qq-history-footer"><span>本机聊天记录 · 不代表服务器端完整记录</span><span>第 ${(history.page || 0) + 1} / ${history.pageCount || 1} 页 · 共 ${(history.messageIds || messages.map((message) => message.id)).length} 条</span><span class="qq-history-page-controls">上一页　下一页</span></footer>
   </section>`;
 }
 
