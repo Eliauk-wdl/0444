@@ -261,6 +261,9 @@ function applyFileTransferEvent(state, qq, event) {
       if (!origin.device_id || !origin.event_id || !origin.transfer_id || origin.transfer_id !== transferId) {
         throw new TypeError("QQ file receive requires matching origin device_id, event_id and transfer_id");
       }
+      if (!event.device_id || event.device_id === origin.device_id) {
+        throw new Error("QQ file receive must be recorded on a different device from its origin");
+      }
       const sentAt = Date.parse(time.sent_time || "");
       const receivedAt = Date.parse(time.received_time || "");
       if (!time.sent_time || !time.received_time || !Number.isFinite(sentAt) ||
