@@ -1,0 +1,36 @@
+{
+  "project": "岫岭存档",
+  "story": {
+    "year": 2008,
+    "month": 11,
+    "region": "中国华北",
+    "pointOfView": "computer-screen-only"
+  },
+  "canvas": {
+    "logicalWidth": 1024,
+    "logicalHeight": 768,
+    "outputWidth": 1440,
+    "outputHeight": 1080,
+    "aspectRatio": "4:3"
+  },
+  "video": {
+    "fps": 30,
+    "minDurationSeconds": 420,
+    "maxDurationSeconds": 840,
+    "codec": "h264",
+    "pixelFormat": "yuv420p"
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "masterFormat": "pcm_s24le",
+    "deliveryCodec": "aac"
+  },
+  "validation": {
+    "rejectNonFourByThree": true,
+    "rejectDurationOutsideRange": true,
+    "requireSingleScreenPointOfView": true,
+    "requireAssetManifest": true,
+    "requireFontCoverageReport": true,
+    "requireFullDecodeCheck": true
+  }
+}
