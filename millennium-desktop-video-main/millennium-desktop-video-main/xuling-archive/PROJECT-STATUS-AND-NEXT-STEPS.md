@@ -1,10 +1,10 @@
 # 《岫岭存档》项目状态与下一步
 
-**文档版本：** 2.4  
+**文档版本：** 2.5  
 **更新日期：** 2026-12-11  
 **仓库：** `Eliauk-wdl/0444`  
 **工作分支：** `work/engine-rebuild`  
-**当前HEAD：** `6fc45f5463ce9276fc620400dc07665ca10a9369`  
+**最近已验证程序代码提交：** `6fc45f5463ce9276fc620400dc07665ca10a9369`（Run #247 Success；此后提交仅涉及文档/索引）  
 **关联PR：** [#1](https://github.com/Eliauk-wdl/0444/pull/1)（Open、Draft、未合并）
 
 ## 1. 不可改变的项目规格
@@ -43,7 +43,7 @@
 - 旧桌面HTML/CSS/JS/BAT原型代码已迁入`program/prototypes/desktop-demo/`，只作视觉研究，不是正式渲染器。
 - `program/assets/shared/`目录规范已建立，壁纸、图标、头像和WAV二进制尚未迁入GitHub。
 
-**最近程序CI：** [Run #247 Success](https://github.com/Eliauk-wdl/0444/actions/runs/48758761063)，对应提交`6fc45f5463ce9276fc620400dc07665ca10a9369`。Node依赖安装、Chromium安装、引擎和浏览器测试均通过。此结果只证明自动化测试通过，不代表EP01正式截图或成片验收。
+**最近一次验证程序代码的CI：** [Run #247 Success](https://github.com/Eliauk-wdl/0444/actions/runs/48758761063)，对应提交`6fc45f5463ce9276fc620400dc07665ca10a9369`。Node依赖安装、Chromium安装、引擎和浏览器测试均通过。此结果只证明自动化测试通过，不代表EP01正式截图或成片验收。
 
 ## 4. 素材现状
 
