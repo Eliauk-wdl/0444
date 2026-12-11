@@ -176,7 +176,10 @@
       "if": {
         "properties": {
           "type": {
-            "const": "qq.draft.update"
+            "enum": [
+              "qq.draft.update",
+              "qq.draft.delete"
+            ]
           }
         },
         "required": [
