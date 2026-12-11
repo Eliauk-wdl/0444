@@ -239,79 +239,79 @@
       "type": "qq.presence.update",
       "domain": "qq",
       "description": "QQ在线/离线状态变化",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "qq.conversation.open",
       "domain": "qq",
       "description": "打开QQ会话窗口",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "qq.message.send",
       "domain": "qq",
       "description": "发送QQ消息",
-      "runtime_status": "legacy-runtime-primitive"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "qq.message.receive",
       "domain": "qq",
       "description": "接收QQ消息",
-      "runtime_status": "legacy-runtime-primitive"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "qq.message.history.open",
       "domain": "qq",
       "description": "打开本机聊天记录",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "qq.message.history.search",
       "domain": "qq",
       "description": "搜索本机聊天记录",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "qq.message.history.export",
       "domain": "qq",
       "description": "导出聊天记录",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "qq.draft.update",
       "domain": "qq",
       "description": "更新未发送输入框内容",
-      "runtime_status": "legacy-runtime-primitive"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "qq.draft.delete",
       "domain": "qq",
       "description": "删除未发送输入框内容",
-      "runtime_status": "legacy-runtime-primitive"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "qq.group.open",
       "domain": "qq",
       "description": "打开QQ群",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "qq.group.member.status",
       "domain": "qq",
       "description": "QQ群成员状态变化",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "qq.group.message.send",
       "domain": "qq",
       "description": "发送群消息",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "qq.group.message.receive",
       "domain": "qq",
       "description": "接收群消息",
-      "runtime_status": "planned"
+      "runtime_status": "state-model-implemented"
     },
     {
       "type": "qq.file_transfer.offer",
