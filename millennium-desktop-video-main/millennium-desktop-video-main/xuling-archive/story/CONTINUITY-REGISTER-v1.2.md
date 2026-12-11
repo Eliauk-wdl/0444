@@ -3,7 +3,7 @@
 **版本：** v1.2  
 **日期：** 2026-12-11  
 **状态：** 第一轮结构化台账；逐集复审未完成  
-**当前故事依据：** `story/SEASON-OUTLINE-v2.3.md`、`story/EP01-SCRIPT-v1.3.md`、`story/CONTINUITY-AUDIT-v1.1.md`、`story/production/SEASON-PRODUCTION-PACKAGE-v1.2.md`
+**当前故事依据：** `story/SEASON-OUTLINE-v2.3.md`、`story/EP01-SCRIPT-v1.3.md`、`story/CONTINUITY-AUDIT-v1.1.md`、`story/production/SEASON-PRODUCTION-PACKAGE-v1.3.md`
 
 ## 1. 权威关系与使用规则
 
