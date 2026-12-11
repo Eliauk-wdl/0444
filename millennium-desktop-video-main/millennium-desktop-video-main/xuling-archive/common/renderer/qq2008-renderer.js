@@ -36,6 +36,9 @@ function messageMarkup(message, accounts, currentAccountId) {
 
 const transferStatusLabel = Object.freeze({
   offered: "等待接收",
+  offline_pending: "等待好友上线",
+  offline_available: "离线文件待接收",
+  deferred: "稍后接收",
   accepted: "已接受",
   transferring: "正在传送",
   completed: "传送完成",
