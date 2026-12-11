@@ -1,9 +1,9 @@
-# 分集目录接入规范
+# 分集剧情执行资料规范
 
 每集使用独立目录：
 
 ```
-episodes/
+story/episodes/
   ep01/
     episode.json
     assets/
@@ -12,7 +12,7 @@ episodes/
     reports/
 ```
 
-`episode.json` 从 `common/engine/episode.template.json` 复制。剧情文字、时间戳、窗口状态、鼠标操作和声音提示必须以这一份数据为主源；禁止再维护一份内容重复但会漂移的剧情JS文件。
+`episode.json` 从程序区模板 `../../program/common/engine/episode.template.json` 复制。剧情文字、事件时间、窗口状态、鼠标操作和声音提示必须以这一份经审核的数据为主源；禁止另维护一份内容重复但会漂移的剧情JS文件。
 
 ## 必填数据
 
@@ -29,3 +29,5 @@ episodes/
 - 事件只能改变电脑屏幕内可见状态；禁止出现电脑屏幕之外的镜头。
 - 素材来源和授权未确认时，不能进入正式渲染清单。
 - 事件文本须与导演锁定的剧本一致，不由程序员擅自改写。
+
+程序实现、Schema、验证器与测试统一在 `program/` 管理；本目录只维护各集实际剧情执行数据与素材。

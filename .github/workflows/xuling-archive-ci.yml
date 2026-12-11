@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: millennium-desktop-video-main/millennium-desktop-video-main/xuling-archive
+        working-directory: millennium-desktop-video-main/millennium-desktop-video-main/xuling-archive/program
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

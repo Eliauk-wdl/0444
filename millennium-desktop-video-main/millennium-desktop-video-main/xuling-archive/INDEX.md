@@ -1,17 +1,18 @@
 # 《岫岭存档》工程资料索引
 
-**版本：** v1.1  
+**版本：** v1.2  
 **更新日期：** 2026-12-11
 
-资料明确分为两类，避免程序状态与剧情事实混用。
+资料分为两大区，程序代码与故事制作资料不再混放。
 
 ## 01_PROGRAM｜程序相关
 
 入口：[program/README.md](./program/README.md)
 
-- [程序工程状态与开发边界 v1.1](./program/PROGRAM-STATUS-v1.1.md)
-- 程序源代码、Schema、注册表和测试仍位于`common/`及工程根目录。
-- `ENGINE-MIGRATION.md`、旧版总包和历史项目状态文档保留为历史记录。
+- [程序工程状态与开发边界 v1.2](./program/PROGRAM-STATUS-v1.2.md)
+- [程序文件迁移与目录清单 v1.0](./program/PROGRAM-INVENTORY-v1.0.md)
+- [工程迁移决策记录](./program/ENGINE-MIGRATION.md)
+- 源代码、配置、Schema、注册表、自动化测试及Node工程配置全部位于 `program/`。
 
 ## 02_STORY｜剧本相关
 
@@ -22,6 +23,8 @@
 - [连续性复审台账 v1.1](./story/CONTINUITY-AUDIT-v1.1.md)
 - [全季统一制作包 v1.1](./story/production/SEASON-PRODUCTION-PACKAGE-v1.1.md)
 - [EP01制作包 v1.1](./story/production/EP01-PRODUCTION-PACKAGE-v1.1.md)
+- [故事素材盘点与缺口 v1.0](./story/STORY-ASSET-INVENTORY-v1.0.md)
+- 历史初审与旧版总包放在 `story/reviews/`、`story/production/archive/`，不作为当前执行稿。
 
 ## 硬性约束
 
