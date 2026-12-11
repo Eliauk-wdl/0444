@@ -367,11 +367,17 @@ export function applyQQEvent(deviceState, event) {
     case "qq.message.history.open": {
       const conversationId = p.conversation_id;
       const conversation = getConversation(qq, conversationId);
+      const historyIds = conversation.messages.map((message) => message.id);
+      const pageSize = Number.isInteger(p.page_size) && p.page_size > 0 ? p.page_size : 20;
       qq.historyView = {
         open: true,
         conversationId,
         query: "",
-        messageIds: conversation.messages.map((message) => message.id)
+        messageIds: historyIds,
+        visibleMessageIds: historyIds.slice(0, pageSize),
+        page: 0,
+        pageSize,
+        pageCount: Math.max(1, Math.ceil(historyIds.length / pageSize))
       };
       ensureQQWindow(next, `qq-history:${conversationId}`, "qq2008-history", "消息记录", { conversation_id: conversationId }, { x: 180, y: 110, width: 620, height: 500 });
       break;
@@ -381,11 +387,47 @@ export function applyQQEvent(deviceState, event) {
       if (!conversationId) throw new TypeError("history search requires conversation_id");
       const query = String(p.query || "");
       const matches = queryQQHistory(qq, conversationId, query);
+      const messageIds = matches.map((message) => message.id);
+      const pageSize = qq.historyView.pageSize || 20;
       qq.historyView = {
         open: true,
         conversationId,
         query,
-        messageIds: matches.map((message) => message.id)
+        messageIds,
+        visibleMessageIds: messageIds.slice(0, pageSize),
+        page: 0,
+        pageSize,
+        pageCount: Math.max(1, Math.ceil(messageIds.length / pageSize))
+      };
+      ensureQQWindow(next, `qq-history:${conversationId}`, "qq2008-history", "消息记录", { conversation_id: conversationId }, { x: 180, y: 110, width: 620, height: 500 });
+      break;
+    }
+    case "qq.message.history.page": {
+      const conversationId = p.conversation_id || qq.historyView.conversationId;
+      if (!conversationId) throw new TypeError("history page requires conversation_id");
+      const matches = queryQQHistory(qq, conversationId, qq.historyView.query || "");
+      const messageIds = matches.map((message) => message.id);
+      const pageSize = Number.isInteger(p.page_size) && p.page_size > 0
+        ? p.page_size
+        : (qq.historyView.pageSize || 20);
+      const page = p.page ?? qq.historyView.page ?? 0;
+      if (!Number.isInteger(page) || page < 0) {
+        throw new RangeError("history page must be a non-negative integer");
+      }
+      const pageCount = Math.max(1, Math.ceil(messageIds.length / pageSize));
+      if (page >= pageCount) {
+        throw new RangeError(`history page ${page} exceeds page count ${pageCount}`);
+      }
+      const start = page * pageSize;
+      qq.historyView = {
+        open: true,
+        conversationId,
+        query: qq.historyView.query || "",
+        messageIds,
+        visibleMessageIds: messageIds.slice(start, start + pageSize),
+        page,
+        pageSize,
+        pageCount
       };
       ensureQQWindow(next, `qq-history:${conversationId}`, "qq2008-history", "消息记录", { conversation_id: conversationId }, { x: 180, y: 110, width: 620, height: 500 });
       break;
