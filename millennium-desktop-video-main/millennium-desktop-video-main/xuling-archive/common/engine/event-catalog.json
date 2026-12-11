@@ -870,6 +870,24 @@
       "domain": "qq",
       "description": "将已完成接收的文件另存到本机路径并保留来源链",
       "runtime_status": "state-model-implemented"
+    },
+    {
+      "type": "qq.file.offline.offer",
+      "domain": "qq",
+      "description": "接收方离线时创建待送达文件请求",
+      "runtime_status": "state-model-implemented"
+    },
+    {
+      "type": "qq.file.offline.receive",
+      "domain": "qq",
+      "description": "好友上线后在接收设备记录离线文件通知",
+      "runtime_status": "state-model-implemented"
+    },
+    {
+      "type": "qq.file.defer",
+      "domain": "qq",
+      "description": "将到达的离线文件标记为稍后接收",
+      "runtime_status": "state-model-implemented"
     }
   ],
   "legacy_aliases": {
