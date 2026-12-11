@@ -483,7 +483,7 @@ export function applyQQEvent(deviceState, event) {
 
   if (keyboardQQTypes.includes(type)) {
     const p = event.payload || {};
-    if (!p.conversation_id) throw new TypeError(`${type} requires conversation_id for QQ composer input`);
+    if (!p.conversation_id) return null;
     const translatedType = type === "keyboard.backspace" ? "qq.draft.backspace" : "qq.draft.append";
     const translatedPayload = type === "keyboard.backspace"
       ? { conversation_id: p.conversation_id, count: p.count ?? 1 }
