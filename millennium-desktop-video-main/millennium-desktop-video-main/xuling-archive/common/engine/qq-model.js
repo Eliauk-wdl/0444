@@ -319,6 +319,19 @@ function applyFileTransferEvent(state, qq, event) {
       };
       break;
     }
+    case "qq.file.fail": {
+      if (!existing || ["completed", "declined", "cancelled", "failed"].includes(existing.status)) {
+        throw new Error("QQ file transfer cannot fail from its current state");
+      }
+      if (typeof p.reason !== "string" || !p.reason.trim()) {
+        throw new TypeError("QQ file failure requires a non-empty reason");
+      }
+      qq.fileTransfers[transferId] = {
+        ...setStatus(existing, "failed"),
+        failure_reason: p.reason.trim()
+      };
+      break;
+    }
     case "qq.file.decline":
     case "qq.file.cancel": {
       if (!existing || ["completed", "declined", "cancelled", "failed"].includes(existing.status)) {
@@ -334,7 +347,7 @@ function applyFileTransferEvent(state, qq, event) {
   const transfer = qq.fileTransfers[transferId];
   if (event.type === "qq.file.progress" || event.type === "qq.file.accept" ||
       event.type === "qq.file.complete" || event.type === "qq.file.decline" ||
-      event.type === "qq.file.cancel") {
+      event.type === "qq.file.cancel" || event.type === "qq.file.fail") {
     ensureFileTransferWindow(state, transfer, transfer.direction);
   }
   return true;
