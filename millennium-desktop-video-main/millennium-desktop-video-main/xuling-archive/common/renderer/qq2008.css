@@ -234,3 +234,5 @@
 .qq-main-tabs .active { color:#176aa6; border-bottom:2px solid #2788c5; font-weight:bold; }
 .qq-main-footer { display:flex; justify-content:space-between; gap:4px; padding:7px 7px; color:#688297; border-top:1px solid #cbdbe6; background:#edf4f8; font-size:9px; white-space:nowrap; }
 .qq-main-window .qq-contact-list { flex:1; min-height:0; overflow:hidden; background:#fff; }
+
+.qq-file-saved { color:#356b48; overflow-wrap:anywhere; }
