@@ -107,6 +107,10 @@ function appendMessage(qq, event, direction, conversationKind = "direct") {
     sent_time: worldTime.sent_time || null,
     received_time: worldTime.received_time || null,
     displayed_time: worldTime.displayed_time || null,
+    origin_device_id: source.origin_device_id || null,
+    origin_message_id: source.origin_message_id || null,
+    delivery_id: source.delivery_id || null,
+    origin_event_id: source.origin_event_id || null,
     source_event_id: event.id,
     local_record: true
   };
@@ -149,6 +153,44 @@ function submitDraft(qq, event, trigger) {
   const sent = appendMessage(qq, sendEvent, "outgoing", p.kind === "group" ? "group" : "direct");
   delete qq.drafts[conversationId];
   return sent;
+}
+
+function appendDeliveredMessage(qq, event) {
+  const p = event.payload || {};
+  const source = p.message || {};
+  const origin = p.origin || {};
+  const currentDeviceId = event.device_id;
+  const required = ["device_id", "event_id", "message_id", "delivery_id", "sent_time"];
+  for (const key of required) {
+    if (typeof origin[key] !== "string" || !origin[key]) {
+      throw new TypeError(`QQ delivery origin.${key} is required`);
+    }
+  }
+  if (!currentDeviceId || origin.device_id === currentDeviceId) {
+    throw new Error("QQ delivery must target a different registered device");
+  }
+  if (source.id !== origin.message_id) {
+    throw new Error("delivered message id must match its origin message id");
+  }
+  if (event.world_time?.sent_time !== origin.sent_time) {
+    throw new Error("delivery sent_time must match the originating send event");
+  }
+  const sent = Date.parse(origin.sent_time);
+  const received = Date.parse(event.world_time?.received_time || "");
+  if (!Number.isFinite(sent) || !Number.isFinite(received) || received < sent) {
+    throw new Error("QQ delivery received_time must be valid and not precede sent_time");
+  }
+  const delivered = {
+    ...source,
+    origin_device_id: origin.device_id,
+    origin_event_id: origin.event_id,
+    origin_message_id: origin.message_id,
+    delivery_id: origin.delivery_id
+  };
+  return appendMessage(qq, {
+    ...event,
+    world_time: { ...event.world_time, sent_time: origin.sent_time }
+  }, "incoming", p.kind === "group" ? "group" : "direct");
 }
 
 function getConversation(qq, conversationId) {
@@ -242,6 +284,9 @@ export function applyQQEvent(deviceState, event) {
       break;
     case "qq.message.receive":
       appendMessage(qq, event, "incoming", p.kind === "group" ? "group" : "direct");
+      break;
+    case "qq.message.deliver":
+      appendDeliveredMessage(qq, event);
       break;
     case "qq.group.message.send":
       appendMessage(qq, event, "outgoing", "group");
