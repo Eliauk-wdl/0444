@@ -65,7 +65,7 @@ export function renderQQFileTransferWindow({ qqState, transferId, accounts = {} 
       <div class="qq-file-details"><strong>${escapeHtml(file.filename || "未命名文件")}</strong><span>${formatBytes(size)}</span><span>文件编号：${escapeHtml(file.id || "")}</span></div>
     </div>
     <div class="qq-file-progress"><div class="qq-file-progress-track"><span style="width:${percent}%"></span></div><div class="qq-file-progress-label"><span>${status}</span><span>${formatBytes(bytes)} / ${formatBytes(size)}（${percent}%）</span></div></div>
-    <div class="qq-file-transfer-meta"><span>发送时间：${escapeHtml(transfer.sent_time || "未记录")}</span><span>接收时间：${escapeHtml(transfer.received_time || "未记录")}</span></div>
+    <div class="qq-file-transfer-meta"><span>发送时间：${escapeHtml(transfer.sent_time || "未记录")}</span><span>接收时间：${escapeHtml(transfer.received_time || "未记录")}</span>${transfer.failure_reason ? `<span class="qq-file-error">失败原因：${escapeHtml(transfer.failure_reason)}</span>` : ""}</div>
     <footer class="qq-file-transfer-footer"><span>本机传输记录</span><span>${escapeHtml(transfer.source_event_id || "")}</span></footer>
   </section>`;
 }
