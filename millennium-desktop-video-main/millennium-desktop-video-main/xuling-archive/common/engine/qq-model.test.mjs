@@ -203,3 +203,35 @@ test("QQ send shortcut can be changed locally to Enter", () => {
   });
   assert.equal(state.qq.conversations.C1.messages[0].text, "按Enter发送");
 });
+
+
+test("canonical keyboard type, paste and backspace events edit the QQ draft", () => {
+  let state = device();
+  state = applyQQEvent(state, {
+    id: "KEY-TYPE-1", type: "keyboard.type", at: 1, order: 0,
+    payload: { conversation_id: "C-KEY", text: "店门别关" }
+  });
+  assert.equal(state.qq.drafts["C-KEY"].text, "店门别关");
+  state = applyQQEvent(state, {
+    id: "KEY-PASTE-1", type: "keyboard.paste", at: 2, order: 0,
+    payload: { conversation_id: "C-KEY", text: "，我马上回来。" }
+  });
+  assert.equal(state.qq.drafts["C-KEY"].text, "店门别关，我马上回来。");
+  state = applyQQEvent(state, {
+    id: "KEY-BACKSPACE-1", type: "keyboard.backspace", at: 3, order: 0,
+    payload: { conversation_id: "C-KEY", count: 3 }
+  });
+  assert.equal(state.qq.drafts["C-KEY"].text, "店门别关，我马上回");
+  assert.equal(state.qq.drafts["C-KEY"].source_event_id, "KEY-BACKSPACE-1");
+});
+
+test("keyboard QQ composer events reject missing conversation or invalid text", () => {
+  assert.throws(() => applyQQEvent(device(), {
+    id: "KEY-NO-CONV", type: "keyboard.type", at: 1, order: 0,
+    payload: { text: "无会话" }
+  }), /requires conversation_id/);
+  assert.throws(() => applyQQEvent(device(), {
+    id: "KEY-NO-TEXT", type: "keyboard.type", at: 1, order: 0,
+    payload: { conversation_id: "C-KEY" }
+  }), /draft append requires text/);
+});
