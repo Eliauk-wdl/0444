@@ -137,16 +137,16 @@ test("default QQ2008 Ctrl+Enter sends a non-empty draft while Enter inserts a ne
     world_time: { operator_action_time: "2008-11-01T19:47:01+08:00" },
     payload: { conversation_id: "C1", key: "Enter" }
   });
-  assert.equal(state.qq.drafts.C1.text, "第一行\\n");
+  assert.equal(state.qq.drafts.C1.text, "第一行\n");
   assert.equal(state.qq.conversations.C1, undefined);
   state = applyQQEvent(state, {
     id: "CTRL-ENTER-1", type: "qq.composer.ctrl_enter", at: 3, order: 0,
     world_time: { sent_time: "2008-11-01T19:47:02+08:00" },
     payload: { conversation_id: "C1", key: "Enter", message: {
-      id: "M1", conversation_id: "C1", sender_account_id: "me", text: "第一行\\n"
+      id: "M1", conversation_id: "C1", sender_account_id: "me", text: "第一行\n"
     } }
   });
-  assert.equal(state.qq.conversations.C1.messages[0].text, "第一行\\n");
+  assert.equal(state.qq.conversations.C1.messages[0].text, "第一行\n");
   assert.equal(state.qq.conversations.C1.messages[0].sent_time, "2008-11-01T19:47:02+08:00");
   assert.equal(state.qq.drafts.C1, undefined);
 });
