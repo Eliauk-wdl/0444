@@ -80,4 +80,35 @@ export function renderQQHistoryWindow({
   </section>`;
 }
 
+
+export function renderQQMainWindow({ qqState, accounts = {}, currentAccountId = null, title = null }) {
+  if (!qqState || !Array.isArray(qqState.contacts)) throw new TypeError("qqState.contacts is required");
+  const groups = qqState.contactGroups || [];
+  const grouped = new Map(groups.map((group) => [group.id, { group, contacts: [] }]));
+  for (const contact of qqState.contacts) {
+    const key = contact.group_id || "ungrouped";
+    if (!grouped.has(key)) grouped.set(key, { group: { id: key, name: key === "ungrouped" ? "未分组" : key }, contacts: [] });
+    grouped.get(key).contacts.push(contact);
+  }
+  const sections = [...grouped.values()].map(({ group, contacts }) => {
+    if (!contacts.length) return "";
+    const rows = contacts.map((contact) => {
+      const account = accounts[contact.account_id] || {};
+      const nickname = contact.nickname || account.nickname || account.display_name || contact.account_id;
+      const presence = qqState.presence[contact.account_id]?.status || contact.status || "unknown";
+      const statusLabel = ({ online: "在线", offline: "离线", away: "离开", busy: "忙碌", invisible: "隐身", unknown: "状态未知" })[presence] || "状态未知";
+      return `<li class="qq-contact" data-account-id="${escapeHtml(contact.account_id)}" data-presence="${escapeHtml(presence)}"><span class="qq-presence-dot"></span><span class="qq-contact-name">${escapeHtml(nickname)}</span><span class="qq-contact-status">${statusLabel}</span></li>`;
+    }).join("");
+    return `<section class="qq-contact-group"><h3>${escapeHtml(group.name || group.title || group.id)}<span>${contacts.length}</span></h3><ul>${rows}</ul></section>`;
+  }).join("");
+  const me = accounts[currentAccountId] || {};
+  return `<section class="qq-window qq-main-window" data-window="main">
+    <header class="qq-titlebar"><span class="qq-app-mark">Q</span><strong>${escapeHtml(title || me.nickname || "QQ")}</strong><span class="qq-window-controls">— □ ×</span></header>
+    <div class="qq-main-profile"><span class="qq-avatar">Q</span><div><strong>${escapeHtml(me.nickname || currentAccountId || "未登录")}</strong><small>个人资料</small></div></div>
+    <nav class="qq-main-tabs"><span class="active">联系人</span><span>群</span><span>最近</span></nav>
+    <div class="qq-contact-list">${sections || '<div class="qq-empty">暂无联系人</div>'}</div>
+    <footer class="qq-main-footer">联系人状态为本机记录</footer>
+  </section>`;
+}
+
 export { escapeHtml };
