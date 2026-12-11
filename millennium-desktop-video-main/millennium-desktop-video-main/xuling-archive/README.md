@@ -38,3 +38,11 @@
 ## 项目进度与协作上下文
 
 开始新一轮工作前，请先阅读 [PROJECT-STATUS-AND-NEXT-STEPS.md](./PROJECT-STATUS-AND-NEXT-STEPS.md)。该文档记录当前分支、CI状态、已完成能力、未完成事项、故事资料依赖和修订后的工作顺序；状态以实际代码和最新CI为准。
+
+
+## 资料分类入口
+
+项目文档已分为程序与故事两类，请从[工程资料索引](./INDEX.md)进入：
+
+- [01_PROGRAM｜程序相关](./program/README.md)
+- [02_STORY｜剧本相关](./story/README.md)

@@ -1,0 +1,32 @@
+# 《岫岭存档》工程资料索引
+
+**版本：** v1.0  
+**更新日期：** 2026-12-11
+
+资料明确分为两类，避免程序状态与剧情事实混用。
+
+## 01_PROGRAM｜程序相关
+
+入口：[program/README.md](./program/README.md)
+
+- [程序工程状态与开发边界 v1.1](./program/PROGRAM-STATUS-v1.1.md)
+- 程序源代码、Schema、注册表和测试仍位于`common/`及工程根目录。
+- `ENGINE-MIGRATION.md`、旧版总包和历史项目状态文档保留为历史记录。
+
+## 02_STORY｜剧本相关
+
+入口：[story/README.md](./story/README.md)
+
+- [第一季完整剧本大纲 v1.0](./story/SEASON-OUTLINE-v1.0.md)
+- [EP01剧本 v1.1](./story/EP01-SCRIPT-v1.1.md)
+- [连续性复审台账 v1.1](./story/CONTINUITY-AUDIT-v1.1.md)
+- [全季统一制作包 v1.0](./story/production/SEASON-PRODUCTION-PACKAGE-v1.0.md)
+- [EP01制作包 v1.0](./story/production/EP01-PRODUCTION-PACKAGE-v1.0.md)
+
+## 硬性约束
+
+2008年11月、中国华北；电脑屏幕唯一视角；固定4:3；单集7—14分钟。工程必须适配故事。
+
+## 版本纪律
+
+文档统一使用Markdown。每份文档标明版本、日期、状态和依据。历史版本保留；修订通过新文件名递增版本号。未审核、未锁定、未渲染、未验收不得混写成“完成”。
