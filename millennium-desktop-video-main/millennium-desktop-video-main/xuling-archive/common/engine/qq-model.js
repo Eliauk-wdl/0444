@@ -324,6 +324,33 @@ function applyFileTransferEvent(state, qq, event) {
       };
       break;
     }
+    case "qq.file.save_as": {
+      if (!existing || existing.direction !== "incoming" || existing.status !== "completed") {
+        throw new Error("only a completed incoming QQ file can be saved locally");
+      }
+      if (existing.saved_file) throw new Error("QQ received file has already been saved locally");
+      const file = p.file || {};
+      if (!file.id || !file.path || !file.filename) {
+        throw new TypeError("QQ file save_as requires file.id, file.path and file.filename");
+      }
+      const createdTime = time.created_time || time.operator_action_time;
+      if (!createdTime) throw new Error("QQ file save_as requires created_time or operator_action_time");
+      next.files ||= [];
+      const saved = {
+        id: file.id, path: file.path, filename: file.filename,
+        size_bytes: existing.file.size_bytes,
+        mime_type: file.mime_type || "application/octet-stream",
+        source_transfer_id: transferId, source_event_id: event.id,
+        origin_event_id: existing.origin_event_id || null,
+        created_time: createdTime
+      };
+      if (next.files.some((item) => item.id === saved.id || item.path === saved.path)) {
+        throw new Error("QQ file save_as would overwrite an existing local file");
+      }
+      next.files.push(saved);
+      qq.fileTransfers[transferId] = { ...setStatus(existing, "completed"), saved_file: saved };
+      break;
+    }
     case "qq.file.fail": {
       if (!existing || ["completed", "declined", "cancelled", "failed"].includes(existing.status)) {
         throw new Error("QQ file transfer cannot fail from its current state");
@@ -351,7 +378,7 @@ function applyFileTransferEvent(state, qq, event) {
   }
   const transfer = qq.fileTransfers[transferId];
   if (event.type === "qq.file.progress" || event.type === "qq.file.accept" ||
-      event.type === "qq.file.complete" || event.type === "qq.file.decline" ||
+      event.type === "qq.file.complete" || event.type === "qq.file.save_as" || event.type === "qq.file.decline" ||
       event.type === "qq.file.cancel" || event.type === "qq.file.fail") {
     ensureFileTransferWindow(state, transfer, transfer.direction);
   }
