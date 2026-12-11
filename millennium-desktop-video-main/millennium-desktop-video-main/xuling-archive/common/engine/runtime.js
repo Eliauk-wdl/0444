@@ -1,0 +1,126 @@
+/**
+ * Pure screen-state runtime.
+ * No wall clock, random values, DOM reads, or external side effects.
+ * Every frame is reconstructed from episode.initial_state + events <= time.
+ */
+
+const clone = (value) => JSON.parse(JSON.stringify(value));
+
+export function createInitialState(episode) {
+  return clone(episode.initial_state || {
+    desktop: { wallpaper: "default", icons: [] },
+    windows: {},
+    zOrder: [],
+    pointer: { x: 500, y: 380, visible: true, click: false },
+    taskbar: { clock: "19:46", activeWindow: null },
+    files: []
+  });
+}
+
+function ensureWindow(state, id) {
+  if (!state.windows[id]) {
+    state.windows[id] = {
+      id, title: id, app: "generic", visible: false,
+      x: 80, y: 60, width: 640, height: 480,
+      minimized: false, maximized: false, data: {}
+    };
+  }
+  return state.windows[id];
+}
+
+export function applyEvent(state, event) {
+  const next = clone(state);
+  const p = event.payload || {};
+  const id = event.target || p.window_id || p.id;
+
+  switch (event.type) {
+    case "desktop.wallpaper":
+      next.desktop.wallpaper = p.asset || p.value;
+      break;
+    case "desktop.icons":
+      next.desktop.icons = clone(p.items || []);
+      break;
+    case "window.open": {
+      const win = ensureWindow(next, id);
+      Object.assign(win, p, { id, visible: true, minimized: false });
+      next.zOrder = next.zOrder.filter((item) => item !== id).concat(id);
+      next.taskbar.activeWindow = id;
+      break;
+    }
+    case "window.close":
+      if (next.windows[id]) next.windows[id].visible = false;
+      next.zOrder = next.zOrder.filter((item) => item !== id);
+      if (next.taskbar.activeWindow === id) {
+        next.taskbar.activeWindow = next.zOrder.at(-1) || null;
+      }
+      break;
+    case "window.focus":
+      if (next.windows[id]) {
+        next.windows[id].visible = true;
+        next.windows[id].minimized = false;
+        next.zOrder = next.zOrder.filter((item) => item !== id).concat(id);
+        next.taskbar.activeWindow = id;
+      }
+      break;
+    case "window.minimize":
+      if (next.windows[id]) next.windows[id].minimized = true;
+      if (next.taskbar.activeWindow === id) {
+        next.taskbar.activeWindow = next.zOrder.filter((item) => item !== id).at(-1) || null;
+      }
+      break;
+    case "window.geometry":
+      Object.assign(ensureWindow(next, id), p);
+      break;
+    case "window.data":
+      Object.assign(ensureWindow(next, id).data, clone(p));
+      break;
+    case "chat.message":
+      ensureWindow(next, id).data.messages ||= [];
+      ensureWindow(next, id).data.messages.push(clone(p.message));
+      break;
+    case "chat.input":
+      ensureWindow(next, id).data.input = p.text ?? "";
+      break;
+    case "file.create":
+      next.files.push(clone(p.file));
+      break;
+    case "file.open":
+      next.openFile = clone(p.file);
+      break;
+    case "pointer.move":
+      next.pointer.x = p.x;
+      next.pointer.y = p.y;
+      next.pointer.visible = p.visible !== false;
+      break;
+    case "pointer.click":
+      next.pointer.x = p.x ?? next.pointer.x;
+      next.pointer.y = p.y ?? next.pointer.y;
+      next.pointer.click = true;
+      break;
+    case "pointer.release":
+      next.pointer.click = false;
+      break;
+    case "system.clock":
+      next.taskbar.clock = p.value;
+      break;
+    case "screen.blackout":
+      next.blackout = p.enabled !== false;
+      break;
+    default:
+      throw new Error(`Unsupported event type: ${event.type}`);
+  }
+  return next;
+}
+
+export function stateAt(episode, seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) {
+    throw new RangeError("seconds must be a non-negative finite number");
+  }
+  const state = createInitialState(episode);
+  const events = [...episode.events]
+    .map((event, index) => ({ ...event, __index: index }))
+    .filter((event) => event.at <= seconds)
+    .sort((a, b) => a.at - b.at || (a.order || 0) - (b.order || 0) || a.__index - b.__index);
+
+  return events.reduce((current, event) => applyEvent(current, event), state);
+}
