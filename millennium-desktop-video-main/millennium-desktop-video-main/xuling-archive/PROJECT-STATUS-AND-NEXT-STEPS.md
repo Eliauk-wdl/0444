@@ -1,7 +1,7 @@
 # 《岫岭存档》项目状态与下一步
 
-**文档版本：** 2.5  
-**更新日期：** 2026-12-11  
+**文档版本：** 2.6  
+**更新日期：** 2026-12-12  
 **仓库：** `Eliauk-wdl/0444`  
 **工作分支：** `work/engine-rebuild`  
 **最近已验证程序代码提交：** `6fc45f5463ce9276fc620400dc07665ca10a9369`（Run #247 Success；此后提交仅涉及文档/索引）  
@@ -25,8 +25,9 @@
 | EP01剧本 | [v1.3](./story/EP01-SCRIPT-v1.3.md) | 三张截图保存动作已明确；待审核、未进入正式事件流 |
 | 全季制作包 | [v1.3](./story/production/SEASON-PRODUCTION-PACKAGE-v1.3.md) | 已切换到大纲v2.3，待审核 |
 | EP01制作包 | [v1.2](./story/production/EP01-PRODUCTION-PACKAGE-v1.2.md) | 已切换到EP01 v1.3，待审核 |
-| 连续性总台账 | [v1.3](./story/CONTINUITY-REGISTER-v1.3.md) | 六类台账已建立，逐集复审未完成 |
+| 连续性总台账 | [v1.4](./story/CONTINUITY-REGISTER-v1.4.md) | EP02—EP08大纲级复审已完成；EP09—EP32仍待复审 |
 | 32集连续性复审矩阵 | [v1.0](./story/CONTINUITY-REVIEW-MATRIX-v1.0.md) | 已完成大纲级第一轮风险盘点，不是32份剧本审核 |
+| EP02—EP08专项复审 | [v1.0](./story/EP02-EP08-CONTINUITY-REVIEW-v1.0.md) | 已完成大纲级复核；EP04在线状态机制等P0/P1项仍待正式剧本落实 |
 | 32集资料覆盖矩阵 | [v1.4](./story/SEASON-EPISODE-MATRIX-v1.4.md) | 当前仓库和Library均未找到EP02—EP32独立完整剧本/制作包 |
 | 故事素材总表 | [v1.4](./story/STORY-ASSET-INVENTORY-v1.4.md) | 42项旧CSV条目已重建，并按当前大纲更新标题 |
 | 素材实物核验 | [v1.1](./story/assets/ASSET-VERIFICATION-v1.1.md) | Library原包和生成式参考图已检查；二进制未迁入GitHub |
@@ -46,6 +47,8 @@
 **最近一次验证程序代码的CI：** [Run #247 Success](https://github.com/Eliauk-wdl/0444/actions/runs/48758761063)，对应提交`6fc45f5463ce9276fc620400dc07665ca10a9369`。Node依赖安装、Chromium安装、引擎和浏览器测试均通过。此结果只证明自动化测试通过，不代表EP01正式截图或成片验收。
 
 ## 4. 素材现状
+
+原始ZIP已从Library物化并逐项检查内容；本轮确认两份源压缩包仍未进入GitHub工作分支。当前GitHub连接器的文件读取可处理文本，但没有直接从本地容器路径上传二进制文件的动作；虽然Git数据接口支持base64 blob，当前工具链不能安全地把本地二进制字节直接传递给该动作，因此本轮不伪称已迁移。素材仍须通过可靠的二进制上传方式进入仓库后，才可标记为已入库。
 
 已从Library找回并检查：
 
