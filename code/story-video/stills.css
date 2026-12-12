@@ -1,0 +1,12 @@
+/* Supplied scene photographs keep their aspect ratio and their own exposure. */
+#shot-layer{position:absolute;inset:0;z-index:58;display:none;background:#030606;pointer-events:none}
+#shot-canvas{display:block;width:1280px;height:720px;image-rendering:auto}
+#monitor-canvas{image-rendering:auto}
+#screen-caption.over-picture{left:100px;right:100px;bottom:42px}
+#screen-caption.over-picture span{background:rgba(0,0,0,.78);border-color:transparent;padding:9px 18px}
+.physical-shot #pointer{visibility:hidden}
+#audio-credit{position:absolute;left:100px;right:100px;bottom:44px;text-align:center;font:11px/18px Tahoma,sans-serif;color:#899091;z-index:91}
+#cold-open{position:absolute;inset:0;z-index:95;background:#000;display:none;pointer-events:none}
+#cold-open-canvas{display:block;width:1280px;height:720px}
+#hook-record{position:absolute;top:27px;left:35px;padding:8px 13px;background:#020505cf;border-left:3px solid #b6b0a0;color:#d2d8d3;font:20px/28px QQPixelUI,Tahoma,sans-serif}
+#hook-line{position:absolute;left:120px;right:120px;bottom:71px;text-align:center;font:36px/48px QQPixelChat,SimSun,sans-serif;color:#fff9ec;text-shadow:2px 2px #000,-2px -2px #000,0 0 14px #000;background:linear-gradient(transparent,#000b 45%,#000c);padding:20px 10px}

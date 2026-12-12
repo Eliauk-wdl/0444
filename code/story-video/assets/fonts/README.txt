@@ -1,0 +1,1 @@
+Renamed page-specific subsets of the supplied Fusion Pixel 10px BDF and WenQuanYi Bitmap Song 12px TTF. UI: 1000 units/em at 20 CSS px. Chat: original 100-unit pixels, em normalized to 1200, at 24 CSS px. Original license documents are preserved in licenses/. Source font archives are the user-supplied files in Downloads. Regenerate with python prepare.py after editing the script.

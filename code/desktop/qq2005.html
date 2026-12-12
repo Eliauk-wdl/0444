@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>QQ2005 网吧</title>
+<link rel="stylesheet" href="assets/xp.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1448px;height:1086px;overflow:hidden;position:relative;background:#000;font-family:"SimSun","宋体",Tahoma,sans-serif}
+body,.window,.title-bar-text,button{font-family:"SimSun","宋体",Tahoma,sans-serif}
+/* Bliss 壁纸 */
+.desk{position:absolute;left:0;top:0;width:1448px;height:800px;overflow:hidden;
+ background:url(assets/bliss.png) left top/1448px auto no-repeat,linear-gradient(#0e4fc4,#3d84e0 45%,#8fc0ee 78%)}
+.icon{position:absolute;width:130px;margin-left:-5px;text-align:center;color:#fff;font-size:20px;line-height:24px;font-weight:bold;-webkit-text-stroke:.3px #fff;
+ text-shadow:2px 2px 0 #000,1px 1px 0 #000,2px 2px 3px rgba(0,0,0,.8)}
+.window{font-size:20px}
+.title-bar-text{font-size:22px!important;font-weight:bold;text-shadow:1px 1px 0 #0a2a80}
+.name{font-size:inherit}
+.box{font-size:20px}
+.tbtn,.tray{font-size:20px;text-shadow:1px 1px 0 #0a2a80}
+.pb{font-size:20px!important}
+.icon img{width:54px;height:54px;display:block;margin:0 auto 6px;object-fit:contain;filter:drop-shadow(1px 1px 1px rgba(0,0,0,.5))}
+.window{position:absolute;font-size:20px}
+.window .title-bar{height:38px;padding:4px 6px}
+.title-bar-text{font-size:20px;display:flex;align-items:center;gap:8px;letter-spacing:1px}
+.title-bar-controls button{transform:scale(1.35);margin-left:10px;transform-origin:right center}
+.window-body{margin:0;padding:0;position:relative;height:calc(100% - 38px);background:#ecf2fc}
+.avimg{border:1px solid #7a8ab0;border-radius:2px;flex:none;object-fit:cover;background:#cfe0f8;image-rendering:auto}
+.st{display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:-2px;background:radial-gradient(circle at 35% 30%,#d8ffc0,#2aa818 60%,#106008)}
+.st.y{background:radial-gradient(circle at 35% 30%,#fff4b0,#e8a800 60%,#8a5a00)}
+.st.r{background:radial-gradient(circle at 35% 30%,#ffc0c0,#d81818 60%,#700)}
+.name{color:#0a3cc8}
+.msg{padding:2px 0 12px 26px;font-size:24px}
+.red{color:#d01010;font-weight:bold}
+.box{background:#fff;border:1px solid #7f9db9;position:absolute;overflow:hidden}
+.sb{position:absolute;right:0;top:0;bottom:0;width:20px;background:linear-gradient(90deg,#eef3fb,#dde7f6);border-left:1px solid #c3d3ea}
+.sb:before{content:"";position:absolute;left:2px;right:2px;top:2px;height:60px;border:1px solid #9cb4dc;border-radius:3px;background:linear-gradient(90deg,#d8e6fc,#bcd2f6)}
+.pb{position:absolute;font-size:20px;min-width:110px;height:34px}
+.tools{position:absolute;display:flex;gap:16px;align-items:center}
+.tools img{height:24px}
+.bar{display:flex;gap:22px;align-items:center;font-size:20px}
+.bar span{display:flex;align-items:center;gap:6px}
+.bar img{height:24px}
+/* 任务栏 */
+.task{position:absolute;left:0;width:1448px;height:48px;display:flex;align-items:center;color:#fff;font-size:20px;
+ background:linear-gradient(#3168d5 0,#4993e6 6%,#2157d7 15%,#245edb 85%,#1941a5 100%)}
+.start{height:48px;width:166px;flex:none;background:url(assets/start.png) left center/100% 100% no-repeat}
+.ql{display:flex;gap:8px;margin:0 12px;align-items:center}
+.ql img{width:24px;height:24px}
+.tbtn{height:38px;margin-left:6px;border-radius:3px;display:flex;align-items:center;gap:8px;padding:0 12px;width:220px;
+ background:linear-gradient(#3c81f3,#3477ee);box-shadow:inset 1px 1px #5d9dff,inset -1px -1px #1a4aa8}
+.tbtn.on{background:#1e4fb8;box-shadow:inset 1px 1px #102a70}
+.tbtn img{width:24px;height:24px}
+.tray{margin-left:auto;height:48px;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:20px;
+ background:linear-gradient(#0c59b9,#139ee9 8%,#18b9ed 50%,#0c90e0 92%,#1371d8);border-left:1px solid #092e8a;box-shadow:inset 1px 0 #18bbff}
+.tray img{width:20px;height:20px}
+.lower{position:absolute;left:0;top:848px;width:1448px;height:190px;background:linear-gradient(#2f6ad8,#5b94ec)}
+
+/* User-supplied bitmap fonts: 10px UI and 12px chat, both at 2x. */
+@font-face{font-family:QQPixelUI;src:url("assets/fonts/qq-fusion-ui.woff") format("woff");font-style:normal;font-weight:100 900;font-display:block}
+@font-face{font-family:QQPixelChat;src:url("assets/fonts/qq-song-chat.woff") format("woff");font-style:normal;font-weight:100 900;font-display:block}
+body,.window,.title-bar-text,button{font-family:Tahoma,QQPixelUI,"SimSun",sans-serif;font-synthesis:none}
+body{font-size:20px}
+.icon{font-size:20px;line-height:24px;-webkit-text-stroke:0;letter-spacing:0;text-shadow:1px 0 #fff,-1px -1px #000,1px -1px #000,-1px 1px #000,1px 1px #000,2px 2px #000,3px 3px #000,2px 2px 4px #000}
+.title-bar-text{font-size:20px!important;letter-spacing:0}
+.window,.box,.bar,.tbtn,.tray,.lower .box{font-size:20px}
+.msg,.lower .red{font-family:Tahoma,QQPixelChat,"SimSun",sans-serif;font-size:24px!important;line-height:30px}
+.msg{padding-bottom:8px}
+.pb{font-size:20px!important}
+.red{font-weight:normal}
+.window .window-body small{font-size:20px!important;line-height:24px}
+.lower .window:first-child .box,.lower .window:first-child .box small{line-height:22px!important}
+</style>
+</head>
+<body>
+<div class="desk">
+ <div class="icon" style="left:10px;top:14px"><img src="assets/67632x32.png">我的电脑</div>
+ <div class="icon" style="left:140px;top:14px"><img src="assets/rdp.png">网上邻居</div>
+ <div class="icon" style="left:10px;top:124px"><img src="assets/30832x32.png">我的文档</div>
+ <div class="icon" style="left:140px;top:124px"><img src="assets/36032x32.png">回收站</div>
+ <div class="icon" style="left:10px;top:234px"><img src="assets/ie.png">Internet<br>Explorer</div>
+ <div class="icon" style="left:140px;top:234px"><img src="assets/qq.png">腾讯QQ</div>
+ <div class="icon" style="left:10px;top:360px"><img src="assets/haofang.png"><span style="white-space:nowrap;letter-spacing:-1px">浩方对战平台</span></div>
+ <div class="icon" style="left:140px;top:360px"><img src="assets/thunder.svg">迅雷</div>
+ <div class="icon" style="left:10px;top:460px"><img src="assets/kugou.svg">酷狗音乐</div>
+ <div class="icon" style="left:140px;top:460px"><img src="assets/ttplayer.svg">千千静听</div>
+ <div class="icon" style="left:10px;top:560px"><img src="assets/mir2.png">传奇</div>
+ <div class="icon" style="left:140px;top:560px"><img src="assets/cs.png">CS 1.5</div>
+ <div class="icon" style="left:10px;top:660px"><img src="assets/war3.png">魔兽争霸<br>III</div>
+ <div class="icon" style="left:140px;top:660px"><img src="assets/ra2.png">红色警戒2</div>
+
+ <!-- 聊天窗口 -->
+ <div class="window" style="left:294px;top:54px;width:540px;height:706px">
+  <div class="title-bar"><div class="title-bar-text"><img src="assets/qq.png" width="24" height="24">与 阿杰 聊天中</div>
+   <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
+  <div class="window-body">
+   <div style="display:flex;gap:24px;padding:10px 20px;font-size:20px;line-height:32px">
+    <img class="avimg" src="assets/av_jie.png" width="64" height="62"><div>阿杰（100326578）<br><span class="st"></span> 在线</div></div>
+   <div class="bar" style="margin:0 8px;padding:5px 22px;background:linear-gradient(#fafcff,#d6e2f5);border:1px solid #b2c6e6">
+    <span><img src="assets/tb_sendfile.png">传文件</span><span><img src="assets/74332x32.png">视频</span><span><img src="assets/84632x32.png">语音</span><span><img src="assets/tb_sms.png">发送短信</span></div>
+   <div class="box" style="left:8px;top:134px;width:518px;height:344px;padding:10px 20px">
+    <div><span class="name">阿杰</span> 20:17:23</div><div class="msg">在吗？</div>
+    <div><span class="name">阿杰</span> 20:18:05</div><div class="msg">你还在网吧吗？</div>
+    <div><span class="name">阿杰</span> 20:18:21</div><div class="msg red" style="font-size:26px">赶紧跑！马上要出事了！！！</div>
+    <div><span class="name">阿杰</span> 20:18:28</div><div class="msg">我听到外面有人在闹，像是抓人！</div>
+    <div><span class="name">阿杰</span> 20:18:43</div><div class="msg">别上网了！现在就走！！！</div>
+    <div class="sb"></div></div>
+   <div class="tools" style="left:18px;top:486px"><img src="assets/i_face.png" style="height:26px"><img src="assets/i_font.png" style="height:26px"><img src="assets/i_pic.png" style="height:26px"><img src="assets/i_scene.png" style="height:26px"><img src="assets/i_drop.png" style="height:22px"></div>
+   <div class="box" style="left:8px;top:522px;width:518px;height:86px;padding:8px"></div>
+   <button class="pb" style="left:268px;top:618px">关闭(<u>C</u>)</button>
+   <button class="pb" style="left:400px;top:618px">发送(<u>S</u>) ▾</button>
+  </div>
+ </div>
+
+ <!-- QQ 主面板 -->
+ <div class="window" style="left:1143px;top:20px;width:298px;height:704px">
+  <div class="title-bar"><div class="title-bar-text"><img src="assets/qq.png" width="24" height="24">QQ2005</div>
+   <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Close"></button></div></div>
+  <div class="window-body">
+   <div style="display:flex;gap:12px;padding:10px;font-size:20px;line-height:30px">
+    <img class="avimg" src="assets/av_me.png" width="60" height="60"><div>我（100217893）▾<br><span class="st"></span> 我在线上 ▾</div></div>
+   <div style="display:flex;justify-content:space-around;padding:6px;background:linear-gradient(#f4f8ff,#d4e1f5);margin:0 6px;border:1px solid #b2c6e6">
+    <img src="assets/mail.png" width="26"><img src="assets/msn.png" width="26"><img src="assets/29932x32.png" width="26"><img src="assets/74732x32.png" width="26"><img src="assets/30132x32.png" width="26"></div>
+   <div class="box" style="left:6px;top:124px;right:6px;bottom:6px;font-size:20px">
+    <div style="padding:10px 12px">▼ 我的好友（12/36）</div>
+    <div style="display:flex;gap:12px;padding:5px 20px;background:#cddcf4;align-items:center"><img class="avimg" src="assets/av_jie.png" width="40" height="40"><div>阿杰<br><small style="font-size:20px;color:#555"><span class="st"></span>（在线）</small></div></div>
+    <div style="display:flex;gap:12px;padding:5px 20px;align-items:center"><img class="avimg" src="assets/av_xiaoyu.png" width="40" height="40"><div>小雨<br><small style="font-size:20px;color:#555"><span class="st"></span>（在线）</small></div></div>
+    <div style="display:flex;gap:12px;padding:5px 20px;align-items:center"><img class="avimg" src="assets/av_laowang.png" width="40" height="40"><div>老王<br><small style="font-size:20px;color:#555"><span class="st y"></span>（离开）</small></div></div>
+    <div style="display:flex;gap:12px;padding:5px 20px;align-items:center"><img class="avimg" src="assets/av_aqiang.png" width="40" height="40"><div>阿强<br><small style="font-size:20px;color:#555"><span class="st r"></span>（游戏中）</small></div></div>
+    <div style="padding:12px">▶ 陌生人（0/3）</div>
+    <div style="padding:4px 12px">▶ 黑名单（0/0）</div>
+   </div>
+  </div>
+ </div>
+
+ <!-- 系统消息 -->
+ <div class="window" style="left:872px;top:572px;width:384px;height:186px">
+  <div class="title-bar"><div class="title-bar-text"><img src="assets/qq.png" width="24" height="24">系统消息</div>
+   <div class="title-bar-controls"><button aria-label="Close"></button></div></div>
+  <div class="window-body" style="display:flex;gap:36px;padding:18px 26px;font-size:20px;line-height:34px">
+   <img src="assets/74732x32.png" style="width:52px;height:52px">
+   <div>您收到 1 条新消息<br>来自：<u class="name">阿杰</u><br><u class="name" style="margin-left:104px">立即查看</u></div></div>
+ </div>
+</div>
+
+<div class="task" style="top:800px">
+ <div class="start"></div>
+ <div class="ql"><img src="assets/ie.png"><img src="assets/30832x32.png"><img src="assets/qq.png"> »</div>
+ <div class="tbtn"><img src="assets/qq.png">QQ2005</div>
+ <div class="tbtn on" style="width:236px"><img src="assets/qq.png">与 阿杰 聊天中</div>
+ <div class="tray"><img src="assets/69016x16.png"><img src="assets/rdp.png"><img src="assets/qq.png">20:17</div>
+</div>
+
+<div class="lower">
+ <div class="window" style="left:224px;top:6px;width:466px;height:184px">
+  <div class="window-body" style="height:100%">
+   <div style="padding:4px 12px;font-size:20px;display:flex;gap:6px;align-items:center"><img src="assets/msn.png" width="22">网吧群(38) ▾</div>
+   <div class="box" style="left:4px;top:32px;width:454px;height:144px;padding:4px 20px;font-size:20px;line-height:23px">
+    <div><span class="name">阿管</span> <small style="font-size:20px;color:#555">20:27:16</small></div><div style="padding-left:18px">快关机！都别上网了！</div>
+    <div><span class="name">小刚</span> <small style="font-size:20px;color:#555">20:27:21</small></div><div style="padding-left:18px">外面冲进来了！！！</div>
+    <div><span class="name">阿强</span> <small style="font-size:20px;color:#555">20:27:25</small></div><div style="padding-left:18px">快走！从后门跑！！！</div>
+    <div class="sb"></div></div>
+  </div>
+ </div>
+ <div class="window" style="left:702px;top:6px;width:516px;height:184px">
+  <div class="window-body" style="height:100%">
+   <div class="box" style="left:4px;top:4px;width:504px;height:108px;padding:10px 24px;font-size:20px">
+    <div><span class="name">阿杰</span> 20:27:37</div>
+    <div class="red" style="padding-left:30px;font-size:20px">我就说让你赶紧跑！！！<br>现在整个网吧都乱了！！！</div><div class="sb"></div></div>
+   <div class="tools" style="left:16px;top:118px"><img src="assets/i_face.png" style="height:26px"><img src="assets/i_font.png" style="height:26px"><img src="assets/i_pic.png" style="height:26px"><img src="assets/i_scene.png" style="height:26px"><img src="assets/i_drop.png" style="height:22px"></div>
+   <button class="pb" style="left:392px;top:142px;height:30px">发送(<u>S</u>) ▾</button>
+  </div>
+ </div>
+</div>
+
+<div class="task" style="top:1038px">
+ <div class="start"></div>
+ <div class="ql"><img src="assets/ie.png"><img src="assets/30832x32.png"><img src="assets/qq.png"> »</div>
+ <div class="tbtn"><img src="assets/qq.png">与 阿杰 聊天中</div>
+ <div class="tbtn on" style="width:236px"><img src="assets/msn.png" width="24">网吧群（38）<span style="margin-left:auto;background:#e01010;border-radius:50%;width:28px;height:28px;text-align:center;line-height:24px;font-weight:bold;border:2px solid #fff">!</span></div>
+ <div class="tray"><img src="assets/69016x16.png"><img src="assets/rdp.png"><img src="assets/qq.png">20:28</div>
+</div>
+</body>
+</html>

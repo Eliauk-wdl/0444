@@ -1,0 +1,40 @@
+{
+  "original": "Final QQ2005 static page and user-supplied assets",
+  "supplemental_xp_css_files": [
+    {
+      "file": "assets/ms_sans_serif.woff",
+      "source": "https://cdn.jsdelivr.net/npm/xp.css@0.2.6/dist/ms_sans_serif.woff",
+      "sha256": "11318ea166b8c0112088af3fa038da18071a3fe93d0a39c894998a940e804ba0"
+    },
+    {
+      "file": "assets/ms_sans_serif.woff2",
+      "source": "https://cdn.jsdelivr.net/npm/xp.css@0.2.6/dist/ms_sans_serif.woff2",
+      "sha256": "11b5a68acb6b967d1faa5a3f58432028e9c9cada37c8778d9dcc7415dca73a32"
+    },
+    {
+      "file": "assets/ms_sans_serif_bold.woff",
+      "source": "https://cdn.jsdelivr.net/npm/xp.css@0.2.6/dist/ms_sans_serif_bold.woff",
+      "sha256": "e7b28b601df431c5f7b62c466380ac9869395eacf4c9fafec5f4d7a67040e963"
+    },
+    {
+      "file": "assets/ms_sans_serif_bold.woff2",
+      "source": "https://cdn.jsdelivr.net/npm/xp.css@0.2.6/dist/ms_sans_serif_bold.woff2",
+      "sha256": "5f3fbc5790b315fc158b749078e7fd1d74e1f9b463f6b7266c1908cb82a450ae"
+    },
+    {
+      "file": "assets/PerfectDOSVGA437Win.woff2",
+      "source": "https://cdn.jsdelivr.net/npm/xp.css@0.2.6/dist/PerfectDOSVGA437Win.woff2",
+      "sha256": "1499ed0e99813c4df5081f65ed9036b7890f42f8784ce42c87a57e06f0292a84"
+    },
+    {
+      "file": "assets/PerfectDOSVGA437Win.woff",
+      "source": "https://cdn.jsdelivr.net/npm/xp.css@0.2.6/dist/PerfectDOSVGA437Win.woff",
+      "sha256": "16b1c3a49a574adf7276127201911b5c862c5e7f1e87c2f619241d93b1a7d0ec"
+    },
+    {
+      "file": "assets/XP-css-LICENSE.txt",
+      "source": "https://cdn.jsdelivr.net/npm/xp.css@0.2.6/LICENSE",
+      "sha256": "d0897bd784b9b3e3fb8d61dd251a163f77f6c3b9a991211bbf38fa1c7903c076"
+    }
+  ]
+}

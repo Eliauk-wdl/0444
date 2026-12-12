@@ -1,0 +1,50 @@
+[
+  {
+    "number": 1,
+    "file": "assets/stills/01-cafe-occupied.png",
+    "source": "user-supplied/1.png",
+    "width": 1448,
+    "height": 1086,
+    "sha256": "94c60e555a74df80be0dfe83132619049238887730f71f25a94a84a551822128"
+  },
+  {
+    "number": 2,
+    "file": "assets/stills/02-cafe-empty.png",
+    "source": "user-supplied/2.png",
+    "width": 1448,
+    "height": 1086,
+    "sha256": "f810a0a0f68ce491b1c8e96486b8fcda85321e7e254d43608e42e6a0768107e8"
+  },
+  {
+    "number": 3,
+    "file": "assets/stills/03-street-running.png",
+    "source": "user-supplied/3.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "b8317026438ef447e000358fffa989a0ee066d9431f7e7b9d341719fe106895a"
+  },
+  {
+    "number": 4,
+    "file": "assets/stills/04-street-empty.png",
+    "source": "user-supplied/4.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "58099e8c75fe0d5127733ffd393676c561e51a09f5d069caaa08e0376d301bd1"
+  },
+  {
+    "number": 5,
+    "file": "assets/stills/05-seat24-empty.png",
+    "source": "user-supplied/5.png",
+    "width": 1447,
+    "height": 1087,
+    "sha256": "ba9961edb121907f94b0ebc78c4c7db8978ae37aeed0a33dbbe0c12e57633149"
+  },
+  {
+    "number": 6,
+    "file": "assets/stills/06-door-closed.png",
+    "source": "user-supplied/6.png",
+    "width": 1447,
+    "height": 1087,
+    "sha256": "b6728b3e0a7f592513523dde90e811c4440dd1ed7b89c8b5d131039902f83cad"
+  }
+]

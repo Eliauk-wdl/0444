@@ -1,0 +1,110 @@
+[
+  {
+    "file": "fan.wav",
+    "original": "downloads/broken_fan.wav",
+    "author": "dklon",
+    "license": "CC-BY-3.0",
+    "source": "https://opengameart.org/content/broken-fan-loop",
+    "seconds": 4.77171,
+    "rate": 48000,
+    "channels": 1,
+    "edits": "converted to mono PCM16 at 48kHz; peak normalized; 5ms edge fades",
+    "sha256": "3ec6618c219f0bacc5bcffddfb34294f84ce6e17efe261045056d0c8f7ad55a5"
+  },
+  {
+    "file": "typing.wav",
+    "original": "extracted/keyboard/Human Typing/human_vel-005.wav",
+    "author": "unicaegames",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes",
+    "seconds": 7.5,
+    "rate": 48000,
+    "channels": 1,
+    "edits": "converted to mono PCM16 at 48kHz; peak normalized; 5ms edge fades",
+    "sha256": "d5b54d849b976ded2b00944f6caebc33ca2e2112c39dbab492028158c7a3979c"
+  },
+  {
+    "file": "key.wav",
+    "original": "extracted/keyboard/Single Keys/keypress-008.wav",
+    "author": "unicaegames",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes",
+    "seconds": 0.25,
+    "rate": 48000,
+    "channels": 1,
+    "edits": "converted to mono PCM16 at 48kHz; peak normalized; 5ms edge fades",
+    "sha256": "7ade4b52fa82e996a0c5839d7b6e04cd38871fe004a3c79e88c6a17decf2d8cc"
+  },
+  {
+    "file": "running-1.wav",
+    "original": "extracted/owlish/Footsteps/running-shoes-1.wav",
+    "author": "OwlishMedia",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/sound-effects-pack",
+    "seconds": 10.97267,
+    "rate": 48000,
+    "channels": 1,
+    "edits": "converted to mono PCM16 at 48kHz; peak normalized; 5ms edge fades",
+    "sha256": "74d55cf6bbbd497eb3c74f6b0e5b910998b818c2152953bd98660f8b2ee9eb03"
+  },
+  {
+    "file": "running-2.wav",
+    "original": "extracted/owlish/Footsteps/running-shoes-2.wav",
+    "author": "OwlishMedia",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/sound-effects-pack",
+    "seconds": 8.64148,
+    "rate": 48000,
+    "channels": 1,
+    "edits": "converted to mono PCM16 at 48kHz; peak normalized; 5ms edge fades",
+    "sha256": "113677deaf6cb0fdb7984ed47b04fcbcd2b9efe3f8b57d3a35f69be2ded8cda8"
+  },
+  {
+    "file": "footstep.wav",
+    "original": "extracted/owlish/Footsteps/hard-footstep1.wav",
+    "author": "OwlishMedia",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/sound-effects-pack",
+    "seconds": 0.5805,
+    "rate": 48000,
+    "channels": 1,
+    "edits": "converted to mono PCM16 at 48kHz; peak normalized; 5ms edge fades",
+    "sha256": "e796792e65f41640a5e675c0f555d7cbdeec657053465ab8c7e5919c57d53c5a"
+  },
+  {
+    "file": "mouse.wav",
+    "original": "extracted/owlish/Technology/mouse-clicks-scrolls.wav",
+    "author": "OwlishMedia",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/sound-effects-pack",
+    "seconds": 16.49485,
+    "rate": 48000,
+    "channels": 1,
+    "edits": "converted to mono PCM16 at 48kHz; peak normalized; 5ms edge fades",
+    "sha256": "cf41f00a814b5c48ba6393abbd76562f8846c5fd0a08593c477229e5dba3a305"
+  },
+  {
+    "file": "knocking.wav",
+    "original": "extracted/spooky/knocking.wav",
+    "author": "bart",
+    "license": "CC-BY-3.0",
+    "source": "https://opengameart.org/content/25-spooky-sound-effects",
+    "seconds": 1.97754,
+    "rate": 48000,
+    "channels": 1,
+    "edits": "converted to mono PCM16 at 48kHz; peak normalized; 5ms edge fades",
+    "sha256": "29d8108ab1ca2fa3aad917e5fbff70873197bb5e13603d934476c8e4ed8acc19"
+  },
+  {
+    "file": "knock-single.wav",
+    "original": "extracted/spooky/knocking.wav",
+    "author": "bart",
+    "license": "CC-BY-3.0",
+    "source": "https://opengameart.org/content/25-spooky-sound-effects",
+    "seconds": 0.26,
+    "rate": 48000,
+    "channels": 1,
+    "edits": "0.20-0.46s excerpt; peak normalized; tail fade",
+    "sha256": "642c0c3ab47037d6a03e75cdc7b65a294ad98718156e15ca957926cfe3030d41"
+  }
+]

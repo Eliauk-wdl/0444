@@ -1,0 +1,22 @@
+{
+  "name": "millennium-desktop-tutorial",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit",
+    "render": "node render.mjs",
+    "preview": "node render.mjs --preview",
+    "render:2k": "node render.mjs --2k"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2"
+  }
+}

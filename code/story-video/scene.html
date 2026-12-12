@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>23号机，禁止下机 · QQ2005</title><link rel="stylesheet" href="assets/xp.css"><link rel="stylesheet" href="scene.css"><link rel="stylesheet" href="extra.css"><link rel="stylesheet" href="stills.css"></head>
+<body>
+<main id="screen"><div id="desktop">
+  <div id="icons"></div>
+  <section id="notepad" class="window">
+    <header class="title-bar"><div class="title-bar-text"><img src="assets/30832x32.png">夜班.txt - 记事本</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></header>
+    <div class="menu">文件(F)　编辑(E)　格式(O)　查看(V)　帮助(H)</div>
+    <div class="paper"><div>2005年 8月 17日　星期三</div><br><div>星河网吧 / 23号机</div><br><div>再玩一局，就回家。<span id="note-caret">│</span></div></div>
+    <footer>第 5 行，第 11 列</footer>
+  </section>
+  <section id="friends" class="window">
+    <header class="title-bar"><div class="title-bar-text"><img src="assets/qq.png">QQ2005</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Close"></button></div></header>
+    <div class="me"><img class="avatar" src="assets/av_me.png"><div>我（100217893）<br><span class="state"></span> 我在线上 ▾</div></div>
+    <div class="friend-tools"><img src="assets/mail.png"><img src="assets/msn.png"><img src="assets/29932x32.png"><img src="assets/74732x32.png"></div>
+    <div class="friend-list"><div class="folder">▼ 我的好友（<span id="friend-count">4</span>/36）</div>
+      <div class="friend selected" id="jie-friend"><img class="avatar" src="assets/av_jie.png"><div>阿杰<br><small id="friend-status"><span class="state"></span>（在线）</small></div></div>
+      <div class="friend"><img class="avatar" src="assets/av_xiaoyu.png"><div>小雨<br><small><span class="state"></span>（在线）</small></div></div>
+      <div class="friend"><img class="avatar" src="assets/av_laowang.png"><div>老王<br><small><span class="state away"></span>（离开）</small></div></div>
+      <div class="friend"><img class="avatar" src="assets/av_aqiang.png"><div>阿强<br><small><span class="state busy"></span>（游戏中）</small></div></div>
+      <div class="folder">▶ 陌生人（0/3）</div><div class="folder">▶ 黑名单（0/0）</div>
+    </div><footer>查找　　消息　　菜单 ▾</footer>
+  </section>
+  <section id="chat" class="window">
+    <header class="title-bar"><div class="title-bar-text"><img src="assets/qq.png"><span id="chat-title">与 阿杰 聊天中</span></div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></header>
+    <div class="contact"><img class="avatar" id="contact-avatar" src="assets/av_jie.png"><div><div id="contact-name">阿杰（100326578）</div><div id="contact-state"><span class="state"></span> 在线</div></div></div>
+    <div class="chat-tools"><span><img src="assets/tb_sendfile.png">传文件</span><span><img src="assets/74332x32.png">视频</span><span><img src="assets/84632x32.png">语音</span><span><img src="assets/tb_sms.png">发送短信</span></div>
+    <div class="history" id="history"><div id="messages"></div><div class="scrollbar"><b>▲</b><i></i><b>▼</b></div></div>
+    <div class="input-tools"><img src="assets/i_face.png"><img src="assets/i_font.png"><img src="assets/i_pic.png"><img src="assets/i_scene.png"><img src="assets/i_drop.png"><span>聊天记录</span></div>
+    <div class="input"><span id="input-text"></span><span id="input-caret">│</span></div>
+    <div class="chat-bottom"><span id="typing-status">对方正在输入…</span><button>关闭(C)</button><button id="send">发送(S) ▾</button></div>
+  </section>
+  <section id="notification" class="window"><header class="title-bar"><div class="title-bar-text"><img src="assets/qq.png">QQ消息</div><div class="title-bar-controls"><button aria-label="Close"></button></div></header><div class="notification-body"><img src="assets/av_jie.png"><div>您收到 1 条新消息<br>来自：<span class="link">阿杰</span><br><span class="link">立即查看</span></div></div></section>
+  <div id="offline-tip">阿杰 已下线</div>
+  <div id="unknown-notification" class="unknown-tip"><img src="assets/qq.png">陌生人 <b>23号机</b> 发来一条消息</div>
+  <footer id="taskbar"><div class="start"></div><div class="quick"><img src="assets/ie.png"><img src="assets/30832x32.png"><img src="assets/qq.png">»</div><div class="task-button"><img src="assets/qq.png">QQ2005</div><div class="task-button" id="chat-task"><img src="assets/qq.png"><span id="task-title">与 阿杰 聊天中</span></div><div class="task-button note-task"><img src="assets/30832x32.png">夜班.txt</div><div class="tray"><img src="assets/69016x16.png"><img src="assets/rdp.png"><img src="assets/qq.png"><span id="clock">23:47</span></div></footer>
+  <div id="pointer"><svg width="25" height="32" viewBox="0 0 25 32"><path d="M2 1v25l6-6 5 10 5-2-5-10h10Z" fill="#fff" stroke="#000" stroke-width="2"/></svg><div id="click-ring"></div></div>
+  <div id="scanlines"></div><div id="vignette"></div>
+</div>
+<div id="blackout"></div>
+<section class="window" id="ending"><header class="title-bar"><div class="title-bar-text"><img src="assets/qq.png">连接已断开</div><div class="title-bar-controls"><button aria-label="Close"></button></div></header><div class="ending-body"><img src="assets/74732x32.png"><div><strong>别回头。</strong><p>对方正在你身后。</p></div></div><div class="ending-button"><button>确定</button></div></section>
+<div id="end-title">最后一条消息<span>2005.08.17　23:47:27</span></div>
+
+<section class="window" id="monitor"><header class="title-bar"><div class="title-bar-text"><img src="assets/74332x32.png"><span id="monitor-title">星河网吧 - 店内监控</span></div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Close"></button></div></header><div class="monitor-menu">文件　　查看　　通道 02　　<span id="monitor-mode">实时画面</span></div><canvas id="monitor-canvas" width="1280" height="720"></canvas><div class="monitor-footer"><span id="monitor-foot">本地连接 / 画面正常</span><strong id="monitor-count">当前就座：10人</strong></div></section>
+<section class="window" id="rules"><header class="title-bar"><div class="title-bar-text"><img src="assets/30832x32.png">星河网吧_夜间顾客须知.txt - 记事本</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Close"></button></div></header><div class="rules-paper"><h1>星河网吧　夜间顾客须知</h1><div class="rules-date">适用时段：23:00 — 06:00　　请完整阅读</div><div class="rule-row" id="rule-one">一、门外安静后，不要应门。</div><div class="rule-row" id="rule-two">二、空座仍在线，不要替它确认有人。</div><div class="rule-row" id="rule-three">三、在线人数为1时，才能正常下机。</div><div class="rules-last">请核对机号。不要替别人留下。</div><div class="rules-date">本机编号：23　　夜间规则版本：2005.08.17</div></div></section>
+<section class="window" id="billing"><header class="title-bar"><div class="title-bar-text"><img src="assets/67632x32.png">星河网吧计费</div></header><div class="bill-body"><div class="two"><span>本机：23号</span><span id="bill-clock">23:47</span></div><div class="two count"><span>当前在线人数</span><span id="bill-count">2 人</span></div><div class="barline"></div><div class="two"><span>23号机</span><span id="seat23">使用中</span></div><div class="two"><span>24号机</span><span id="seat24">使用中</span></div></div><div class="bill-bottom"><button id="checkout-button">正常下机</button></div></section>
+<section class="window" id="confirm"><header class="title-bar"><div class="title-bar-text"><img src="assets/qq.png">网管 - 在场确认</div><div class="title-bar-controls"><button aria-label="Close"></button></div></header><div class="confirm-body"><img src="assets/74732x32.png"><div>24号机长时间未响应。<br>请确认：此座位是否有人？</div></div><div class="confirm-buttons"><button id="confirm-empty">此座无人</button><button class="danger-button" id="confirm-person">确认有人</button></div></section>
+<section class="window" id="checkout"><header class="title-bar"><div class="title-bar-text"><img src="assets/67632x32.png">星河网吧 - 下机失败</div><div class="title-bar-controls"><button aria-label="Close"></button></div></header><div class="checkout-content"><strong>本机不存在有效上机记录。</strong><br>23号机已于 23:37:00 正常下机。<br>当前使用者：<span style="color:#ad1010">未登记</span><br><span style="font-size:16px;color:#69717a">系统已为您保留座位。请勿离开。</span></div><div class="checkout-buttons"><button>查看记录</button></div></section>
+<div id="seat-typing">24号机正在输入<span id="seat-dots">…</span></div>
+<div id="shot-layer"><canvas id="shot-canvas" width="2560" height="1440"></canvas></div>
+<div id="screen-caption"><span id="caption-text"></span></div>
+<div id="closing"><div class="small" id="closing-small">星河网吧 / 23号机</div><div class="big" id="closing-big">我已经离开了。<br>那现在，谁坐在这里？</div><div class="final-line" id="closing-last">上机记录：23:37:00 已下机</div></div>
+<section class="window" id="final-notice"><header class="title-bar"><div class="title-bar-text"><img src="assets/qq.png">星河网吧 - 系统提示</div></header><div class="final-notice-body"><strong>提醒已送达。</strong><br>下一位顾客已登录。<br>当前在线人数：2</div><div class="final-notice-button"><button>继续等待</button></div></section>
+<div id="audio-credit">Sound effects: dklon / bart via OpenGameArt.org — CC BY 3.0<br>opengameart.org · creativecommons.org/licenses/by/3.0 · Excerpts and mix modified<br>Additional CC0 sounds: unicaegames / OwlishMedia</div>
+<section id="cold-open"><canvas id="cold-open-canvas" width="2560" height="1440"></canvas><div id="hook-record">星河网吧 / 23:37:00 / 监控回放</div><div id="hook-line">23号机，已下机。</div></section>
+
+</main>
+<script src="story.js"></script><script src="media.js"></script><script src="monitor.js"></script><script src="scene.js"></script></body></html>
