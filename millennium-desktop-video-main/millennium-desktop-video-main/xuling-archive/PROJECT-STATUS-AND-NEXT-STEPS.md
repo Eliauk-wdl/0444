@@ -1,6 +1,6 @@
 # 《岫岭存档》项目状态与下一步
 
-**文档版本：** 2.6  
+**文档版本：** 2.7  
 **更新日期：** 2026-12-12  
 **仓库：** `Eliauk-wdl/0444`  
 **工作分支：** `work/engine-rebuild`  
@@ -25,9 +25,10 @@
 | EP01剧本 | [v1.3](./story/EP01-SCRIPT-v1.3.md) | 三张截图保存动作已明确；待审核、未进入正式事件流 |
 | 全季制作包 | [v1.3](./story/production/SEASON-PRODUCTION-PACKAGE-v1.3.md) | 已切换到大纲v2.3，待审核 |
 | EP01制作包 | [v1.2](./story/production/EP01-PRODUCTION-PACKAGE-v1.2.md) | 已切换到EP01 v1.3，待审核 |
-| 连续性总台账 | [v1.4](./story/CONTINUITY-REGISTER-v1.4.md) | EP02—EP08大纲级复审已完成；EP09—EP32仍待复审 |
+| 连续性总台账 | [v1.5](./story/CONTINUITY-REGISTER-v1.5.md) | EP02—EP16大纲级复审已完成；EP17—EP32仍待复审 |
 | 32集连续性复审矩阵 | [v1.0](./story/CONTINUITY-REVIEW-MATRIX-v1.0.md) | 已完成大纲级第一轮风险盘点，不是32份剧本审核 |
 | EP02—EP08专项复审 | [v1.0](./story/EP02-EP08-CONTINUITY-REVIEW-v1.0.md) | 已完成大纲级复核；EP04在线状态机制等P0/P1项仍待正式剧本落实 |
+| EP09—EP16专项复审 | [v1.0](./story/EP09-EP16-CONTINUITY-REVIEW-v1.0.md) | 已完成大纲级复核；三次测试、两秒口径、扫描件来源与音频缓存链仍待落实 |
 | 32集资料覆盖矩阵 | [v1.4](./story/SEASON-EPISODE-MATRIX-v1.4.md) | 当前仓库和Library均未找到EP02—EP32独立完整剧本/制作包 |
 | 故事素材总表 | [v1.4](./story/STORY-ASSET-INVENTORY-v1.4.md) | 42项旧CSV条目已重建，并按当前大纲更新标题 |
 | 素材实物核验 | [v1.1](./story/assets/ASSET-VERIFICATION-v1.1.md) | Library原包和生成式参考图已检查；二进制未迁入GitHub |
